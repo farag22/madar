@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>مدار — كتب تعليمية للأطفال | سلسلة تأسيس</title>
-<meta name="description" content="مدار: سلسلة تعليمية للأطفال من KG1 — أربعة كتب تأسيس: الحروف العربية (مستوى أول وتاني)، الأرقام والعدّ، والكلمات الأولى — مقاس ٨.٥×١١ بوصة، وطلب سهل على واتساب.">
+<meta name="description" content="مدار: سلسلة تأسيس للأطفال — أربعة كتب: الحروف العربية (مستوى أول وتاني)، الأرقام والعدّ، والكلمات الأولى — مقاس ٨.٥×١١ بوصة، وطلب سهل على واتساب.">
 <meta name="keywords" content="كتب أطفال, تعليم الحروف, كي جي وان, كتب تعليمية بالعربي, مدار, KG1, KG2, تأسيس">
 <meta name="author" content="مدار">
 <meta name="theme-color" content="#FFFBF2">
@@ -424,7 +424,7 @@ body{padding-bottom:96px}
   <div class="wrap fin">
     <div>
       <h4>مدار</h4>
-      <p>سلسلة كتب تعليمية للأطفال من ٣ لـ ٦ سنين، بمستوى طباعة احترافي ورسوم أصلية، مع ألعاب وقصص مصورة بتكبر مع الطفل خطوة بخطوة.</p>
+      <p>سلسلة كتب تعليمية للأطفال من ٤ لـ ٧ سنين، بمستوى طباعة احترافي ورسوم أصلية، مع ألعاب وقصص مصورة بتكبر مع الطفل خطوة بخطوة.</p>
     </div>
     <div>
       <h4>تسوّق</h4>
@@ -504,13 +504,13 @@ const BOOKS = [
   {id:'ar', t:'الحروف العربية', lv:'تمهيدي', price:PRICE, pg:72, c1:'#245195', c2:'#123F66', cover:MI.ar, face:MI.ar,
    d:'٢٨ حرفًا مع أصدقائنا الحيوانات — المستوى الأول، تمهيدي من ٤ لـ ٦ سنين.',
    bullets:['٢٨ حرفًا مع أصدقائنا الحيوانات','المستوى الأول: تمهيدي','٤ إلى ٦ سنوات']},
-  {id:'ar2', t:'الحروف العربية — المستوى الثاني', lv:'مستوى ٢', price:PRICE, pg:40, c1:'#356F49', c2:'#1E4A2C', cover:MI.ar2, face:MI.ar2,
+  {id:'ar2', t:'الحروف العربية — المستوى الثاني', lv:'مستوى ٢', price:PRICE, pg:40, soon:1, c1:'#356F49', c2:'#1E4A2C', cover:MI.ar2, face:MI.ar2,
    d:'أشكال الحروف والكلمات — المستوى الثاني، من ٥ لـ ٧ سنين.',
    bullets:['أشكال الحروف والكلمات','المستوى الثاني','٥ إلى ٧ سنوات']},
   {id:'math', t:'الأرقام والعدّ', lv:'تمهيدي', price:PRICE, pg:40, c1:'#A56917', c2:'#6B430C', cover:MI.math, face:MI.math,
    d:'من ١ إلى ٢٠ مع أصدقائنا الحيوانات — تمهيدي من ٤ لـ ٦ سنين.',
    bullets:['من ١ إلى ٢٠ مع أصدقائنا الحيوانات','المستوى الأول: تمهيدي','٤ إلى ٦ سنوات']},
-  {id:'words', t:'الكلمات الأولى', lv:'تمهيدي', price:PRICE, pg:40, c1:'#604091', c2:'#3B2360', cover:MI.words, face:MI.words,
+  {id:'words', t:'الكلمات الأولى', lv:'تمهيدي', price:PRICE, pg:40, soon:1, c1:'#604091', c2:'#3B2360', cover:MI.words, face:MI.words,
    d:'كلمات من الحياة اليومية — تمهيدي من ٤ لـ ٦ سنين.',
    bullets:['كلمات من الحياة اليومية','المستوى الأول: تمهيدي','٤ إلى ٦ سنوات']}
 ];
@@ -524,6 +524,9 @@ const PERBOOK = 200;   /* نصيب الكتاب في السلسلة — للعر
 const BUNDLE = {id:'all', t:'سلسلة مدار كاملة (٤ كتب)', lv:'سلسلة كاملة', price:BUNDLE_PRICE, cover:MI.all, c1:'#1B5F98', c2:'#0B2A44',
   d:'الكتب الأربعة مع بعض: الحروف العربية (مستوى أول وتاني)، الأرقام والعدّ، والكلمات الأولى.', bullets:[]};
 const findB = id => id === 'all' ? BUNDLE : BOOKS.find(b => b.id === id);
+/* الكتب اللي لسه بتتبني: بتتعرض بس مش بتتباع */
+const BUNDLE_READY = () => BOOKS.every(b => !b.soon);
+cart = cart.filter(i => i.id === 'all' ? BUNDLE_READY() : !((findB(i.id) || {}).soon));
 const count = () => cart.reduce((a,i)=>a+i.q,0);
 const total = () => cart.reduce((a,i)=>a + findB(i.id).price*i.q, 0);
 function paintCount(){ const el = document.getElementById('cn'); if(el) el.textContent = AR(count()); }
@@ -531,7 +534,12 @@ function paintBar(){
   const tot = document.getElementById('obTot'), lbl = document.getElementById('obLbl'), btn = document.getElementById('obBtn');
   if(!tot || !lbl || !btn) return;
   if(cart.length){ tot.innerHTML = priceHTML(total()); lbl.textContent = AR(count()) + ' نسخة في السلة'; btn.textContent = 'اطلب على واتساب'; }
-  else { tot.innerHTML = priceHTML(PRICE); lbl.textContent = 'سعر الكتاب'; btn.textContent = 'اطلب على واتساب'; }
+  else {
+    const mm = (location.hash || '').match(/^#\/book\/([^\/?]+)/);
+    const cur = mm ? findB(decodeURIComponent(mm[1])) : null;
+    if(cur && cur.soon){ tot.innerHTML = '<span style="font-size:15px;color:var(--muted)">قريب</span>'; lbl.textContent = 'الكتاب لسه بيتجهّز'; btn.textContent = 'اسأل على واتساب'; }
+    else { tot.innerHTML = priceHTML(PRICE); lbl.textContent = 'سعر الكتاب'; btn.textContent = 'اطلب على واتساب'; }
+  }
 }
 
 /* ---------- helpers ---------- */
@@ -572,7 +580,9 @@ function orderMsg(extra){
 /* ---------- cart ---------- */
 function add(id, q){
   q = q || 1;
-  if(id === 'all'){ cart = [{id:'all', q:1}]; save(); toast('السلسلة كاملة اتضافت للسلة'); paintBar(); return; }
+  if(id === 'all'){
+    if(!BUNDLE_READY()){ toast('السلسلة كاملة هتتاح قريب — الكتب ٢ و٤ لسه بيتجهّزوا'); return; }
+    cart = [{id:'all', q:1}]; save(); toast('السلسلة كاملة اتضافت للسلة'); paintBar(); return; }
   cart = cart.filter(i => i.id !== 'all');
   const it = cart.find(i => i.id === id);
   if(it) it.q += q; else cart.push({id, q});
@@ -600,26 +610,35 @@ function book3d(b, big){
     <span class="bk-f spine"></span><span class="bk-f pages"></span>
   </span></div>`;
 }
+const cardRow = b => b.soon
+  ? `<div class="row"><span class="price" style="font-size:18px;color:var(--muted)">قريب</span>
+      <a class="add" href="#/book/${b.id}">اعرف أكتر</a></div>`
+  : `<div class="row"><span class="price">${priceHTML(b.price)}<small>للنسخة</small></span>
+      <button class="add" onclick="add('${b.id}')">أضف للسلة</button></div>`;
 const card = b => `<article class="book" data-rv>
   <a class="cv" href="#/book/${b.id}" aria-label="صفحة ${esc(b.t)}">${book3d(b)}<span class="lv">${b.lv}</span></a>
   <div class="in">
     <h3><a href="#/book/${b.id}">${b.t}</a></h3>
     <p>${b.d}</p>
-    <div class="row"><span class="price">${priceHTML(b.price)}<small>للنسخة</small></span>
-      <button class="add" onclick="add('${b.id}')">أضف للسلة</button></div>
+    ${cardRow(b)}
   </div></article>`;
 
 const bundleCard = () => `<div class="bundle" data-rv>
   <div class="stack">${BOOKS.map(b => '<div class="mini">' + (b.cover ? '<img src="' + b.cover + '" alt="غلاف ' + esc(b.t) + '">' : '') + '</div>').join('')}</div>
   <div>
     <h3>خُد السلسلة كاملة</h3>
-    <p>الكتب الأربعة مع بعض — أرخص من إنك تشتريهم واحد واحد.</p>
+    ${BUNDLE_READY()
+      ? `<p>الكتب الأربعة مع بعض — أرخص من إنك تشتريهم واحد واحد.</p>
     <div class="prices"><span class="now">${priceHTML(BUNDLE_PRICE)}</span>
       <span class="was">${money(PRICE * 4)}</span>
       <span class="save">توفير ${money(PRICE * 4 - BUNDLE_PRICE)}</span></div>
-    <p class="perbook">الكتاب يطلع بـ${money(PERBOOK)} بدل ${money(PRICE)}</p>
+    <p class="perbook">الكتاب يطلع بـ${money(PERBOOK)} بدل ${money(PRICE)}</p>`
+      : `<p>الكتب ٢ و٤ لسه بيتجهّزوا — السلسلة كاملة بـ${money(BUNDLE_PRICE)} هتتاح أول ما يخلصوا.</p>
+    <p class="perbook">دلوقتي متاح الكتاب ١ (الحروف العربية) والكتاب ٣ (الأرقام والعدّ) — ${money(PRICE)} للنسخة.</p>`}
   </div>
-  <button class="btn btn-gold" onclick="add('all')">أضف السلسلة للسلة</button>
+  ${BUNDLE_READY()
+    ? `<button class="btn btn-gold" onclick="add('all')">أضف السلسلة للسلة</button>`
+    : `<a class="btn btn-gold" href="#/books">شوف المتاح دلوقتي</a>`}
 </div>`;
 
 const feat = (ic, t, d) => `<div class="fcard" data-rv><div class="fh"><span class="ic">${ic}</span><h3>${t}</h3></div><p>${d}</p></div>`;
@@ -633,8 +652,11 @@ function viewHome(){
       <h1>كتب <span>بتكبر</span> مع طفلك</h1>
       <p class="lead">أربعة كتب تأسيس بشخصيات أصلية: الحروف العربية (مستويين)، الأرقام والعدّ، والكلمات الأولى. تتبّع منقّط وعدّ ملموس وأنشطة بتحوّل التعلّم لعبة.</p>
       <div class="cta">
-        <button class="btn btn-primary" onclick="add('all');go('#/cart')">اطلب السلسلة كاملة</button>
-        <a class="btn btn-ghost" href="#/books">اتفرج على الكتب</a>
+        ${BUNDLE_READY()
+          ? `<button class="btn btn-primary" onclick="add('all');go('#/cart')">اطلب السلسلة كاملة</button>
+        <a class="btn btn-ghost" href="#/books">اتفرج على الكتب</a>`
+          : `<a class="btn btn-primary" href="#/books">شوف الكتب المتاحة</a>
+        <a class="btn btn-ghost" href="#" onclick="waLink('السلام عليكم، عايز أعرف أكتر عن سلسلة مدار.');return false;">اسأل على واتساب</a>`}
       </div>
       <div class="trust">
         <div>${IC.book} ٤ كتب كاملة</div>
@@ -683,7 +705,7 @@ function viewHome(){
     <div class="feat">
       ${feat(IC.pen, 'تتبّع منقّط', 'كل حرف ورقم متطبوع بنقط واضحة، والطفل يبدأ فوقها لحد ما يكتب لوحده.')}
       ${feat(IC.layers, 'ورق سميك', 'الصفحات تتشال وتتحطّ من غير ما تتقطع، ومناسبة للألوان والقصّ واللصق.')}
-      ${feat(IC.shield, 'محتوى آمن', 'مفيش إعلانات ولا روابط جوّه الكتب، وكل الأنشطة مناسبة لسن ٣ لـ ٦ سنين.')}
+      ${feat(IC.shield, 'محتوى آمن', 'مفيش إعلانات ولا روابط جوّه الكتب، وكل الأنشطة مناسبة لسن ٤ لـ ٧ سنين.')}
     </div>
   </div></section>
 
@@ -723,6 +745,26 @@ function viewSoon(kind){
   </div></section>`;
 }
 
+const buyBlock = b => b.soon
+  ? `<div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:6px">
+          <span class="price" style="font-size:22px;color:var(--muted)">قريب</span>
+        </div>
+        <div class="buy">
+          <button class="btn btn-wa" onclick="waLink('السلام عليكم، عايز أعرف كتاب ${b.t} من سلسلة مدار هيتوفر امتى؟')">${IC.wa} اسأل على واتساب</button>
+        </div>
+        <div class="pnote">${IC.info}<span>الكتاب ده لسه بيتجهّز ومش متاح للطلب دلوقتي. كلّمنا على واتساب ونبلّغك أول ما ينزل.</span></div>`
+  : `<div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:6px">
+          <span class="price" style="font-size:26px">${priceHTML(b.price)}<small>للنسخة</small></span>
+          <div class="qty"><button onclick="pq2(-1)" aria-label="أقل">−</button><span id="pq">١</span><button onclick="pq2(1)" aria-label="أكتر">+</button></div>
+        </div>
+        <div class="buy">
+          <button class="btn btn-primary" onclick="addQty('${b.id}')">أضف للسلة</button>
+          <button class="btn btn-wa" onclick="waLink('السلام عليكم، عايز أطلب كتاب ${b.t} من سلسلة مدار.')">${IC.wa} اطلب على واتساب</button>
+        </div>
+        ${BUNDLE_READY() ? `<div class="upsell">
+          <div><b>خُد السلسلة كاملة بـ${money(BUNDLE_PRICE)}</b><span>الكتاب يطلع بـ${money(PERBOOK)} بدل ${money(PRICE)} — توفير ${money(PRICE*4-BUNDLE_PRICE)}</span></div>
+          <button class="btn btn-gold" onclick="add('all');go('#/cart')">أضف السلسلة</button>
+        </div>` : ''}`;
 let pq = 1;
 function viewBook(id){
   const b = findB(id); if(!b) return viewBooks();
@@ -738,18 +780,7 @@ function viewBook(id){
         <h1 style="margin-top:12px;font-size:clamp(26px,5.2vw,42px)">${b.t}</h1>
         <p class="lead" style="margin-top:10px">${b.d}</p>
         <ul>${b.bullets.map(x=>`<li><span class="tick">✓</span><span>${x}</span></li>`).join('')}</ul>
-        <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:6px">
-          <span class="price" style="font-size:26px">${priceHTML(b.price)}<small>للنسخة</small></span>
-          <div class="qty"><button onclick="pq2(-1)" aria-label="أقل">−</button><span id="pq">١</span><button onclick="pq2(1)" aria-label="أكتر">+</button></div>
-        </div>
-        <div class="buy">
-          <button class="btn btn-primary" onclick="addQty('${b.id}')">أضف للسلة</button>
-          <button class="btn btn-wa" onclick="waLink('السلام عليكم، عايز أطلب كتاب ${b.t} من سلسلة مدار.')">${IC.wa} اطلب على واتساب</button>
-        </div>
-        <div class="upsell">
-          <div><b>خُد السلسلة كاملة بـ${money(BUNDLE_PRICE)}</b><span>الكتاب يطلع بـ${money(PERBOOK)} بدل ${money(PRICE)} — توفير ${money(PRICE*4-BUNDLE_PRICE)}</span></div>
-          <button class="btn btn-gold" onclick="add('all');go('#/cart')">أضف السلسلة</button>
-        </div>
+        ${buyBlock(b)}
         <div class="trust" style="margin-top:16px">
           
           <div>${IC.book} ${AR(b.pg)} صفحة</div>
@@ -788,7 +819,7 @@ function viewCart(){
         <button class="btn btn-primary" style="width:100%;margin-top:12px" onclick="go('#/checkout')">إتمام الطلب</button>
         <button class="btn btn-ghost" style="width:100%;margin-top:8px" onclick="go('#/books')">أكمل تسوّق</button>
         ${cart.some(i=>i.id==='all') ? '<p style="font-size:11.5px;color:var(--muted);margin-top:10px;text-align:center">السلسلة كاملة — الأربع كتب بسعر واحد.</p>'
-          : '<button class="btn btn-gold" style="width:100%;margin-top:8px;white-space:normal;line-height:1.35" onclick="add(\'all\')">السلسلة كاملة بـ' + money(BUNDLE_PRICE) + ' بدل ' + money(PRICE*4) + ' — الكتاب يطلع ' + money(PERBOOK) + '</button>'}
+          : (BUNDLE_READY() ? '<button class="btn btn-gold" style="width:100%;margin-top:8px;white-space:normal;line-height:1.35" onclick="add(\'all\')">السلسلة كاملة بـ' + money(BUNDLE_PRICE) + ' بدل ' + money(PRICE*4) + ' — الكتاب يطلع ' + money(PERBOOK) + '</button>' : '')}
       </div>
     </div>
   </div></section>`;
@@ -854,7 +885,7 @@ function submitOrder(){
 function viewAbout(){
   return `<section><div class="wrap" style="max-width:820px">
     <div class="sec-hd" data-rv><div><h2>عن مدار</h2><p>سلسلة تعليمية عربية للأطفال</p></div></div>
-    <p class="lead" data-rv>مدار سلسلة كتب تعليمية للأطفال من ٣ لـ ٦ سنين، بتصميم عربي أصلي وشخصيات من إنتاجنا. الهدف إن الطفل يتعلّم الحروف والأرقام والألوان وهو مستمتع، بمستوى طباعة احترافي وورق يستحمل استخدام إيد صغيرة.</p>
+    <p class="lead" data-rv>مدار سلسلة كتب تعليمية للأطفال من ٤ لـ ٧ سنين، بتصميم عربي أصلي وشخصيات من إنتاجنا. الهدف إن الطفل يتعلّم الحروف والأرقام والألوان وهو مستمتع، بمستوى طباعة احترافي وورق يستحمل استخدام إيد صغيرة.</p>
     <div class="feat" style="margin-top:18px">
       ${feat(IC.book, '٤ كتب تأسيس', 'الحروف العربية (مستوى أول وتاني) · الأرقام والعدّ · الكلمات الأولى — مقاس ٨.٥×١١ بوصة.')}
       ${feat(IC.pen, 'إعداد', 'م/ فرج السيد')}
