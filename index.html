@@ -316,12 +316,13 @@ footer p{font-size:13px;color:#9FB3C4;line-height:1.75}
 @media(min-width:760px){.bundle{grid-template-columns:auto 1fr auto;align-items:center;gap:20px;padding:22px}}
 .bundle::after{content:"";position:absolute;inset:auto -20% -60% 40%;height:120%;border-radius:50%;
   background:radial-gradient(closest-side,rgba(240,190,58,.30),transparent 70%)}
-.bundle .stack{display:flex;justify-content:center;position:relative;height:96px;width:150px;margin-inline:auto}
-.bundle .stack .cv3d{position:absolute;inset:0;padding:0;perspective:600px}
-.bundle .stack .bk{transform:rotateY(-18deg) rotateX(4deg)}
-.bundle .stack .m1{width:76px;height:76px;left:0;bottom:0;z-index:3}
-.bundle .stack .m2{width:66px;height:66px;left:36px;bottom:12px;z-index:2;opacity:.96}
-.bundle .stack .m3{width:58px;height:58px;left:70px;bottom:22px;z-index:1;opacity:.9}
+.bundle .stack{display:grid;grid-template-columns:1fr 1fr;gap:7px;width:118px;height:118px;margin-inline:auto}
+.bundle .stack .mini{border-radius:7px;overflow:hidden;background:linear-gradient(150deg,#2A7FC4,#123F66);
+  box-shadow:0 8px 16px rgba(0,0,0,.28);transform:rotate(-2deg)}
+.bundle .stack .mini:nth-child(2){transform:rotate(2deg)}
+.bundle .stack .mini:nth-child(3){transform:rotate(1.5deg)}
+.bundle .stack .mini:nth-child(4){transform:rotate(-1.5deg)}
+.bundle .stack .mini img{width:100%;height:100%;object-fit:cover;display:block}
 .bundle h3{font-size:clamp(18px,3.4vw,24px);color:#fff}
 .bundle p{color:#CFE3F5;font-size:13px;margin-top:4px}
 .bundle .prices{display:flex;align-items:baseline;gap:9px;margin-top:8px;flex-wrap:wrap}
@@ -570,11 +571,7 @@ const card = b => `<article class="book" data-rv>
   </div></article>`;
 
 const bundleCard = () => `<div class="bundle" data-rv>
-  <div class="stack">
-    <div class="m3"><div class="cv3d">${book3d(BOOKS[3])}</div></div>
-    <div class="m2"><div class="cv3d">${book3d(BOOKS[2])}</div></div>
-    <div class="m1"><div class="cv3d">${book3d(BOOKS[0])}</div></div>
-  </div>
+  <div class="stack">${BOOKS.map(b => '<div class="mini">' + (b.cover ? '<img src="' + b.cover + '" alt="غلاف ' + esc(b.t) + '">' : '') + '</div>').join('')}</div>
   <div>
     <h3>خُد السلسلة كاملة</h3>
     <p>الكتب الأربعة مع بعض — أرخص من إنك تشتريهم واحد واحد.</p>
