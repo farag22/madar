@@ -27,7 +27,7 @@
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%231B5F98'/%3E%3Ccircle cx='50' cy='50' r='20' fill='%23FFFBF2'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;700;800&family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --paper:#FFFBF2; --paper2:#FFF3DF; --paper3:#FFEBCB;
@@ -44,7 +44,7 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:hidden}
-body{background:var(--paper);color:var(--ink);font-family:'Cairo',system-ui,-apple-system,sans-serif;
+body{background:var(--paper);color:var(--ink);font-family:'Noto Naskh Arabic','Noto Naskh','Segoe UI',Tahoma,sans-serif;
   line-height:1.65;overflow-x:hidden;-webkit-font-smoothing:antialiased}
 body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;
   background:radial-gradient(900px 500px at 85% -10%,#FFF0CF 0%,rgba(255,240,207,0) 60%),
@@ -54,7 +54,8 @@ a{color:inherit;text-decoration:none}
 button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none}
 .wrap{width:min(1180px,100% - 28px);margin-inline:auto;position:relative;z-index:1}
-h1,h2,h3,h4{font-family:'Baloo Bhaijaan 2','Cairo',sans-serif;line-height:1.28;font-weight:800;letter-spacing:0}
+html{font-synthesis-weight:none}
+h1,h2,h3,h4{font-family:'Noto Naskh Arabic','Noto Naskh',serif;line-height:1.5;font-weight:700;letter-spacing:0}
 h1{font-size:clamp(28px,7vw,52px)}
 h2{font-size:clamp(22px,4.6vw,36px)}
 h3{font-size:clamp(17px,2.6vw,21px)}
@@ -78,9 +79,9 @@ p{font-size:clamp(14px,2vw,16.5px)}
 header{position:sticky;top:0;z-index:60;background:rgba(255,251,242,.88);backdrop-filter:blur(14px) saturate(1.1);
   border-bottom:1px solid var(--line)}
 .hd{display:flex;align-items:center;gap:12px;padding:10px 0}
-.brand{display:flex;align-items:center;gap:9px;font-family:'Baloo Bhaijaan 2';font-weight:800;font-size:21px;color:var(--ink)}
+.brand{display:flex;align-items:center;gap:9px;font-family:'Noto Naskh Arabic',serif;font-weight:700;font-size:23px;color:var(--ink)}
 .brand svg{width:36px;height:36px;flex:0 0 auto;filter:drop-shadow(0 4px 8px rgba(27,95,152,.25))}
-.brand small{display:block;font-family:'Cairo';font-size:10.5px;font-weight:700;color:var(--muted);margin-top:-6px;letter-spacing:.2px}
+.brand small{display:block;font-family:'Noto Naskh Arabic',serif;font-size:10.5px;font-weight:700;color:var(--muted);margin-top:-6px;letter-spacing:.2px}
 .sp{flex:1}
 .cartbtn{display:flex;align-items:center;gap:7px;background:var(--blue);color:#fff;font-weight:800;padding:9px 15px;
   border-radius:999px;box-shadow:0 4px 0 var(--blue-d),0 10px 20px rgba(27,95,152,.25);font-size:14px;
@@ -93,6 +94,7 @@ header{position:sticky;top:0;z-index:60;background:rgba(255,251,242,.88);backdro
 .chips a{white-space:nowrap;font-size:13px;font-weight:800;color:var(--ink2);background:#fff;border:2px solid var(--line);
   border-radius:999px;padding:6px 13px}
 .chips a.on{background:var(--blue);color:#fff;border-color:var(--blue);box-shadow:0 4px 0 var(--blue-d)}
+@media(max-width:430px){.chips{gap:5px}.chips a{font-size:12px;padding:4px 9px}}
 nav.top{display:none;gap:20px;font-weight:800;font-size:14.5px;color:var(--ink2);margin-inline-start:14px}
 nav.top a{padding:6px 0;position:relative}
 nav.top a.on{color:var(--blue)}
@@ -234,7 +236,7 @@ section{padding:30px 0}
 .cov-ph .frame{position:absolute;inset:10px 16px;border:2px dashed rgba(255,255,255,.7);border-radius:12px}
 .cov-ph .mid{position:relative;text-align:center;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.22);padding:0 4px;max-width:100%}
 .cov-ph .mid svg{width:24px;height:24px;margin:0 auto 5px;opacity:.95}
-.cov-ph .mid b{display:block;font-family:'Baloo Bhaijaan 2';font-size:13px;line-height:1.3}
+.cov-ph .mid b{display:block;font-family:'Noto Naskh Arabic',serif;font-size:13px;line-height:1.3}
 .cov-ph .mid span{display:block;font-size:9px;font-weight:800;opacity:.9;margin-top:4px}
 .cov-ph .ratio{position:absolute;inset-inline:0;bottom:6px;text-align:center;font-size:8.5px;font-weight:800;
   color:rgba(255,255,255,.85);white-space:nowrap}
@@ -310,7 +312,7 @@ section{padding:30px 0}
 footer{background:linear-gradient(180deg,#1B3346,#16293A);color:#DCE6EE;margin-top:26px;padding:30px 0 22px;position:relative;z-index:1}
 footer .fin{display:grid;gap:18px}
 @media(min-width:800px){footer .fin{grid-template-columns:1.4fr 1fr 1fr}}
-footer h4{font-family:'Baloo Bhaijaan 2';font-size:18px;color:#fff;margin-bottom:7px}
+footer h4{font-family:'Noto Naskh Arabic',serif;font-size:18px;color:#fff;margin-bottom:7px}
 footer a{color:#BFD4E4;font-size:13.5px;display:block;padding:3px 0}
 footer a:hover{color:#fff}
 footer p{font-size:13px;color:#9FB3C4;line-height:1.75}
@@ -348,12 +350,18 @@ footer p{font-size:13px;color:#9FB3C4;line-height:1.75}
 .bundle .was{font-size:14px;font-weight:800;color:#9FC3DE;text-decoration:line-through;white-space:nowrap}
 .bundle .save{background:rgba(240,190,58,.18);border:1px solid rgba(240,190,58,.45);color:var(--gold);
   border-radius:999px;padding:3px 10px;font-size:11.5px;font-weight:900}
+.bundle .perbook{margin-top:7px;font-size:12.5px;font-weight:700;color:#FFE7A6}
 .bundle .btn{position:relative;z-index:2}
 /* ---------- product previews ---------- */
 .ppv{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
 .ppv .pg{aspect-ratio:1/1;border-radius:14px;border:2px dashed #E3D6BC;background:linear-gradient(180deg,#FFFDF7,#FFF6E4);
   display:grid;place-items:center;text-align:center;color:#A2957F;font-size:9.5px;font-weight:800;padding:8px;line-height:1.4}
 .ppv .pg svg{width:20px;height:20px;margin:0 auto 4px;opacity:.6}
+.upsell{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between;
+  margin-top:16px;padding:12px 14px;border-radius:18px;border:2px solid #F3DFA8;background:linear-gradient(180deg,#FFFCF3,#FFF4DC)}
+.upsell b{display:block;font-size:14.5px;color:var(--ink)}
+.upsell span{display:block;font-size:12px;color:#8A6A14;font-weight:700;margin-top:2px}
+.upsell .btn{padding:9px 16px;font-size:13px}
 /* ---------- sticky order bar ---------- */
 .orderbar{position:fixed;inset-inline:0;bottom:0;z-index:70;background:rgba(255,251,242,.95);
   backdrop-filter:blur(12px);border-top:1px solid var(--line);box-shadow:0 -10px 26px rgba(16,28,40,.10);
@@ -457,7 +465,7 @@ body{padding-bottom:96px}
    مدار — إعدادات في مكان واحد
    ========================================================= */
 /* سعر الكتاب الواحد — غيّر الرقم هنا وبس، كل الموقع بيقرأ من هنا */
-const PRICE = 299;
+const PRICE = 249;
 
 /* رقم واتساب المتجر — لازم يتأكد من فرج.
    حطّ الرقم بصيغة دولية من غير + وبدون مسافات: 2010xxxxxxx
@@ -507,7 +515,8 @@ let cart = [];
 try { cart = JSON.parse(localStorage.getItem('madar_cart') || '[]').filter(i => BOOKS.some(b => b.id === i.id)); } catch(e) { cart = []; }
 const save = () => { try { localStorage.setItem('madar_cart', JSON.stringify(cart)); } catch(e){} paintCount(); };
 /* السلسلة كاملة بسعر أقل — الرقم في مكان واحد، عدّله براحتك */
-const BUNDLE_PRICE = 999;
+const BUNDLE_PRICE = 799;
+const PERBOOK = 200;   /* نصيب الكتاب في السلسلة — للعرض بس */
 const BUNDLE = {id:'all', t:'سلسلة مدار كاملة (٤ كتب)', lv:'KG1', price:BUNDLE_PRICE, cover:'', c1:'#1B5F98', c2:'#0B2A44',
   d:'الكتب الأربعة مع بعض: حروف عربية، أرقام وعدّ، English ABC، وتلوين وأشكال.', bullets:[]};
 const findB = id => id === 'all' ? BUNDLE : BOOKS.find(b => b.id === id);
@@ -543,9 +552,15 @@ function waLink(text){
   window.open('https://wa.me/' + WA + '?text=' + encodeURIComponent(text), '_blank', 'noopener');
 }
 function orderMsg(extra){
+  const eg = n => AR(n) + ' ج.م';
   let t = 'السلام عليكم، عايز أطلب من مدار:\n';
-  cart.forEach(i => { const b = findB(i.id); t += '• ' + b.t + ' × ' + i.q + ' = ' + (b.price*i.q) + ' ج.م\n'; });
-  t += '\nالإجمالي: ' + total() + ' ج.م';
+  cart.forEach(i => {
+    const b = findB(i.id);
+    t += '• ' + b.t + ' × ' + AR(i.q) + ' = ' + eg(b.price*i.q) + '\n';
+    if(b.id === 'all') t += '   (٤ كتب — الكتاب بـ' + eg(PERBOOK) + ' بدل ' + eg(PRICE) + ')\n';
+  });
+  t += '\nالإجمالي: ' + eg(total());
+  if(cart.some(i => i.id === 'all')) t += '\nوفّرت: ' + eg(PRICE*4 - BUNDLE_PRICE) + ' عن شراء الكتب واحد واحد';
   if(extra) t += '\n\n' + extra;
   return t;
 }
@@ -597,6 +612,7 @@ const bundleCard = () => `<div class="bundle" data-rv>
     <div class="prices"><span class="now">${priceHTML(BUNDLE_PRICE)}</span>
       <span class="was">${money(PRICE * 4)}</span>
       <span class="save">توفير ${money(PRICE * 4 - BUNDLE_PRICE)}</span></div>
+    <p class="perbook">الكتاب يطلع بـ${money(PERBOOK)} بدل ${money(PRICE)}</p>
   </div>
   <button class="btn btn-gold" onclick="add('all')">أضف السلسلة للسلة</button>
 </div>`;
@@ -725,6 +741,10 @@ function viewBook(id){
           <button class="btn btn-primary" onclick="addQty('${b.id}')">أضف للسلة</button>
           <button class="btn btn-wa" onclick="waLink('السلام عليكم، عايز أطلب كتاب ${b.t} من سلسلة مدار.')">${IC.wa} اطلب على واتساب</button>
         </div>
+        <div class="upsell">
+          <div><b>خُد السلسلة كاملة بـ${money(BUNDLE_PRICE)}</b><span>الكتاب يطلع بـ${money(PERBOOK)} بدل ${money(PRICE)} — توفير ${money(PRICE*4-BUNDLE_PRICE)}</span></div>
+          <button class="btn btn-gold" onclick="add('all');go('#/cart')">أضف السلسلة</button>
+        </div>
         <div class="trust" style="margin-top:16px">
           <div>${IC.layers} ٤٠ صفحة</div>
           <div>${IC.book} مقاس ٨.٥×١١ بوصة</div>
@@ -762,7 +782,7 @@ function viewCart(){
         <button class="btn btn-primary" style="width:100%;margin-top:12px" onclick="go('#/checkout')">إتمام الطلب</button>
         <button class="btn btn-ghost" style="width:100%;margin-top:8px" onclick="go('#/books')">أكمل تسوّق</button>
         ${cart.some(i=>i.id==='all') ? '<p style="font-size:11.5px;color:var(--muted);margin-top:10px;text-align:center">السلسلة كاملة — الأربع كتب بسعر واحد.</p>'
-          : '<button class="btn btn-gold" style="width:100%;margin-top:8px;white-space:normal;line-height:1.35" onclick="add(\'all\')">السلسلة كاملة بـ' + money(BUNDLE_PRICE) + ' بدل ' + money(PRICE*4) + '</button>'}
+          : '<button class="btn btn-gold" style="width:100%;margin-top:8px;white-space:normal;line-height:1.35" onclick="add(\'all\')">السلسلة كاملة بـ' + money(BUNDLE_PRICE) + ' بدل ' + money(PRICE*4) + ' — الكتاب يطلع ' + money(PERBOOK) + '</button>'}
       </div>
     </div>
   </div></section>`;
