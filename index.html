@@ -139,13 +139,14 @@ nav.top a.on::after{content:"";position:absolute;inset-inline:0;bottom:-2px;heig
 @media(min-width:760px){.stage .art img{width:86%;max-width:560px}}
 .shelf{position:relative;width:100%;margin-top:-26px;padding:0 2px 14px;display:flex;align-items:flex-end;justify-content:center;gap:1%;z-index:3;
   transform-style:preserve-3d;animation:floaty 10s ease-in-out infinite}
-.sbk{width:33%;aspect-ratio:17/22;border-radius:4px 4px 3px 3px;overflow:hidden;transform-origin:bottom center;
+.sbk{flex:1 1 0;min-width:0;width:auto;aspect-ratio:17/22;border-radius:4px 4px 3px 3px;overflow:hidden;transform-origin:bottom center;
   box-shadow:0 16px 26px rgba(0,0,0,.55),0 2px 0 rgba(255,255,255,.10) inset;background:#fff}
 .sbk img{width:100%;height:100%;object-fit:cover;display:block}
 .sbk.s1{transform:rotate(-6deg) translateY(-3px)}
-.sbk.s2{transform:rotate(-2deg)}
-.sbk.s3{transform:rotate(2.5deg)}
-.sbk.s4{transform:rotate(6deg) translateY(-3px)}
+.sbk.s2{transform:rotate(-3deg)}
+.sbk.s3{transform:rotate(0deg)}
+.sbk.s4{transform:rotate(3deg) translateY(-2px)}
+.sbk.s5{transform:rotate(6deg) translateY(-3px)}
 .plank{position:absolute;inset-inline:-4%;bottom:0;height:15px;border-radius:5px;
   background:linear-gradient(#A5703F,#6B4423 60%,#4A2E16);box-shadow:0 14px 24px rgba(0,0,0,.6)}
 .plank::after{content:"";position:absolute;inset:0 0 auto;height:3px;border-radius:5px;background:rgba(255,255,255,.22)}
@@ -533,7 +534,7 @@ const save = () => { try { localStorage.setItem('madar_cart', JSON.stringify(car
 const BUNDLE_PRICE = 999;
 const BUNDLE_IDS = ['ar','ar2','math','words','addsub'];
 const PERBOOK = Math.round(BUNDLE_PRICE / BUNDLE_IDS.length);   /* نصيب الكتاب في السلسلة — للعرض بس */
-const BUNDLE = {id:'all', t:'سلسلة مدار كاملة — ٥ كتب', lv:'سلسلة كاملة', price:BUNDLE_PRICE, cover:MI.all, c1:'#1B5F98', c2:'#0B2A44',
+const BUNDLE = {id:'all', t:'سلسلة مدار كاملة (٥ كتب)', lv:'سلسلة كاملة', price:BUNDLE_PRICE, cover:MI.all, c1:'#1B5F98', c2:'#0B2A44',
   d:'الكتب الخمسة مع بعض: الحروف العربية (مستوى أول وتاني)، الأرقام والعدّ، الكلمات الأولى، والجمع والطرح.', bullets:[]};
 const findB = id => id === 'all' ? BUNDLE : BOOKS.find(b => b.id === id);
 /* الكتب اللي لسه بتتبني: بتتعرض بس مش بتتباع */
@@ -692,6 +693,7 @@ function viewHome(){
           <div class="sbk s2"><img src="${MI.words}" alt="غلاف الكلمات الأولى"></div>
           <div class="sbk s3"><img src="${MI.ar2}" alt="غلاف الحروف العربية — المستوى الثاني"></div>
           <div class="sbk s4"><img src="${MI.ar}" alt="غلاف الحروف العربية" fetchpriority="high"></div>
+          <div class="sbk s5"><img src="${MI.addsub}" alt="غلاف الجمع والطرح"></div>
           <div class="plank"></div>
         </div>
       </div>
