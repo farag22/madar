@@ -234,9 +234,9 @@ section{padding:30px 0}
 .bundle .brow{display:flex;flex-direction:column;gap:8px}
 .pcard{background:#fff;border-radius:var(--r);border:1px solid var(--line);box-shadow:0 10px 24px rgba(34,48,60,.07);
   overflow:hidden;display:flex;flex-direction:column}
-.pcard .pcv{position:relative;aspect-ratio:17/22;background:#F3F6F9;padding:8px}
-.pcard .pcv img{width:100%;height:100%;object-fit:contain;display:block;border-radius:5px;
-  box-shadow:0 6px 14px rgba(34,48,60,.16)}
+.pcard .pcv3d{position:relative;aspect-ratio:17/22;background:#F6F8FB}
+.pcard .cv3d{--d:6px;padding:12px 14px}
+.pcard .cv3d::after{inset:auto 18% 10px;height:12px}
 .pcard .in{padding:10px 12px 12px;display:flex;flex-direction:column;gap:5px;flex:1}
 .pcard h3{font-size:14px;line-height:1.35}
 .pcard .pg{font-size:12px;color:var(--muted)}
@@ -483,7 +483,7 @@ body{padding-bottom:96px}
     <div>
       <h4>الطلب والتواصل</h4>
       <a href="#" id="waFoot">اطلب على واتساب</a>
-      <p style="margin-top:6px">الشحن لكل محافظات مصر · الدفع عند الاستلام</p>
+      <p style="margin-top:6px">الشحن ٦٠ ج.م لكل محافظات مصر · الدفع عند الاستلام</p>
     </div>
   </div>
   <div class="wrap copy">© <span id="yr">٢٠٢٦</span> مدار — جميع الحقوق محفوظة</div>
@@ -582,8 +582,10 @@ const save = () => { try { localStorage.setItem('madar_cart', JSON.stringify(car
 /* السلسلة كاملة بسعر أقل — الرقم في مكان واحد، عدّله براحتك */
 const BUNDLE_PRICE = 999;
 const PDF_PRICE = 129;
+const SHIP = 60;
 const PDF_BUNDLE_PRICE = 449;
-const PDF_NOTE = 'الدفع فودافون كاش ٠١١١٥٤١٣١٥٤ — الملف بيوصلك على واتساب بعد التحويل.';
+const PDF_NOTE = 'تسليم فوري على واتساب — متاح لأي مكان في العالم، من غير شحن.';
+const PDF_PAY = 'الدفع فودافون كاش ٠١١١٥٤١٣١٥٤ — الملف بيوصلك على واتساب بعد التحويل.';
 const PDF_LICENSE = 'النسخة للاستخدام الشخصي فقط، ممنوع إعادة بيعها أو توزيعها.';
 const pdfMsg = b => 'عايز نسخة PDF من ' + b.t + ' — مدار';
 const pdfBundleMsg = () => 'عايز السلسلة كلها PDF — مدار';
@@ -607,7 +609,7 @@ function paintCount(){ const el = document.getElementById('cn'); if(el) el.textC
 function paintBar(){
   const tot = document.getElementById('obTot'), lbl = document.getElementById('obLbl'), btn = document.getElementById('obBtn');
   if(!tot || !lbl || !btn) return;
-  if(cart.length){ tot.innerHTML = priceHTML(total()); lbl.textContent = AR(count()) + ' نسخة في السلة'; btn.textContent = 'اطلب على واتساب'; }
+  if(cart.length){ tot.innerHTML = priceHTML(total()+SHIP); lbl.textContent = AR(count()) + ' نسخة + الشحن'; btn.textContent = 'اطلب على واتساب'; }
   else {
     const mm = (location.hash || '').match(/^#\/book\/([^\/?]+)/);
     const cur = mm ? findB(decodeURIComponent(mm[1])) : null;
@@ -645,7 +647,9 @@ function orderMsg(extra){
     t += '• ' + b.t + ' × ' + AR(i.q) + ' = ' + eg(b.price*i.q) + '\n';
     if(b.id === 'all') t += '   (٦ كتب — الكتاب بـ' + eg(PERBOOK) + ' بدل ' + eg(PRICE) + ')\n';
   });
-  t += '\nالإجمالي: ' + eg(total());
+  t += '\nإجمالي الكتب: ' + eg(total());
+  t += '\nالشحن: ' + eg(SHIP);
+  t += '\nالإجمالي الكامل: ' + eg(total() + SHIP);
   if(cart.some(i => i.id === 'all')) t += '\nوفّرت: ' + eg(PRICE*BUNDLE_IDS.length - BUNDLE_PRICE) + ' عن شراء الكتب واحد واحد';
   if(extra) t += '\n\n' + extra;
   return t;
@@ -701,7 +705,7 @@ const PRINT_BOOKS = () => BOOKS.filter(b => !b.pdfOnly);
 const PDF_BOOKS = () => BOOKS;
 const PDF_LIST_PRICE = () => PDF_BOOKS().length * PDF_PRICE;
 const pdfCard = b => `<article class="pcard" data-rv>
-  <div class="pcv">${b.cover ? `<img src="${b.cover}" alt="غلاف ${esc(b.t)}" loading="lazy">` : ''}</div>
+  <div class="pcv3d">${book3d(b)}</div>
   <div class="in">
     <h3>${b.t}</h3>
     <div class="ptop"><span class="pdfbadge">PDF</span><span class="pg">${AR(b.pg)} صفحة</span></div>
@@ -759,7 +763,7 @@ function viewHome(){
       <div class="trust">
         <div>${IC.book} ٦ كتب كاملة</div>
         <div>${IC.layers} ٤٠–٧٢ صفحة لكل كتاب</div>
-        <div>${IC.truck} شحن لكل مصر</div>
+        <div>${IC.truck} شحن ٦٠ ج.م لكل مصر</div>
         <div>${IC.shield} دفع عند الاستلام</div>
       </div>
     </div>
@@ -832,6 +836,7 @@ function viewBooks(){
     <div class="grid-books">${PDF_BOOKS().map(pdfCard).join('')}</div>
     <div style="margin-top:16px">${pdfBundleCard()}</div>
     <p class="pdfnote" data-rv>${PDF_NOTE}</p>
+    <p class="pdfnote" data-rv>${PDF_PAY}</p>
     <p class="pdfnote" data-rv>${PDF_LICENSE}</p>
   </div></section>`;
 }
@@ -896,7 +901,7 @@ function viewBook(id){
           <div>${IC.pen} مناسب من ${AR(b.from || 4)} سنين</div>
           <div>${IC.spark} مطبوع وملوّن</div>
         </div>
-        <div class="pnote">${IC.info}<span>الدفع عند الاستلام. الطلب بيتأكد على واتساب قبل الشحن، والشحن لكل محافظات مصر.</span></div>
+        <div class="pnote">${IC.info}<span>الشحن ${money(SHIP)} لكل محافظات مصر · التوصيل ٣–٤ أيام · الدفع عند الاستلام.</span></div>
       </div>
     </div>
   </div></section>`;
@@ -922,8 +927,9 @@ function viewCart(){
       <div class="summary" data-rv>
         <h3>ملخّص الطلب</h3>
         <div class="srow"><span>عدد النسخ</span><span>${AR(count())}</span></div>
-        <div class="srow"><span>الشحن</span><span>بيتحدد على واتساب</span></div>
-        <div class="srow tot"><span>الإجمالي</span><span>${money(total())}</span></div>
+        <div class="srow"><span>الشحن</span><span>${money(SHIP)}</span></div>
+        <div class="srow tot"><span>الإجمالي</span><span>${money(total()+SHIP)}</span></div>
+        <p style="font-size:11.5px;color:var(--muted);margin-top:6px">الشحن ${money(SHIP)} لكل محافظات مصر · التوصيل ٣–٤ أيام · الدفع عند الاستلام.</p>
         <button class="btn btn-primary" style="width:100%;margin-top:12px" onclick="go('#/checkout')">إتمام الطلب</button>
         <button class="btn btn-ghost" style="width:100%;margin-top:8px" onclick="go('#/books')">أكمل تسوّق</button>
         ${cart.some(i=>i.id==='all') ? '<p style="font-size:11.5px;color:var(--muted);margin-top:10px;text-align:center">السلسلة كاملة — الأربع كتب بسعر واحد.</p>'
@@ -962,7 +968,9 @@ function viewCheckout(){
       <div class="summary" data-rv>
         <h3>الطلب</h3>
         ${cart.map(i=>{const b=findB(i.id);return `<div class="srow"><span>${b.t} × ${AR(i.q)}</span><span>${priceHTML(b.price*i.q)}</span></div>`;}).join('')}
-        <div class="srow tot"><span>الإجمالي</span><span>${money(total())}</span></div>
+        <div class="srow"><span>الشحن</span><span>${money(SHIP)}</span></div>
+        <div class="srow tot"><span>الإجمالي</span><span>${money(total()+SHIP)}</span></div>
+        <p style="font-size:11.5px;color:var(--muted);margin-top:6px">التوصيل ٣–٤ أيام · الدفع عند الاستلام.</p>
         <button class="btn btn-wa" style="width:100%;margin-top:12px" id="sendBtn">${IC.wa} اطلب على واتساب</button>
         <p style="font-size:11.5px;color:var(--muted);margin-top:8px;text-align:center">بيتبعت على واتساب المتجر برسالة فيها كل الأصناف والإجمالي وبياناتك.</p>
       </div>
