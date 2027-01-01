@@ -309,6 +309,61 @@ section{position:relative;z-index:2;margin-top:26px}
 .empty p{font-size:11.5px;color:var(--muted);margin-top:5px}
 .empty .btn{margin:16px auto 0;max-width:220px}
 
+/* ============ CHECKOUT ============ */
+.ckwrap{padding:0 16px}
+.prog{position:relative;display:flex;margin:14px 16px 0;padding:12px 8px;border-radius:16px;
+  background:rgba(255,255,255,.66);border:var(--glass-b);box-shadow:var(--sh-soft);backdrop-filter:blur(10px)}
+.prog::before{content:"";position:absolute;right:18%;left:18%;top:26px;height:2px;background:rgba(160,130,70,.22);border-radius:2px}
+.prog .st{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;align-items:center;gap:5px}
+.prog .dot{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-family:var(--f-disp);
+  font-size:12px;font-weight:800;background:#F2E6CB;color:#8C7A55;border:2px solid #FBF1DA;
+  box-shadow:0 2px 6px rgba(80,58,18,.12)}
+.prog .st.on .dot{background:linear-gradient(180deg,#F7D57F,#E0AF33);color:#2B1F00;box-shadow:0 3px 9px rgba(150,110,20,.34)}
+.prog .st.done .dot{background:linear-gradient(180deg,#D7EBDD,#A9D3B7);color:#1F4A2E}
+.prog .lb{font-size:9.5px;font-weight:800;color:var(--muted)}
+.prog .st.on .lb,.prog .st.done .lb{color:var(--ink)}
+.field{margin-top:13px}
+.field label{display:block;font-size:11px;font-weight:800;color:var(--ink2);margin-bottom:5px}
+.field input{width:100%;padding:12px 14px;border-radius:13px;border:1px solid rgba(180,150,90,.35);
+  background:rgba(255,255,255,.88);font-family:inherit;font-size:13px;color:var(--ink);outline:none;
+  box-shadow:0 1px 3px rgba(80,58,18,.06) inset}
+.field input:focus{border-color:#D2A22C;box-shadow:0 0 0 3px rgba(231,185,63,.2)}
+.mcard{display:flex;align-items:center;gap:10px;padding:12px;border-radius:14px;background:rgba(255,255,255,.68);
+  border:1px solid rgba(255,255,255,.92);margin-top:9px;cursor:pointer;
+  box-shadow:0 2px 8px rgba(80,58,18,.07);transition:box-shadow .2s ease, background .2s ease, border-color .2s ease}
+.mcard.on{background:rgba(255,250,236,.96);border-color:rgba(210,162,44,.8);
+  box-shadow:0 0 0 2px rgba(231,185,63,.32), 0 10px 22px rgba(150,110,20,.16)}
+.mcard .rd{flex:0 0 18px;width:18px;height:18px;border-radius:50%;border:2px solid rgba(160,130,70,.45);background:#fff}
+.mcard.on .rd{border-color:#D2A22C;background:radial-gradient(circle,#E7B93F 0 42%,#fff 44%)}
+.mcard .w{flex:0 0 34px;height:34px;border-radius:11px;display:grid;place-items:center;color:var(--gold-d);
+  background:linear-gradient(180deg,#FFF9EC,#F7E7C2);border:1px solid rgba(255,255,255,.95)}
+.mcard b{display:block;font-size:12.5px;font-weight:800}
+.mcard small{display:block;font-size:10px;color:var(--muted);font-weight:700;direction:ltr;text-align:right;margin-top:1px}
+.amt{display:flex;align-items:center;justify-content:space-between;margin-top:12px;padding:13px 15px;border-radius:15px;
+  background:linear-gradient(150deg,#1E3F5C,#122A41);color:#F5EBD8;box-shadow:var(--sh-deep)}
+.amt span{font-size:11px;font-weight:800;color:rgba(245,235,216,.75)}
+.amt b{font-family:var(--f-disp);font-size:24px;font-weight:800;color:#F7D57F}
+.bignum{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding:15px 16px;
+  border-radius:16px;background:linear-gradient(150deg,#1E3F5C,#122A41);box-shadow:var(--sh-deep)}
+.bignum b{font-family:var(--f-disp);font-size:23px;font-weight:800;color:#F7D57F;letter-spacing:1.6px;direction:ltr}
+.bignum button{font-family:inherit;font-size:10.5px;font-weight:800;padding:9px 12px;border-radius:10px;border:0;cursor:pointer;
+  background:linear-gradient(180deg,#F7D57F,#E0AF33);color:#2B1F00;box-shadow:0 3px 9px rgba(150,110,20,.32)}
+.tsteps{display:grid;gap:8px;margin-top:12px}
+.tstep{display:flex;gap:10px;align-items:flex-start;padding:11px 13px;border-radius:13px;
+  background:rgba(255,255,255,.72);border:var(--glass-b);box-shadow:0 2px 8px rgba(80,58,18,.06)}
+.tstep .n{flex:0 0 22px;height:22px;border-radius:7px;display:grid;place-items:center;font-family:var(--f-disp);
+  font-size:11px;font-weight:800;color:#2B1F00;background:linear-gradient(180deg,#F6D481,#DFAE38)}
+.tstep p{font-size:11.5px;color:var(--ink2);line-height:1.6}
+.tstep code{font-family:var(--f-disp);font-size:12px;font-weight:800;color:#8A3B2E;background:rgba(231,185,63,.16);
+  border-radius:6px;padding:1px 5px;direction:ltr;display:inline-block}
+.msgbox{margin-top:12px;padding:13px 14px;border-radius:14px;background:rgba(255,255,255,.9);
+  border:1px dashed rgba(170,135,70,.5);font-size:11.5px;line-height:1.95;white-space:pre-wrap;color:var(--ink2);
+  max-height:230px;overflow:auto}
+.safe{display:flex;gap:8px;align-items:flex-start;margin:14px 16px 0;padding:11px 13px;border-radius:13px;
+  background:rgba(110,150,120,.10);border:1px solid rgba(110,150,120,.24);font-size:10.5px;color:#42563F;line-height:1.65}
+.safe svg{flex:0 0 14px;margin-top:2px}
+.backlink{display:inline-flex;align-items:center;gap:3px;margin-top:12px;font-size:11px;font-weight:800;color:var(--gold-d);background:none;border:0;cursor:pointer}
+
 /* ============ FOOTER ============ */
 footer{position:relative;z-index:2;margin-top:30px;padding:24px 18px calc(24px + env(safe-area-inset-bottom));
   background:linear-gradient(180deg,rgba(244,231,204,.5),#F4E7CC);border-top:1px solid rgba(170,140,80,.14)}
@@ -599,7 +654,7 @@ function vHome(){
     '<div class="rail">' + BOOKS.map(card).join('') + '</div></section>' +
   (PREVIEW_IMAGES.length ? '<section><div class="prev"><span class="pic">' + icDoc() + '</span><div><h4>شوف قبل ما تشتري</h4><p>افتح معاينة ٣ صفحات من أي كتاب مجانًا.</p></div><button class="go" onclick="openPreview()">اعرض ' + chev() + '</button></div></section>' : '') +
   '<section>' + bundleHTML() + '</section>' +
-  '<section><div class="sechd"><div><h2>إزاي بتشتري؟</h2><p>٤ خطوات والكتب تبقى على موبايلك</p></div></div>' + stepsHTML() + payCard() + '</section>' +
+  '<section><div class="sechd"><div><h2>إزاي بتشتري؟</h2><p>٤ خطوات والكتب تبقى على موبايلك</p></div></div>' + stepsHTML() + '<div class="ckwrap"><button class="btn btn-gold" style="width:100%;margin-top:12px" onclick="goCheckout()">ابدأ الطلب</button></div>' + safeLine() + '</section>' +
   '<section><div class="sechd"><div><h2>ليه ميدار؟</h2><p>تفاصيل صغيرة بتفرق مع الطفل</p></div></div>' + whyHTML() + '</section>' +
   footer();
 }
@@ -649,13 +704,13 @@ function vCart(){
   '<div class="tot"><span>الإجمالي</span><b>' + money(total()) + '</b></div>' +
   '<p class="pnote" style="margin-top:6px">كل الكتب PDF — تحميل فوري بعد تأكيد التحويل، ومن غير شحن.</p>' +
   '</div>' +
-  '<section><div class="sechd"><div><h2>الدفع</h2><p>حوّل المبلغ على المحفظة اللي عندك</p></div></div>' + payCard() + '</section>' +
+  '<div class="ckwrap"><button class="btn btn-gold" style="width:100%;margin-top:12px" onclick="goCheckout()">كمّل الدفع</button></div>' + safeLine() +
   footer();
 }
 function vHow(){
   return header() +
   '<div class="sechd" style="padding-top:16px"><div><h2>إزاي بتشتري؟</h2><p>٤ خطوات والكتب تبقى على موبايلك</p></div></div>' +
-  stepsHTML() + payCard() +
+  stepsHTML() + '<div class="ckwrap"><button class="btn btn-gold" style="width:100%;margin-top:12px" onclick="goCheckout()">ابدأ الطلب</button></div>' + safeLine() +
   '<section><div class="sechd"><div><h2>ليه ميدار؟</h2><p>تفاصيل صغيرة بتفرق مع الطفل</p></div></div>' + whyHTML() + '</section>' +
   footer();
 }
@@ -701,9 +756,8 @@ function whyHTML(){
 }
 function sendOrder(){
   if (!cart.length) { toast('السلة فاضية'); return; }
-  let t = 'السلام عليكم، عايز أطلب من ميدار:\n';
-  cart.forEach(i => { const b = findB(i.id); if (b) t += '• ' + b.t + ' × ' + AR(i.q) + ' = ' + money(b.price * i.q) + '\n'; });
-  t += '\nالإجمالي: ' + money(total()) + '\nهبعت صورة التحويل على واتساب.';
+  const t = (typeof orderText === 'function') ? orderText() :
+    'السلام عليكم، عايز أطلب من ميدار:\n' + cart.map(i => { const b = findB(i.id); return b ? '• ' + b.t + ' × ' + AR(i.q) : ''; }).join('\n') + '\nالإجمالي: ' + money(total());
   window.open('https://wa.me/' + WA + '?text=' + encodeURIComponent(t), '_blank', 'noopener');
 }
 function openPreview(){ toast('المعاينة جاهزة قريبًا'); }
@@ -742,6 +796,100 @@ function reveal(){
   setTimeout(() => els.forEach(el => el.classList.add('in')), 1500);
 }
 
+/* ================= CHECKOUT ================= */
+const METHODS = [
+  {id:'vf', name:'فودافون كاش', num:VF_NUM, tel:'tel:*9%23', how:'*9#', app:'أنا ڤودافون'},
+  {id:'et', name:'اتصالات كاش', num:ET_NUM, tel:'tel:*777*1%23', how:'*777*1#', app:'etisalat money'}
+];
+let ck = {step:1, method:'vf', name:''};
+try { ck.name = localStorage.getItem('meydar_name') || ''; } catch(e){}
+const method = () => METHODS.find(m => m.id === ck.method) || METHODS[0];
+function goCheckout(){
+  if (!cart.length) { toast('اختار كتاب الأول'); location.hash = '#/books'; return; }
+  ck.step = 1; location.hash = '#/checkout'; render();
+}
+function ckStep(n){
+  if (n === 2) {
+    const inp = document.getElementById('ckname');
+    if (inp) { ck.name = inp.value.trim(); try { localStorage.setItem('meydar_name', ck.name); } catch(e){} }
+    if (!ck.name) { toast('اكتب اسمك الأول'); inp && inp.focus(); return; }
+  }
+  ck.step = n; render(); window.scrollTo(0,0);
+}
+function pickMethod(id){ const inp = document.getElementById('ckname'); if (inp) ck.name = inp.value.trim(); ck.method = id; render(); }
+function orderText(){
+  const m = method();
+  let t = 'ميدار — تأكيد طلب\n';
+  t += 'الاسم: ' + (ck.name || '—') + '\n';
+  t += 'الكتب:\n';
+  cart.forEach(i => { const b = findB(i.id); if (b) t += '• ' + b.t + ' × ' + AR(i.q) + ' = ' + money(b.price * i.q) + '\n'; });
+  t += 'الإجمالي: ' + money(total()) + '\n';
+  t += 'الطريقة: ' + m.name + ' — ' + m.num + '\n';
+  t += 'حوّلت المبلغ، ودي صورة التحويل.';
+  return t;
+}
+function copyText(txt, btn){
+  const old = btn.textContent;
+  const done = () => { btn.textContent = 'اتنسخت ✓'; setTimeout(() => { btn.textContent = old; }, 1600); };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, () => fallbackCopy(txt, done));
+  else fallbackCopy(txt, done);
+}
+function progressBar(){
+  const L = ['البيانات','التحويل','التأكيد'];
+  return '<div class="prog">' + L.map((t, i) => {
+    const n = i + 1, cls = ck.step === n ? 'on' : (ck.step > n ? 'done' : '');
+    return '<div class="st ' + cls + '"><div class="dot">' + (ck.step > n ? '✓' : AR(n)) + '</div><div class="lb">' + t + '</div></div>';
+  }).join('') + '</div>';
+}
+function safeLine(){
+  return '<div class="safe"><svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2.8 4 5.2v4.3c0 3.6 2.5 6.6 6 7.7 3.5-1.1 6-4.1 6-7.7V5.2z"/><path d="m7.6 10 1.8 1.8 3.2-3.4"/></svg>' +
+    '<div>التحويل بيتم في تطبيقك انت، والصفحة دي مش بتخصم حاجة ومش بتطلب بيانات بطاقتك.</div></div>';
+}
+function vCheckout(){
+  if (!cart.length) return header() + '<div class="empty"><div class="ic">' + icBag() + '</div><h3>السلة فاضية</h3><p>اختار كتاب الأول وبعدين ادفع.</p><a class="btn btn-gold" href="#/books">شوف الكتب</a></div>' + footer();
+  const m = method();
+  let body = '';
+  if (ck.step === 1) {
+    body = '<div class="ckwrap"><div class="sechd" style="padding:16px 2px 6px"><div><h2>بيانات الطلب</h2><p>' + AR(count()) + ' كتب · ' + money(total()) + '</p></div></div>' +
+      '<div class="field"><label for="ckname">اسمك</label>' +
+        '<input id="ckname" type="text" inputmode="text" autocomplete="name" placeholder="اكتب اسمك هنا" value="' + esc(ck.name) + '"></div>' +
+      '<div class="field"><label>طريقة الدفع</label>' +
+        METHODS.map(x => '<div class="mcard' + (x.id === ck.method ? ' on' : '') + '" onclick="pickMethod(\'' + x.id + '\')">' +
+          '<span class="rd"></span><span class="w">' + (x.id === 'vf' ? icCard() : icWave()) + '</span>' +
+          '<div><b>' + x.name + '</b><small>' + x.num + '</small></div></div>').join('') +
+      '</div>' +
+      '<div class="amt"><span>المبلغ المطلوب</span><b>' + money(total()) + '</b></div>' +
+      '<button class="btn btn-gold" style="width:100%;margin-top:14px" onclick="ckStep(2)">كمّل للتحويل</button>' +
+      '<p class="pnote">هتختار المحفظة، وتحوّل المبلغ، وبعدها تبعت صورة التحويل على واتساب.</p>' +
+      '</div>' + safeLine();
+  } else if (ck.step === 2) {
+    body = '<div class="ckwrap"><div class="sechd" style="padding:16px 2px 6px"><div><h2>حوّل ' + money(total()) + '</h2><p>' + m.name + ' — ' + (ck.name ? esc(ck.name) : '') + '</p></div></div>' +
+      '<div class="bignum"><b>' + m.num.replace(/(\d{4})(\d{3})(\d{4})/, '$1 $2 $3') + '</b>' +
+        '<button type="button" data-copy="' + m.num + '">انسخ الرقم</button></div>' +
+      '<div class="tsteps">' +
+        '<div class="tstep"><span class="n">١</span><p>افتح تطبيق ' + m.app + '، أو اطلب <code>' + m.how + '</code> من تليفونك.</p></div>' +
+        '<div class="tstep"><span class="n">٢</span><p>اختار «تحويل أموال»، واكتب الرقم اللي فوق.</p></div>' +
+        '<div class="tstep"><span class="n">٣</span><p>اكتب المبلغ <code>' + AR(total()) + ' ج.م</code> وكمّل بالرقم السري.</p></div>' +
+        '<div class="tstep"><span class="n">٤</span><p>خُد صورة للتحويل، وارجع هنا واضغط «حوّلت المبلغ».</p></div>' +
+      '</div>' +
+      '<button class="btn btn-gold" style="width:100%;margin-top:14px" onclick="ckStep(3)">حوّلت المبلغ</button>' +
+      '<button class="backlink" onclick="ckStep(1)">‹ رجوع للبيانات</button>' +
+      '</div>' + safeLine();
+  } else {
+    const txt = orderText();
+    body = '<div class="ckwrap"><div class="sechd" style="padding:16px 2px 6px"><div><h2>آخر خطوة</h2><p>ابعت الرسالة دي على واتساب مع صورة التحويل</p></div></div>' +
+      '<div class="msgbox" id="ckmsg">' + esc(txt) + '</div>' +
+      '<button class="btn btn-gold" style="width:100%;margin-top:12px" onclick="copyText(document.getElementById(\'ckmsg\').textContent, this)">انسخ الرسالة</button>' +
+      '<button class="wabtn" style="margin-top:9px" onclick="sendOrder()">ابعت على واتساب ' + AR(ET_NUM) + '</button>' +
+      '<button class="backlink" onclick="ckStep(2)">‹ رجوع للتحويل</button>' +
+      '<p class="pnote">أول ما التحويل يتأكد، لينك التحميل بيوصلك على نفس المحادثة.</p>' +
+      '</div>' + safeLine();
+  }
+  return header() + progressBar() + body + footer();
+}
+const icCard = () => '<svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="14" height="9.5" rx="2"/><path d="M3 8.8h14"/></svg>';
+const icWave = () => '<svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.2 12.6a6.6 6.6 0 0 1 0-5.2M7.4 14.4a9.6 9.6 0 0 1 0-8.8M12.6 5.6a9.6 9.6 0 0 1 0 8.8M15.8 7.4a6.6 6.6 0 0 1 0 5.2"/></svg>';
+
 /* ================= ROUTER ================= */
 function route(){
   stopCarousel();
@@ -750,6 +898,7 @@ function route(){
   if (h.indexOf('#/book/') === 0) html = vBook(h.slice(7));
   else if (h === '#/books') html = vBooks();
   else if (h === '#/cart') html = vCart();
+  else if (h === '#/checkout') html = vCheckout();
   else if (h === '#/how') html = vHow();
   else html = vHome();
   document.getElementById('app').innerHTML = html;
