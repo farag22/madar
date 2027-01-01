@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>مدار — كتب تعليمية للأطفال | سلسلة تأسيس</title>
-<meta name="description" content="مدار: سلسلة تأسيس للأطفال — خمسة كتب: الحروف العربية (مستوى أول وتاني)، الأرقام والعدّ، الكلمات الأولى، والجمع والطرح — مقاس ٨.٥×١١ بوصة، وطلب سهل على واتساب.">
+<meta name="description" content="مدار: سلسلة تأسيس للأطفال — ستة كتب: الحروف العربية (مستوى أول وتاني)، الأرقام والعدّ، الكلمات الأولى، الجمع والطرح، والقراءة والجمل — مقاس ٨.٥×١١ بوصة، وطلب سهل على واتساب.">
 <meta name="keywords" content="كتب أطفال, تعليم الحروف, كي جي وان, كتب تعليمية بالعربي, مدار, KG1, KG2, تأسيس">
 <meta name="author" content="مدار">
 <meta name="theme-color" content="#FFFBF2">
@@ -15,7 +15,7 @@
 <meta property="og:site_name" content="مدار">
 <meta property="og:locale" content="ar_EG">
 <meta property="og:title" content="مدار — كتب بتكبر مع طفلك">
-<meta property="og:description" content="خمسة كتب تأسيس: الحروف العربية (مستوى أول وتاني)، الأرقام والعدّ، الكلمات الأولى، والجمع والطرح — مقاس ٨.٥×١١ بوصة، وطلب على واتساب.">
+<meta property="og:description" content="ستة كتب تأسيس: الحروف العربية (مستوى أول وتاني)، الأرقام والعدّ، الكلمات الأولى، الجمع والطرح، والقراءة والجمل — مقاس ٨.٥×١١ بوصة، وطلب على واتساب.">
 <meta property="og:url" content="https://farag22.github.io/madar/">
 <meta property="og:image" content="https://farag22.github.io/madar/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -146,7 +146,8 @@ nav.top a.on::after{content:"";position:absolute;inset-inline:0;bottom:-2px;heig
 .sbk.s2{transform:rotate(-3deg)}
 .sbk.s3{transform:rotate(0deg)}
 .sbk.s4{transform:rotate(3deg) translateY(-2px)}
-.sbk.s5{transform:rotate(6deg) translateY(-3px)}
+.sbk.s5{transform:rotate(4.5deg) translateY(-2px)}
+.sbk.s6{transform:rotate(7deg) translateY(-3px)}
 .plank{position:absolute;inset-inline:-4%;bottom:0;height:15px;border-radius:5px;
   background:linear-gradient(#A5703F,#6B4423 60%,#4A2E16);box-shadow:0 14px 24px rgba(0,0,0,.6)}
 .plank::after{content:"";position:absolute;inset:0 0 auto;height:3px;border-radius:5px;background:rgba(255,255,255,.22)}
@@ -230,6 +231,16 @@ section{padding:30px 0}
 .book .paynote,.bundle .paynote{display:block;font-size:10.5px;line-height:1.5;color:var(--muted);margin-top:1px;text-align:center}
 .bundle .paynote{color:#CFE3F5;font-size:11px}
 .bundle .brow{display:flex;flex-direction:column;gap:8px}
+.pcard{background:#fff;border-radius:var(--r);border:1px solid var(--line);box-shadow:0 10px 24px rgba(34,48,60,.07);
+  overflow:hidden;display:flex;flex-direction:column}
+.pcard .pcv{position:relative;aspect-ratio:17/22;background:#F3F6F9;padding:8px}
+.pcard .pcv img{width:100%;height:100%;object-fit:contain;display:block;border-radius:5px;
+  box-shadow:0 6px 14px rgba(34,48,60,.16)}
+.pcard .in{padding:10px 12px 12px;display:flex;flex-direction:column;gap:5px;flex:1}
+.pcard h3{font-size:13.5px;line-height:1.35}
+.pcard .pg{font-size:11px;color:var(--muted)}
+.pcard .row{display:flex;flex-direction:column;gap:6px;margin-top:auto;padding-top:6px}
+.pdfnote{font-size:12px;color:var(--muted);line-height:1.7;margin-top:10px;text-align:center}
 .pdfstrip{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;
   background:#fff;border:2px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:14px;box-shadow:0 6px 16px rgba(34,48,60,.05)}
 .pdfstrip b{display:block;font-size:14px}
@@ -406,7 +417,7 @@ body{padding-bottom:96px}
 .hide{display:none!important}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 </style>
-<script>window.MI={ar:"cover-ar.jpg",ar2:"cover-ar2.jpg",math:"cover-math.jpg",words:"cover-words.jpg",addsub:"cover-addsub.jpg",all:"cover-all.jpg"};</script>
+<script>window.MI={ar:"cover-ar.jpg",ar2:"cover-ar2.jpg",math:"cover-math.jpg",words:"cover-words.jpg",addsub:"cover-addsub.jpg",read:"cover-read.jpg",all:"cover-all.jpg"};</script>
 </head>
 <body>
 <a class="sr" href="#/books">تخطَّ إلى الكتب</a>
@@ -453,7 +464,6 @@ body{padding-bottom:96px}
       <a href="#/toys">ألعاب</a>
       <a href="#/comics">قصص مصورة</a>
       <a href="#/about">عن مدار</a>
-      <a href="#/pdf">نسخ PDF</a>
     </div>
     <div>
       <h4>الطلب والتواصل</h4>
@@ -544,7 +554,11 @@ const BOOKS = [
   {id:'addsub', t:'الجمع والطرح', lv:'KG2 · المستوى الثاني', lvCard:'مستوى ٢', price:PRICE, pg:40, from:5, c1:'#6B1020', c2:'#43070F', cover:MI.addsub, face:MI.addsub,
    d:'جمع وطرح في حدود ٢٠ مع أصدقائنا الحيوانات — المستوى الثاني (KG2).',
    ds:'جمع وطرح في حدود ٢٠ مع أصدقائنا الحيوانات.',
-   bullets:['جمع وطرح في حدود ٢٠ مع أصدقائنا الحيوانات','المستوى الثاني (KG2)']}
+   bullets:['جمع وطرح في حدود ٢٠ مع أصدقائنا الحيوانات','المستوى الثاني (KG2)']},
+  {id:'read', t:'القراءة والجمل', lv:'KG2 · المستوى الثاني', lvCard:'مستوى ٢', price:PRICE, pg:40, from:5, c1:'#0F6969', c2:'#073F3F', cover:MI.read, face:MI.read,
+   d:'جمل قصيرة من حياتنا اليومية — المستوى الثاني (KG2).',
+   ds:'جمل قصيرة من حياتنا اليومية.',
+   bullets:['جمل قصيرة من حياتنا اليومية','المستوى الثاني (KG2)']}
 ];
 /* ---------- state ---------- */
 let cart = [];
@@ -554,14 +568,15 @@ const save = () => { try { localStorage.setItem('madar_cart', JSON.stringify(car
 const BUNDLE_PRICE = 999;
 const PDF_PRICE = 129;
 const PDF_BUNDLE_PRICE = 449;
-const PDF_NOTE = 'الدفع فودافون كاش · الملف يتبعت على واتساب بعد التحويل';
-const pdfMsg = b => 'عايز نسخة PDF من كتاب ' + b.t + ' — ' + AR(PDF_PRICE) + ' ج.م';
-const pdfBundleMsg = () => 'عايز نسخة PDF من سلسلة مدار كاملة (٥ كتب) — ' + AR(PDF_BUNDLE_PRICE) + ' ج.م';
+const PDF_NOTE = 'الدفع فودافون كاش ٠١١١٥٤١٣١٥٤ — الملف بيوصلك على واتساب بعد التحويل.';
+const PDF_LICENSE = 'النسخة للاستخدام الشخصي فقط، ممنوع إعادة بيعها أو توزيعها.';
+const pdfMsg = b => 'عايز نسخة PDF من ' + b.t + ' — مدار';
+const pdfBundleMsg = () => 'عايز السلسلة كلها PDF — مدار';
 function pdfOrder(id){ waLink(id === 'all' ? pdfBundleMsg() : pdfMsg(findB(id))); }
-const BUNDLE_IDS = ['ar','ar2','math','words','addsub'];
+const BUNDLE_IDS = ['ar','ar2','math','words','addsub','read'];
 const PERBOOK = Math.round(BUNDLE_PRICE / BUNDLE_IDS.length);   /* نصيب الكتاب في السلسلة — للعرض بس */
-const BUNDLE = {id:'all', t:'سلسلة مدار كاملة (٥ كتب)', lv:'سلسلة كاملة', price:BUNDLE_PRICE, cover:MI.all, c1:'#1B5F98', c2:'#0B2A44',
-  d:'الكتب الخمسة مع بعض: الحروف العربية (مستوى أول وتاني)، الأرقام والعدّ، الكلمات الأولى، والجمع والطرح.', bullets:[]};
+const BUNDLE = {id:'all', t:'سلسلة مدار كاملة (٦ كتب)', lv:'سلسلة كاملة', price:BUNDLE_PRICE, cover:MI.all, c1:'#1B5F98', c2:'#0B2A44',
+  d:'الكتب الستة مع بعض: الحروف العربية (مستوى أول وتاني)، الأرقام والعدّ، الكلمات الأولى، الجمع والطرح، والقراءة والجمل.', bullets:[]};
 const findB = id => id === 'all' ? BUNDLE : BOOKS.find(b => b.id === id);
 /* الكتب اللي لسه بتتبني: بتتعرض بس مش بتتباع */
 const BUNDLE_READY = () => BOOKS.every(b => !b.soon);
@@ -613,7 +628,7 @@ function orderMsg(extra){
   cart.forEach(i => {
     const b = findB(i.id);
     t += '• ' + b.t + ' × ' + AR(i.q) + ' = ' + eg(b.price*i.q) + '\n';
-    if(b.id === 'all') t += '   (٥ كتب — الكتاب بـ' + eg(PERBOOK) + ' بدل ' + eg(PRICE) + ')\n';
+    if(b.id === 'all') t += '   (٦ كتب — الكتاب بـ' + eg(PERBOOK) + ' بدل ' + eg(PRICE) + ')\n';
   });
   t += '\nالإجمالي: ' + eg(total());
   if(cart.some(i => i.id === 'all')) t += '\nوفّرت: ' + eg(PRICE*BUNDLE_IDS.length - BUNDLE_PRICE) + ' عن شراء الكتب واحد واحد';
@@ -657,11 +672,8 @@ function book3d(b, big){
 const cardRow = b => b.soon
   ? `<div class="row"><span class="price" style="font-size:18px;color:var(--muted)">قريب</span>
       <a class="add" href="#/book/${b.id}">اعرف أكتر</a></div>`
-  : `<div class="row">
-      <button class="add" onclick="add('${b.id}')">نسخة مطبوعة · ${money(b.price)}</button>
-      <button class="add add-pdf" onclick="pdfOrder('${b.id}')">نسخة PDF · ${money(PDF_PRICE)}</button>
-    </div>
-    <small class="paynote">${PDF_NOTE}</small>`;
+  : `<div class="row"><span class="price">${priceHTML(b.price)}<small>للنسخة</small></span>
+      <button class="add" onclick="add('${b.id}')">أضف للسلة</button></div>`;
 const card = b => `<article class="book" data-rv>
   <a class="cv" href="#/book/${b.id}" aria-label="صفحة ${esc(b.t)}">${book3d(b)}<span class="lv">${b.lvCard || b.lv}</span></a>
   <div class="in">
@@ -670,12 +682,36 @@ const card = b => `<article class="book" data-rv>
     ${cardRow(b)}
   </div></article>`;
 
+const PRINT_BOOKS = () => BOOKS.filter(b => !b.pdfOnly);
+const PDF_BOOKS = () => BOOKS;
+const PDF_LIST_PRICE = () => PDF_BOOKS().length * PDF_PRICE;
+const pdfCard = b => `<article class="pcard" data-rv>
+  <div class="pcv">${b.cover ? `<img src="${b.cover}" alt="غلاف ${esc(b.t)}" loading="lazy">` : ''}</div>
+  <div class="in">
+    <h3>${b.t}</h3>
+    <span class="pg">${AR(b.pg)} صفحة · PDF</span>
+    <div class="row"><span class="price">${money(PDF_PRICE)}</span>
+      <button class="add" onclick="pdfOrder('${b.id}')">اطلب PDF</button></div>
+  </div></article>`;
+
+const pdfBundleCard = () => `<div class="bundle" data-rv>
+  <div class="stack">${PDF_BOOKS().map(b => '<div class="mini">' + (b.cover ? '<img src="' + b.cover + '" alt="غلاف ' + esc(b.t) + '">' : '') + '</div>').join('')}</div>
+  <div>
+    <h3>السلسلة كلها PDF</h3>
+    <p>${AR(PDF_BOOKS().length)} كتب PDF — تفتحها على الموبايل أو التابلت، أو تطبعها في أي مكتبة.</p>
+    <div class="prices"><span class="now">${priceHTML(PDF_BUNDLE_PRICE)}</span>
+      <span class="was">${money(PDF_LIST_PRICE())}</span>
+      <span class="save">توفير ${money(PDF_LIST_PRICE() - PDF_BUNDLE_PRICE)}</span></div>
+  </div>
+  <button class="btn btn-gold" onclick="pdfOrder('all')">اطلب السلسلة</button>
+</div>`;
+
 const bundleCard = () => `<div class="bundle" data-rv>
   <div class="stack">${BOOKS.filter(b => BUNDLE_IDS.includes(b.id)).map(b => '<div class="mini">' + (b.cover ? '<img src="' + b.cover + '" alt="غلاف ' + esc(b.t) + '">' : '') + '</div>').join('')}</div>
   <div>
     <h3>خُد السلسلة كاملة</h3>
     ${BUNDLE_READY()
-      ? `<p>الكتب الخمسة مع بعض — أرخص من إنك تشتريهم واحد واحد.</p>
+      ? `<p>الكتب الستة مع بعض — أرخص من إنك تشتريهم واحد واحد.</p>
     <div class="prices"><span class="now">${priceHTML(BUNDLE_PRICE)}</span>
       <span class="was">${money(PRICE * BUNDLE_IDS.length)}</span>
       <span class="save">توفير ${money(PRICE * BUNDLE_IDS.length - BUNDLE_PRICE)}</span></div>
@@ -684,10 +720,7 @@ const bundleCard = () => `<div class="bundle" data-rv>
     <p class="perbook">دلوقتي متاح ${joinAr(readyList())} — ${money(PRICE)} للنسخة.</p>`}
   </div>
   ${BUNDLE_READY()
-    ? `<div class="brow">
-      <button class="btn btn-gold" onclick="add('all')">السلسلة المطبوعة · ${money(BUNDLE_PRICE)}</button>
-      <button class="btn btn-ghost" onclick="pdfOrder('all')">السلسلة PDF · ${money(PDF_BUNDLE_PRICE)}</button>
-      <small class="paynote">${PDF_NOTE}</small></div>`
+    ? `<button class="btn btn-gold" onclick="add('all')">أضف السلسلة للسلة</button>`
     : `<a class="btn btn-gold" href="#/books">شوف المتاح دلوقتي</a>`}
 </div>`;
 
@@ -700,7 +733,7 @@ function viewHome(){
     <div>
       <span class="eyebrow"><i></i> مدار — سلسلة تأسيس</span>
       <h1>كتب <span>بتكبر</span> مع طفلك</h1>
-      <p class="lead">خمسة كتب تأسيس بشخصيات أصلية: الحروف العربية (مستويين)، الأرقام والعدّ، الكلمات الأولى، والجمع والطرح. تتبّع منقّط وعدّ ملموس وأنشطة بتحوّل التعلّم لعبة.</p>
+      <p class="lead">ستة كتب تأسيس بشخصيات أصلية: الحروف العربية (مستويين)، الأرقام والعدّ، الكلمات الأولى، الجمع والطرح، والقراءة والجمل. تتبّع منقّط وعدّ ملموس وأنشطة بتحوّل التعلّم لعبة.</p>
       <div class="cta">
         ${BUNDLE_READY()
           ? `<button class="btn btn-primary" onclick="add('all');go('#/cart')">اطلب السلسلة كاملة</button>
@@ -709,7 +742,7 @@ function viewHome(){
         <a class="btn btn-ghost" href="#" onclick="waLink('السلام عليكم، عايز أعرف أكتر عن سلسلة مدار.');return false;">اسأل على واتساب</a>`}
       </div>
       <div class="trust">
-        <div>${IC.book} ٥ كتب كاملة</div>
+        <div>${IC.book} ٦ كتب كاملة</div>
         <div>${IC.layers} ٤٠–٧٢ صفحة لكل كتاب</div>
         <div>${IC.truck} شحن لكل مصر</div>
         <div>${IC.shield} دفع عند الاستلام</div>
@@ -718,7 +751,7 @@ function viewHome(){
     <div class="stage" id="heroimg">
       <div class="tilt" id="tilt">
         <div class="glow1"></div><div class="glow2"></div>
-        <div class="cap"><span><b>٥ كتب</b> في السلسلة</span><i></i><span>٤٠–٧٢ صفحة لكل كتاب</span><i></i><span>ورق سميك</span></div>
+        <div class="cap"><span><b>٦ كتب</b> في السلسلة</span><i></i><span>٤٠–٧٢ صفحة لكل كتاب</span><i></i><span>ورق سميك</span></div>
         <div class="art"><img src="hero-art.webp" alt="شخصيات سلسلة مدار: دبدوب وأرنب وفيل"></div>
         <div class="shelf">
           <div class="sbk s1"><img src="${MI.math}" alt="غلاف الأرقام والعدّ"></div>
@@ -726,6 +759,7 @@ function viewHome(){
           <div class="sbk s3"><img src="${MI.ar2}" alt="غلاف الحروف العربية — المستوى الثاني"></div>
           <div class="sbk s4"><img src="${MI.ar}" alt="غلاف الحروف العربية" fetchpriority="high"></div>
           <div class="sbk s5"><img src="${MI.addsub}" alt="غلاف الجمع والطرح"></div>
+          <div class="sbk s6"><img src="${MI.read}" alt="غلاف القراءة والجمل"></div>
           <div class="plank"></div>
         </div>
       </div>
@@ -736,7 +770,7 @@ function viewHome(){
     <div class="sec-hd" data-rv><div><h2>أقسام المتجر</h2><p>اختار القسم اللي يناسب سنّ طفلك</p></div></div>
     <div class="cats">
       <a class="cat" href="#/books" data-rv><span class="ic" style="background:#EAF4FD;color:#1B5F98">${IC.book}</span>
-        <div><h3>كتب أطفال</h3><p>سلسلة مدار — ٥ كتب جاهزة للطلب</p></div><span class="go">‹</span></a>
+        <div><h3>كتب أطفال</h3><p>سلسلة مدار — ٦ كتب جاهزة للطلب</p></div><span class="go">‹</span></a>
       <a class="cat" href="#/toys" data-rv><span class="ic" style="background:#FFF6DF;color:#C79A1E">${IC.puzzle}</span>
         <div><h3>ألعاب</h3><p>بطاقات وألعاب تعليمية — قريبًا</p></div><span class="go">‹</span></a>
       <a class="cat" href="#/comics" data-rv><span class="ic" style="background:#F3EDFD;color:#7A5AC8">${IC.comic}</span>
@@ -774,49 +808,16 @@ function viewBooks(){
   return `<section><div class="wrap">
     <div class="sec-hd" data-rv><div><h2>كتب أطفال</h2><p>${AR(BOOKS.length)} كتب — ٤٠–٧٢ صفحة لكل كتاب · ${money(PRICE)} للنسخة</p></div>
       <a class="more" href="#/cart">السلة ${IC.arrow}</a></div>
-    <div class="pdfstrip" data-rv>
-      <div><b>عايز نسخة PDF؟</b><span>نفس الكتب على موبايلك — ${money(PDF_PRICE)} للكتاب · ${money(PDF_BUNDLE_PRICE)} للسلسلة. الدفع فودافون كاش والملف بيتبعت على واتساب.</span></div>
-      <a class="btn btn-ghost" href="#/pdf">اعرف إزاي</a>
-    </div>
-    <div class="grid-books">${BOOKS.map(card).join('')}</div>
+    <div class="grid-books">${PRINT_BOOKS().map(card).join('')}</div>
     <div style="margin-top:16px">${bundleCard()}</div>
-  </div></section>`;
-}
-
-function viewPdf(){
-  const steps = [
-    ['١','تختار الكتاب','من صفحة الكتب تدوس «نسخة PDF» على الكتاب اللي عايزه، وهتفتحلك رسالة واتساب جاهزة فيها اسم الكتاب وسعره.'],
-    ['٢','تبعتلنا على واتساب','بنرد عليك برقم فودافون كاش. بعد ما تحوّل، تبعتلنا صورة التحويل على نفس المحادثة.'],
-    ['٣','الملف يوصلك','بعد ما نتأكد من التحويل بنبعتلك الملف على نفس رقم الواتساب.']
-  ];
-  return `<section><div class="wrap" style="max-width:760px">
-    <div class="sec-hd" data-rv><div><h2>نسخة PDF</h2><p>نفس الكتاب على موبايلك أو التابلت — من غير شحن ومن غير انتظار</p></div>
-      <a class="more" href="#/books">الكتب ${IC.arrow}</a></div>
-    <div class="fcard" data-rv style="padding:22px">
-      <h3 style="font-size:20px">إيه اللي بيوصلك؟</h3>
-      <p style="margin-top:8px">ملف PDF فيه نفس الكتاب بالظبط — نفس الصفحات ونفس الرسومات، بمقاس ٨.٥×١١ بوصة، يعني نفس مقاس النسخة المطبوعة. تقدر تقراه على الموبايل والتابلت، أو تطبعه في أي مكتبة لو حبيت.</p>
-      <p style="margin-top:8px">مفيش ورق ومفيش شحن — الملف بيوصلك على واتساب.</p>
-    </div>
-    <div class="fcard" data-rv style="padding:22px;margin-top:12px">
-      <h3 style="font-size:20px">الأسعار</h3>
-      <div class="pdfp">
-        <div><b>${money(PDF_PRICE)}</b><span>الكتاب الواحد</span></div>
-        <div><b>${money(PDF_BUNDLE_PRICE)}</b><span>السلسلة كاملة (٥ كتب)</span></div>
+  </div></section>
+  <section style="margin-top:30px"><div class="wrap">
+    <div class="sec-hd" data-rv><div><h2>نسخ PDF</h2><p>نفس الكتب على موبايلك — من غير شحن، والملف بيوصلك على واتساب</p></div>
       </div>
-      <p style="margin-top:10px;font-size:13px;color:var(--muted);line-height:1.7">النسخة المطبوعة لسه متاحة بـ${money(PRICE)} للكتاب و${money(BUNDLE_PRICE)} للسلسلة، والدفع عند الاستلام.</p>
-    </div>
-    <div class="fcard" data-rv style="padding:22px;margin-top:12px">
-      <h3 style="font-size:20px">بيوصلك إزاي؟</h3>
-      <ol class="pdfsteps">${steps.map(x=>`<li><b>${x[0]}</b><div><span>${x[1]}</span><p>${x[2]}</p></div></li>`).join('')}</ol>
-    </div>
-    <div class="fcard" data-rv style="padding:22px;margin-top:12px">
-      <h3 style="font-size:20px">نسخة شخصية</h3>
-      <p style="margin-top:8px">الملف لاستخدامك انت وأولادك. مش للبيع ولا للمشاركة ولا إعادة النشر.</p>
-    </div>
-    <div class="cta" style="justify-content:center;margin-top:16px">
-      <button class="btn btn-wa" onclick="waLink('السلام عليكم، عايز أعرف أكتر عن نسخ PDF من كتب مدار.')">${IC.wa} اسأل على واتساب</button>
-      <a class="btn btn-ghost" href="#/books">شوف الكتب</a>
-    </div>
+    <div class="grid-books">${PDF_BOOKS().map(pdfCard).join('')}</div>
+    <div style="margin-top:16px">${pdfBundleCard()}</div>
+    <p class="pdfnote" data-rv>${PDF_NOTE}</p>
+    <p class="pdfnote" data-rv>${PDF_LICENSE}</p>
   </div></section>`;
 }
 
@@ -852,9 +853,7 @@ const buyBlock = b => b.soon
         <div class="buy">
           <button class="btn btn-primary" onclick="addQty('${b.id}')">أضف للسلة</button>
           <button class="btn btn-wa" onclick="waLink('السلام عليكم، عايز أطلب كتاب ${b.t} من سلسلة مدار.')">${IC.wa} اطلب على واتساب</button>
-          <button class="btn btn-ghost" onclick="pdfOrder('${b.id}')">نسخة PDF · ${money(PDF_PRICE)}</button>
         </div>
-        <p style="font-size:12px;color:var(--muted);margin-top:8px">${PDF_NOTE}</p>
         ${BUNDLE_READY() ? `<div class="upsell">
           <div><b>خُد السلسلة كاملة بـ${money(BUNDLE_PRICE)}</b><span>الكتاب يطلع بـ${money(PERBOOK)} بدل ${money(PRICE)} — توفير ${money(PRICE*BUNDLE_IDS.length-BUNDLE_PRICE)}</span></div>
           <button class="btn btn-gold" onclick="add('all');go('#/cart')">أضف السلسلة</button>
@@ -981,7 +980,7 @@ function viewAbout(){
     <div class="sec-hd" data-rv><div><h2>عن مدار</h2><p>سلسلة تعليمية عربية للأطفال</p></div></div>
     <p class="lead" data-rv>مدار سلسلة كتب تعليمية للأطفال من ٤ لـ ٧ سنين، بتصميم عربي أصلي وشخصيات من إنتاجنا. الهدف إن الطفل يتعلّم الحروف والأرقام والألوان وهو مستمتع، بمستوى طباعة احترافي وورق يستحمل استخدام إيد صغيرة.</p>
     <div class="feat" style="margin-top:18px">
-      ${feat(IC.book, '٥ كتب تأسيس', 'الحروف العربية (مستوى أول وتاني) · الأرقام والعدّ · الكلمات الأولى · الجمع والطرح — مقاس ٨.٥×١١ بوصة.')}
+      ${feat(IC.book, '٦ كتب تأسيس', 'الحروف العربية (مستوى أول وتاني) · الأرقام والعدّ · الكلمات الأولى · الجمع والطرح · القراءة والجمل — مقاس ٨.٥×١١ بوصة.')}
       ${feat(IC.pen, 'إعداد', 'م/ فرج السيد')}
       ${feat(IC.layers, 'المقاس', '٨.٥ × ١١ بوصة')}
     </div>
@@ -1006,7 +1005,6 @@ function render(){
   else if(h === 'cart') { app.innerHTML = viewCart(); key = 'cart'; }
   else if(h === 'checkout') { app.innerHTML = viewCheckout(); key = 'checkout'; }
   else if(h === 'about') { app.innerHTML = viewAbout(); key = 'about'; }
-  else if(h === 'pdf') { app.innerHTML = viewPdf(); key = 'books'; }
   else { app.innerHTML = viewHome(); key = 'home'; }
   document.querySelectorAll('[data-nav]').forEach(a => a.classList.toggle('on', a.dataset.nav === key));
   paintCount(); paintBar(); reveal(); attachTilt(); 
