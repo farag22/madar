@@ -1502,9 +1502,16 @@ async function submitOrder(){
     b.set(fdb.collection('track').doc(code), {
       code: code, orderId: code, status: 'pending', total: tot,
       items: items.map(i => ({title: i.title, qty: i.qty})),
+      ids: items.map(i => i.id),
       phoneHash: hash, createdAt: FV().serverTimestamp()
     });
     await b.commit();
+    try {
+      fetch(WORKER + '/notify', {method: 'POST', headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({code: code, name: ck.name, phone: ck.phone,
+          items: items.map(i => ({title: i.title, qty: i.qty})), total: tot, delivery: ck.delivery || ''})
+      }).catch(function(){});
+    } catch (e) {}
     ck.msg = msg; ck.step = 4;
     ck.receipt = ''; ck.receiptKB = 0;   /* مينفعش إيصال طلب قديم يتعلق لطلب جديد */
     cart = []; save();
@@ -1529,13 +1536,23 @@ const ST = {
   delivered: {t: 'تم التسليم',        c: 'delivered'}
 };
 const stOf = k => ST[k] || {t: 'قيد المراجعة', c: 'pending'};
-function trackCardHTML(code, d){
+function dlHTML(code, d, phone){
+  const ids = (d.ids || []).filter(Boolean);
+  const base = WORKER + '/dl?code=' + encodeURIComponent(code) + '&phone=' + encodeURIComponent(phone || '');
+  let url = base, label = 'نزّل السلسلة كاملة (PDF)';
+  if (ids.length === 1) { url = base + '&book=' + encodeURIComponent(ids[0]); label = 'نزّل الكتاب (PDF)'; }
+  else if (ids.length === 2) { url = base + '&books=' + encodeURIComponent(ids.join(',')); label = 'نزّل الكتابين (ملف مضغوط)'; }
+  else if (ids.length > 2) { url = base + '&books=' + encodeURIComponent(ids.join(',')); label = 'نزّل الكتب (' + AR(ids.length) + ' ملفات مضغوطة)'; }
+  return '<a class="btn btn-gold" style="width:100%;margin-top:12px;display:block;text-align:center;text-decoration:none" href="' + url + '" target="_blank" rel="noopener">' + label + '</a>' +
+    '<p class="pnote" style="margin-top:8px">الرابط شغّال برقم الطلب والموبايل بس — متبعتوش لحد تاني.</p>';
+}
+function trackCardHTML(code, d, phone){
   const s = stOf(d.status);
   const lines = (d.items || []).map(i => '<div class="tkline"><span>' + esc(i.title) + '</span><b>×' + AR(i.qty) + '</b></div>').join('');
   const extra = d.status === 'rejected'
     ? '<p class="admnote" style="color:#B4372A">' + (d.note ? 'السبب: ' + esc(d.note) : 'التحويل مش واضح — كلّمنا على واتساب.') + '</p>'
     : (d.status === 'approved' || d.status === 'delivered'
-      ? '<p class="admnote">الملفات بتوصلك على واتساب بعد تأكيد التحويل.</p>' : '');
+      ? dlHTML(code, d, phone) : '');
   return '<div class="tkcard"><div class="tkh"><b>' + esc(code) + '</b><span class="chip ' + s.c + '">' + s.t + '</span></div>' +
     lines +
     '<div class="tkline"><span>الإجمالي</span><b>' + money(d.total || 0) + '</b></div>' +
@@ -1566,7 +1583,7 @@ async function doTrack(){
       res.innerHTML = '<div class="tkcard"><div class="tkline"><b>الرقم مش مطابق لرقم الطلب</b></div><p class="admnote">جرّب الرقم اللي حوّلت منه بالظبط.</p></div>';
       return;
     }
-    res.innerHTML = trackCardHTML(code, d);
+    res.innerHTML = trackCardHTML(code, d, phone);
   } catch (e) {
     console.warn('track', e);
     res.innerHTML = '<div class="tkcard"><p class="admnote">مش قادرين نجيب حالة الطلب دلوقتي — جرّب تاني.</p></div>';
@@ -1589,6 +1606,7 @@ function vTrack(){
 }
 
 /* ================= لوحة الإدارة (REST) ================= */
+const WORKER = 'https://madar-dl.faragaboammar20014.workers.dev';
 const FB_KEY = firebaseConfig.apiKey;
 const FS_BASE = 'https://firestore.googleapis.com/v1/projects/madar-orders/databases/(default)/documents';
 const IDP = 'https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=' + FB_KEY;
