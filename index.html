@@ -16,7 +16,7 @@
 <meta property="og:title" content="ميدار — حروف عربية بتكبر مع طفلك">
 <meta property="og:description" content="ستة كتب PDF لتأسيس طفلك من ٤ لـ ٧ سنين — التسليم على واتساب بعد تأكيد التحويل، وتطبعها في أي مكتبة على A4.">
 <meta property="og:url" content="https://farag22.github.io/madar/">
-<meta property="og:image" content="https://farag22.github.io/madar/cover-ar.jpg">
+<meta property="og:image" content="https://farag22.github.io/madar/cover-ar.jpg?v=2">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="ميدار — حروف عربية بتكبر مع طفلك">
 <meta name="twitter:description" content="ستة كتب PDF لتأسيس طفلك من ٤ لـ ٧ سنين — التسليم على واتساب بعد تأكيد التحويل.">
@@ -650,6 +650,8 @@ const ARF = n => AR(String(n).replace('.', '٫'));
 const money = n => AR(n) + ' ج.م';
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const findB = id => id === 'all' ? BUNDLE : BOOKS.find(b => b.id === id);
+const COVER_V = '?v=2';   /* غيّر الرقم ده كل مرة تتغيّر فيها صور الأغلفة */
+const coverURL = b => b.cover + COVER_V;
 const no = b => BOOKS.indexOf(b) + 1;
 
 /* ================= CART ================= */
@@ -770,7 +772,7 @@ function carouselHTML(){
     '<div class="orbit"></div>' +
     '<div class="track">' + BOOKS.map((b, i) =>
       '<div class="cv3d s' + ((i - ci + BOOKS.length * 2) % BOOKS.length) + '" data-i="' + i + '">' +
-        '<img src="' + b.cover + '" alt="غلاف ' + esc(b.t) + '" loading="' + (i < 3 ? 'eager' : 'lazy') + '"></div>'
+        '<img src="' + coverURL(b) + '" alt="غلاف ' + esc(b.t) + '" loading="' + (i < 3 ? 'eager' : 'lazy') + '"></div>'
     ).join('') + '</div>' +
     '<div class="floor"></div>' +
     '<div class="hintbox"><span class="hint">اسحب لتشوف الباقي ' +
@@ -802,7 +804,7 @@ function bindCarousel(){
 /* ================= CARDS ================= */
 function card(b){
   return '<article class="bcard" onclick="location.hash=\'#/book/' + b.id + '\'">' +
-    '<div class="cv"><img src="' + b.cover + '" alt="غلاف ' + esc(b.t) + '" loading="lazy"></div>' +
+    '<div class="cv"><img src="' + coverURL(b) + '" alt="غلاف ' + esc(b.t) + '" loading="lazy"></div>' +
     '<h3>' + esc(b.t) + '</h3>' +
     '<div class="tags"><span class="lvl">' + esc(b.lv) + '</span><span class="pdfc">PDF</span></div>' +
     '<div class="row"><span class="price">' + AR(b.price) + '<small>ج.م</small></span>' +
@@ -852,7 +854,7 @@ function vBook(id){
   return header() +
   '<div class="pwrap">' +
     '<div class="crumbs"><a href="#/">الرئيسية</a> ‹ <a href="#/books">الكتب</a> ‹ <span>' + esc(b.t) + '</span></div>' +
-    '<div class="pstage"><span class="halo"></span><div class="big"><img src="' + b.cover + '" alt="غلاف ' + esc(b.t) + '"></div><span class="refl"></span></div>' +
+    '<div class="pstage"><span class="halo"></span><div class="big"><img src="' + coverURL(b) + '" alt="غلاف ' + esc(b.t) + '"></div><span class="refl"></span></div>' +
     '<div class="phead"><h1>' + esc(b.t) + '</h1>' +
       '<div class="chips"><span class="chip gold">PDF · تسليم على واتساب</span><span class="chip">' + esc(b.lv) + '</span>' +
       '<span class="chip">' + AR(b.pg) + ' صفحة</span><span class="chip">A4 للطبع</span></div>' +
@@ -875,7 +877,7 @@ function vCart(){
   return header() +
   '<div class="cwrap"><div class="sechd" style="padding:16px 2px 8px"><div><h2>السلة</h2><p>' + cartWords(count()) + '</p></div></div>' +
   cart.map(i => { const b = findB(i.id); if (!b) return '';
-    return '<div class="citem"><img src="' + b.cover + '" alt="">' +
+    return '<div class="citem"><img src="' + coverURL(b) + '" alt="">' +
       '<div class="inf"><h4>' + esc(b.t) + '</h4><div class="pr">' + money(b.price * i.q) + '</div></div>' +
       '<div class="qty"><button onclick="setQty(\'' + i.id + '\',' + (i.q - 1) + ')">−</button><span>' + AR(i.q) + '</span>' +
       '<button onclick="setQty(\'' + i.id + '\',' + (i.q + 1) + ')">+</button></div>' +
@@ -905,7 +907,7 @@ function bundleHTML(plain){
     '<div class="prices"><span class="now">' + AR(BUNDLE_PRICE) + ' ج.م</span>' +
       '<span class="was">' + AR(LIST) + ' ج.م</span><span class="save">توفير ' + AR(SAVE) + '</span></div>' +
     '<div class="per">الكتاب يطلع بـ' + ARF(PER) + ' ج.م</div>' +
-    '<div class="minis">' + BOOKS.map(b => '<img src="' + b.cover + '" alt="" loading="lazy">').join('') + '</div>' +
+    '<div class="minis">' + BOOKS.map(b => '<img src="' + coverURL(b) + '" alt="" loading="lazy">').join('') + '</div>' +
     '<button class="btn btn-gold" onclick="addToCart(\'all\');location.hash=\'#/cart\'">اشتري السلسلة كاملة</button>' +
   '</div>';
 }
