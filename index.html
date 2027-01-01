@@ -163,6 +163,9 @@ section{position:relative;z-index:2;margin-top:26px}
   color:#8A3B2E;background:rgba(255,246,240,.94);border:1px solid rgba(196,120,96,.45);border-radius:6px;
   padding:2px 5px;box-shadow:0 2px 6px rgba(90,50,30,.14)}
 .bcard h3{font-size:12px;font-weight:800;line-height:1.4;margin-top:9px;min-height:34px}
+.bcard .tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:3px}
+.pdfc{display:inline-block;font-size:9.5px;font-weight:800;letter-spacing:.3px;color:#8A3B2E;
+  background:rgba(255,246,240,.95);border:1px solid rgba(196,120,96,.42);border-radius:7px;padding:2px 7px}
 .lvl{display:inline-block;font-size:9.5px;font-weight:800;color:#7A6A4A;background:rgba(240,228,203,.85);
   border:1px solid rgba(255,255,255,.8);border-radius:7px;padding:2px 7px;margin-top:2px}
 .bcard .row{display:flex;align-items:center;justify-content:space-between;margin-top:9px}
@@ -198,7 +201,7 @@ section{position:relative;z-index:2;margin-top:26px}
   border-radius:7px;padding:2px 7px}
 .per{position:relative;font-size:11px;color:rgba(245,235,216,.7);margin-top:6px}
 .minis{position:relative;display:flex;gap:4px;margin-top:13px}
-.minis img{width:34px;height:44px;object-fit:cover;border-radius:4px;box-shadow:0 6px 14px rgba(0,0,0,.35)}
+.minis img{width:34px;height:44px;object-fit:contain;border-radius:4px;background:rgba(255,255,255,.08);box-shadow:0 6px 14px rgba(0,0,0,.35)}
 .bundle .btn{position:relative;width:100%;margin-top:14px}
 
 /* ============ STEPS ============ */
@@ -716,8 +719,9 @@ function bindCarousel(){
 /* ================= CARDS ================= */
 function card(b){
   return '<article class="bcard" onclick="location.hash=\'#/book/' + b.id + '\'">' +
-    '<div class="cv"><img src="' + b.cover + '" alt="غلاف ' + esc(b.t) + '" loading="lazy"><span class="pdfb">PDF</span></div>' +
-    '<h3>' + esc(b.t) + '</h3><span class="lvl">' + esc(b.lv) + '</span>' +
+    '<div class="cv"><img src="' + b.cover + '" alt="غلاف ' + esc(b.t) + '" loading="lazy"></div>' +
+    '<h3>' + esc(b.t) + '</h3>' +
+    '<div class="tags"><span class="lvl">' + esc(b.lv) + '</span><span class="pdfc">PDF</span></div>' +
     '<div class="row"><span class="price">' + AR(b.price) + '<small>ج.م</small></span>' +
       '<button class="add" aria-label="أضف ' + esc(b.t) + ' إلى السلة" onclick="event.stopPropagation();addToCart(\'' + b.id + '\')">' +
         '<svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 3v10M3 8h10"/></svg></button></div>' +
