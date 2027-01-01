@@ -210,7 +210,7 @@ section{padding:30px 0}
   padding:4px 10px;font-size:11px;font-weight:700;color:var(--blue);box-shadow:0 4px 10px rgba(34,48,60,.14)}
 .book .in{padding:11px 12px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
 .book h3{font-size:15px;line-height:1.35}
-.book .in p{font-size:12px;color:var(--muted);line-height:1.55;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.book .in p{font-size:12px;color:var(--muted);line-height:1.55;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .book .row{display:flex;flex-direction:column;gap:7px;margin-top:auto;padding-top:6px}
 .book .row .price{display:flex;align-items:baseline;gap:5px}
 .book .row .add{width:100%;text-align:center}
@@ -504,15 +504,19 @@ const IC = {
 const BOOKS = [
   {id:'ar', t:'الحروف العربية', lv:'تمهيدي', price:PRICE, pg:72, c1:'#245195', c2:'#123F66', cover:MI.ar, face:MI.ar,
    d:'٢٨ حرفًا مع أصدقائنا الحيوانات — المستوى الأول، تمهيدي من ٤ لـ ٦ سنين.',
+   ds:'٢٨ حرفًا مع أصدقائنا الحيوانات، من ٤ لـ ٦ سنين.',
    bullets:['٢٨ حرفًا مع أصدقائنا الحيوانات','المستوى الأول: تمهيدي','٤ إلى ٦ سنوات']},
   {id:'ar2', t:'الحروف العربية — المستوى الثاني', lv:'مستوى ٢', price:PRICE, pg:40, from:5, c1:'#356F49', c2:'#1E4A2C', cover:MI.ar2, face:MI.ar2,
    d:'أشكال الحروف والكلمات — المستوى الثاني، من ٥ لـ ٧ سنين.',
+   ds:'أشكال الحروف والكلمات، من ٥ لـ ٧ سنين.',
    bullets:['أشكال الحروف والكلمات','المستوى الثاني','٥ إلى ٧ سنوات']},
   {id:'math', t:'الأرقام والعدّ', lv:'تمهيدي', price:PRICE, pg:40, c1:'#A56917', c2:'#6B430C', cover:MI.math, face:MI.math,
    d:'من ١ إلى ٢٠ مع أصدقائنا الحيوانات — تمهيدي من ٤ لـ ٦ سنين.',
+   ds:'من ١ إلى ٢٠ مع الحيوانات، من ٤ لـ ٦ سنين.',
    bullets:['من ١ إلى ٢٠ مع أصدقائنا الحيوانات','المستوى الأول: تمهيدي','٤ إلى ٦ سنوات']},
   {id:'words', t:'الكلمات الأولى', lv:'تمهيدي', price:PRICE, pg:40, c1:'#604091', c2:'#3B2360', cover:MI.words, face:MI.words,
    d:'كلمات من الحياة اليومية — تمهيدي من ٤ لـ ٦ سنين.',
+   ds:'كلمات من الحياة اليومية، من ٤ لـ ٦ سنين.',
    bullets:['كلمات من الحياة اليومية','المستوى الأول: تمهيدي','٤ إلى ٦ سنوات']}
 ];
 /* ---------- state ---------- */
@@ -625,7 +629,7 @@ const card = b => `<article class="book" data-rv>
   <a class="cv" href="#/book/${b.id}" aria-label="صفحة ${esc(b.t)}">${book3d(b)}<span class="lv">${b.lv}</span></a>
   <div class="in">
     <h3><a href="#/book/${b.id}">${b.t}</a></h3>
-    <p>${b.d}</p>
+    <p>${b.ds || b.d}</p>
     ${cardRow(b)}
   </div></article>`;
 
