@@ -368,6 +368,7 @@ section{position:relative;z-index:2;margin-top:26px}
 .oref{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding:10px 14px;
   border-radius:12px;background:rgba(255,255,255,.82);border:1px dashed rgba(170,135,70,.5);
   font-size:11.5px;font-weight:800;color:#5A4B2C}
+.oref .chip-status{font-family:inherit;font-size:11px;letter-spacing:0}
 .oref b{font-family:var(--f-disp);font-size:14px;font-weight:800;color:#8A3B2E;letter-spacing:.8px;direction:ltr}
 .msgbox{margin-top:12px;padding:13px 14px;border-radius:14px;background:rgba(255,255,255,.9);
   border:1px dashed rgba(170,135,70,.5);font-size:11.5px;line-height:1.95;white-space:pre-wrap;color:var(--ink2);
@@ -437,6 +438,79 @@ body.hasbar{padding-bottom:86px}
 @keyframes drift{0%{transform:translate3d(0,0,0)}50%{transform:translate3d(-14px,10px,0)}100%{transform:translate3d(0,0,0)}}
 .aurora{animation:drift 22s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){.aurora{animation:none}}
+/* ============ RECEIPT / ADMIN / TRACK ============ */
+.upbox{margin-top:8px;padding:18px 14px;border-radius:16px;border:1.5px dashed rgba(170,135,70,.55);
+  background:rgba(255,255,255,.55);text-align:center}
+.upbox .uic{width:42px;height:42px;margin:0 auto 8px;border-radius:13px;display:grid;place-items:center;
+  background:rgba(231,185,63,.18);color:#8A6A22}
+.upbox b{display:block;font-size:13px;color:var(--ink)}
+.upbox span{display:block;margin-top:4px;font-size:10.5px;color:var(--muted);line-height:1.6}
+.upbtns{display:flex;gap:8px;justify-content:center;margin-top:11px;flex-wrap:wrap}
+.btn-mini{padding:9px 14px;border-radius:11px;border:1px solid rgba(170,135,70,.45);background:#fff;
+  font-family:inherit;font-size:11.5px;font-weight:800;color:#5A4B2C;cursor:pointer}
+.btn-mini:active{transform:translateY(1px)}
+.rcprev{margin-top:10px;border-radius:16px;overflow:hidden;border:1px solid rgba(170,135,70,.4);background:#fff;position:relative}
+.rcprev img{display:block;width:100%;max-height:340px;object-fit:contain;background:#fff}
+.rcprev .chg{position:absolute;inset-inline-start:10px;bottom:10px;padding:8px 12px;border-radius:10px;border:0;
+  background:rgba(18,42,65,.9);color:#fff;font-family:inherit;font-size:11px;font-weight:800;cursor:pointer}
+.formnote{margin-top:10px;font-size:11.5px;font-weight:900;color:#B4372A;text-align:center;min-height:0}
+.formnote:empty{display:none}
+.step4ok{text-align:center;padding:6px 4px 0}
+.step4ok .big{width:62px;height:62px;margin:0 auto 10px;border-radius:50%;display:grid;place-items:center;
+  background:rgba(110,150,120,.16);color:#3F6B4A;border:1px solid rgba(110,150,120,.35)}
+.step4ok h3{font-size:19px;font-weight:900;color:var(--ink)}
+.step4ok p{margin-top:6px;font-size:12px;color:var(--ink2);line-height:1.8}
+.chip-status{display:inline-block;padding:4px 9px;border-radius:9px;font-size:10px;font-weight:900}
+.st-new{background:rgba(231,185,63,.22);color:#7A5A12}
+.st-confirmed{background:rgba(110,150,120,.18);color:#3F6B4A}
+.st-delivered{background:rgba(18,42,65,.12);color:#122A41}
+.st-rejected{background:rgba(192,57,43,.14);color:#B4372A}
+.gate{max-width:420px;margin:24px auto;padding:18px;border-radius:18px;background:rgba(255,255,255,.75);
+  border:1px solid rgba(170,135,70,.3);box-shadow:0 10px 30px rgba(80,58,18,.10)}
+.gate h2{font-size:17px;font-weight:900;color:var(--ink);text-align:center}
+.gate p{margin-top:7px;font-size:11px;color:var(--muted);line-height:1.7;text-align:center}
+.gate .field{margin-top:14px}
+.admhead{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 2px 6px;flex-wrap:wrap}
+.admhead h2{font-size:17px;font-weight:900;color:var(--ink)}
+.admhead .row{display:flex;gap:7px}
+.ogrp{margin-top:12px;padding:12px;border-radius:16px;background:rgba(255,255,255,.72);
+  border:1px solid rgba(170,135,70,.28)}
+.ogrp .gh{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;font-weight:900;color:var(--ink)}
+.ogrp .gh small{font-size:10px;font-weight:800;color:var(--muted)}
+.ocard{margin-top:10px;padding:11px;border-radius:13px;background:#fff;border:1px solid rgba(170,135,70,.22)}
+.ocard .top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ocard .ref{font-family:var(--f-disp);font-size:12px;font-weight:900;color:#8A3B2E;direction:ltr;letter-spacing:.6px}
+.ocard .meta{margin-top:6px;font-size:10.5px;color:var(--ink2);line-height:1.8}
+.ocard .items{margin-top:4px;font-size:10.5px;color:var(--muted);line-height:1.7}
+.ocard .acts{display:flex;gap:6px;margin-top:9px;flex-wrap:wrap}
+.ocard .acts button{padding:7px 11px;border-radius:9px;border:1px solid rgba(170,135,70,.4);background:#fff;
+  font-family:inherit;font-size:10.5px;font-weight:900;color:#5A4B2C;cursor:pointer}
+.ocard .acts button.on{background:#122A41;color:#fff;border-color:#122A41}
+.thumb{margin-top:8px;width:74px;height:74px;border-radius:10px;overflow:hidden;border:1px solid rgba(170,135,70,.3);background:#fff;cursor:pointer}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.dtl{margin-top:12px;border-radius:14px;border:1px solid rgba(170,135,70,.3);background:rgba(255,255,255,.6);padding:0 12px}
+.dtl summary{padding:11px 0;font-size:11.5px;font-weight:900;color:#5A4B2C;cursor:pointer;list-style:none}
+.dtl summary::-webkit-details-marker{display:none}
+.dtl summary::after{content:"‹";float:left;font-size:14px;color:#B08A3E;transform:rotate(-90deg);display:inline-block;transition:transform .25s}
+.dtl[open] summary::after{transform:rotate(90deg)}
+.dtl .msgbox{margin-top:0;margin-bottom:12px}
+.overlay{position:fixed;inset:0;z-index:90;background:rgba(10,16,22,.86);display:grid;place-items:center;padding:18px}
+.overlay img{max-width:100%;max-height:82vh;border-radius:12px;background:#fff}
+.overlay .x{position:absolute;top:14px;inset-inline-end:16px;width:38px;height:38px;border-radius:50%;border:0;
+  background:rgba(255,255,255,.92);color:#122A41;font-size:18px;font-weight:900;cursor:pointer}
+.tl{margin-top:16px;padding:14px;border-radius:16px;background:rgba(255,255,255,.72);border:1px solid rgba(170,135,70,.28)}
+.tl .stp{display:flex;gap:10px;align-items:flex-start;padding:7px 0}
+.tl .stp .d{width:22px;height:22px;border-radius:50%;flex:0 0 auto;display:grid;place-items:center;
+  font-size:11px;font-weight:900;background:rgba(140,120,80,.16);color:#8C8172}
+.tl .stp.done .d{background:#3F6B4A;color:#fff}
+.tl .stp.now .d{background:var(--gold2);color:#3A2C08}
+.tl .stp p{font-size:11.5px;font-weight:800;color:var(--ink2);line-height:1.6}
+.tl .stp.now p{color:var(--ink)}
+@media (min-width:1024px){
+  .ocard .meta{font-size:11.5px}
+  .upbox{padding:26px}
+}
+
 /* ================= DESKTOP ================= */
 @media (min-width:1024px){
   body{max-width:1240px;font-size:15px;
@@ -611,7 +685,7 @@ function paintBar(){
   paintBadge();
   const bar = document.getElementById('fbar');
   if (!bar) return;
-  const show = count() > 0 && !/^#\/(cart|book)/.test(location.hash);
+  const show = count() > 0 && !/^#\/(cart|book|admin|order)/.test(location.hash);
   bar.classList.toggle('on', show);
   document.body.classList.toggle('hasbar', show);
   if (show) bar.innerHTML = '<div class="t">' + cartWords(count()) + ' في السلة<b>' + money(total()) + '</b></div>' +
@@ -861,9 +935,8 @@ function whyHTML(){
   '</div>';
 }
 function sendOrder(){
-  if (!cart.length) { toast('السلة فاضية'); return; }
-  const t = (typeof orderText === 'function') ? orderText() :
-    'السلام عليكم، عايز أطلب من ميدار:\n' + cart.map(i => { const b = findB(i.id); return b ? '• ' + b.t + ' × ' + AR(i.q) : ''; }).join('\n') + '\nالإجمالي: ' + money(total());
+  if (!cart.length && !lastOrder) { toast('السلة فاضية'); return; }
+  const t = (!cart.length && lastOrder) ? orderTextFrom(lastOrder) : orderText();
   window.open('https://wa.me/' + WA + '?text=' + encodeURIComponent(t), '_blank', 'noopener');
 }
 function openPreview(){ toast('المعاينة جاهزة قريبًا'); }
@@ -907,7 +980,9 @@ const METHODS = [
   {id:'vf', name:'فودافون كاش', num:VF_NUM, tel:'tel:*9%23', how:'*9#', app:'أنا ڤودافون'},
   {id:'et', name:'اتصالات كاش', num:ET_NUM, tel:'tel:*777*1%23', how:'*777*1#', app:'etisalat money'}
 ];
-let ck = {step:1, method:'vf', name:'', ref:''};
+let ck = {step:1, method:'vf', name:'', phone:'', ref:''};
+let receipt = {data:'', name:''};
+let lastOrder = null;
 function newRef(){ return 'MD-' + Math.random().toString(36).slice(2,6).toUpperCase(); }
 const method = () => METHODS.find(m => m.id === ck.method) || METHODS[0];
 function goCheckout(){
@@ -916,8 +991,8 @@ function goCheckout(){
 }
 function ckStep(n){
   if (n === 2) {
-    const inp = document.getElementById('ckname');
-    if (inp) { ck.name = inp.value.trim(); fieldOk(inp); }
+    const bad = readStep1();
+    if (bad) return;
   }
   if (n === 3 && !ck.ref) ck.ref = newRef();
   ck.step = n; render(); window.scrollTo(0,0);
@@ -931,14 +1006,37 @@ function fieldErr(el, msg){
   if (!m) { m = document.createElement('div'); m.className = 'ferr'; wrap.appendChild(m); }
   m.textContent = msg;
   el.setAttribute('aria-invalid', 'true');
-  el.scrollIntoView({block: 'center', behavior: 'smooth'});
-  try { el.focus({preventScroll: true}); } catch(e) { el.focus(); }
+  try { el.scrollIntoView({block: 'center', behavior: 'smooth'}); } catch(e) { el.scrollIntoView(); }
+  try { el.focus({preventScroll: true}); } catch(e) { try { el.focus(); } catch(e2) {} }
 }
 function fieldOk(el){
   if (!el) return;
   const wrap = el.closest('.field') || el.parentNode;
   if (wrap) wrap.classList.remove('bad');
   el.removeAttribute('aria-invalid');
+}
+function normPhone(v){
+  let d = String(v || '').replace(/[^\d+]/g, '');
+  if (d.indexOf('+20') === 0) d = '0' + d.slice(3);
+  else if (d.indexOf('0020') === 0) d = '0' + d.slice(4);
+  else if (d.indexOf('20') === 0 && d.length === 12) d = '0' + d.slice(2);
+  else if (d.indexOf('+') === 0) d = d.slice(1);
+  return d;
+}
+const phoneOk = p => /^01\d{9}$/.test(p);
+function setNote(id, msg){ const el = document.getElementById(id); if (el) el.textContent = msg || ''; }
+function readStep1(){
+  const n = document.getElementById('ckname'), p = document.getElementById('ckphone');
+  if (n) ck.name = n.value.trim();
+  if (p) ck.phone = normPhone(p.value);
+  fieldOk(n); fieldOk(p);
+  const bad = [];
+  if (!ck.name) { fieldErr(n, 'اكتب اسمك'); bad.push('الاسم'); }
+  else if (ck.name.length < 3) { fieldErr(n, 'الاسم قصير — اكتب الاسم الأول على الأقل'); bad.push('الاسم'); }
+  if (!ck.phone) { fieldErr(p, 'اكتب رقم الموبايل اللي حوّلت منه'); bad.push('رقم الموبايل'); }
+  else if (!phoneOk(ck.phone)) { fieldErr(p, 'الرقم لازم ١١ رقم ويبدأ بـ٠ — مثال 01012345678'); bad.push('رقم الموبايل'); }
+  setNote('fnote', bad.length ? 'ناقص: ' + bad.join('، ') : '');
+  return bad.length ? bad.join('، ') : '';
 }
 function pickMethod(id){ const inp = document.getElementById('ckname'); if (inp) ck.name = inp.value.trim(); ck.method = id; render(); }
 function calcLine(){
@@ -951,6 +1049,7 @@ function orderText(){
   let t = 'ميدار — تأكيد طلب\n';
   if (ck.ref) t += 'رقم الطلب: ' + ck.ref + '\n';
   t += 'الاسم: ' + (ck.name || '—') + '\n';
+  t += 'الموبايل: ' + (ck.phone || '—') + '\n';
   t += 'الكتب:\n';
   cart.forEach(i => { const b = findB(i.id); if (b) t += '• ' + b.t + ' — (' + AR(i.q) + ' × ' + money(b.price) + ' = ' + money(b.price * i.q) + ')' + '\n'; });
   t += 'الحساب: ' + calcLine() + '\n';
@@ -977,14 +1076,18 @@ function safeLine(){
     '<div>التحويل بيتم في تطبيقك انت، والصفحة دي مش بتخصم حاجة ومش بتطلب بيانات بطاقتك.</div></div>';
 }
 function vCheckout(){
-  if (!cart.length) return header() + '<div class="empty"><div class="ic">' + icBag() + '</div><h3>السلة فاضية</h3><p>اختار كتاب الأول وبعدين ادفع.</p><a class="btn btn-gold" href="#/books">شوف الكتب</a></div>' + footer();
+  if (ck.step !== 4 && !cart.length) {
+    return header() + '<div class="empty"><div class="ic">' + icBag() + '</div><h3>السلة فاضية</h3><p>اختار كتاب الأول وبعدين ادفع.</p><a class="btn btn-gold" href="#/books">شوف الكتب</a></div>' + footer();
+  }
   const m = method();
   let body = '';
   if (ck.step === 1) {
     body = '<div class="ckwrap"><div class="sechd" style="padding:16px 2px 6px"><div><h2>بيانات الطلب</h2><p>' + cartWords(count()) + ' · ' + money(total()) + '</p></div></div>' +
-      '<div class="field"><label for="ckname">اسمك <span style="font-weight:700;color:var(--muted)">(مش إلزامي)</span></label>' +
-        '<input id="ckname" type="text" inputmode="text" autocomplete="name" placeholder="اكتب اسمك هنا" value="' + esc(ck.name) + '">' +
-        '<div class="fhint">مش إلزامي — اكتبه لو تحب نناديك باسمك في الرسالة.</div></div>' +
+      '<div class="field"><label for="ckname">اسمك</label>' +
+        '<input id="ckname" type="text" inputmode="text" autocomplete="name" placeholder="اكتب اسمك هنا" value="' + esc(ck.name) + '"></div>' +
+      '<div class="field"><label for="ckphone">رقم الموبايل اللي حوّلت منه</label>' +
+        '<input id="ckphone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx" value="' + esc(ck.phone) + '">' +
+        '<div class="fhint">١١ رقم — يبدأ بـ٠ أو +٢٠. الرقم ده اللي بنطابق عليه التحويل.</div></div>' +
       '<div class="field"><label>طريقة الدفع</label>' +
         METHODS.map(x => '<div class="mcard' + (x.id === ck.method ? ' on' : '') + '" onclick="pickMethod(\'' + x.id + '\')">' +
           '<span class="rd"></span><span class="w">' + (x.id === 'vf' ? icCard() : icWave()) + '</span>' +
@@ -992,8 +1095,9 @@ function vCheckout(){
       '</div>' +
       '<div class="amt"><span>المبلغ المطلوب</span><b>' + money(total()) + '</b></div>' +
       '<p class="calc">' + calcLine() + '</p>' +
+      '<p class="formnote" id="fnote"></p>' +
       '<button class="btn btn-gold" style="width:100%;margin-top:14px" onclick="ckStep(2)">كمّل للتحويل</button>' +
-      '<p class="pnote">هتختار المحفظة، وتحوّل المبلغ، وبعدها تبعت صورة التحويل على واتساب.</p>' +
+      '<p class="pnote">بعد التحويل هترفع صورة الإيصال في آخر خطوة.</p>' +
       '</div>' + safeLine();
   } else if (ck.step === 2) {
     body = '<div class="ckwrap"><div class="sechd" style="padding:16px 2px 6px"><div><h2>حوّل ' + money(total()) + '</h2><p>' + m.name + (ck.name ? ' — ' + esc(ck.name) : '') + '</p></div></div>' +
@@ -1008,21 +1112,313 @@ function vCheckout(){
       '<button class="btn btn-gold" style="width:100%;margin-top:14px" onclick="ckStep(3)">حوّلت المبلغ</button>' +
       '<button class="backlink" onclick="ckStep(1)">‹ رجوع للبيانات</button>' +
       '</div>' + safeLine();
-  } else {
+  } else if (ck.step === 3) {
     const txt = orderText();
-    body = '<div class="ckwrap"><div class="sechd" style="padding:16px 2px 6px"><div><h2>آخر خطوة</h2><p>ابعت الرسالة دي على واتساب مع صورة التحويل</p></div></div>' +
+    body = '<div class="ckwrap"><div class="sechd" style="padding:16px 2px 6px"><div><h2>آخر خطوة</h2><p>ارفع صورة التحويل وأكّد الطلب</p></div></div>' +
       '<div class="oref"><span>رقم الطلب</span><b>' + ck.ref + '</b></div>' +
-      '<div class="msgbox" id="ckmsg">' + esc(txt) + '</div>' +
-      '<button class="btn btn-gold" style="width:100%;margin-top:12px" onclick="copyText(document.getElementById(\'ckmsg\').textContent, this)">انسخ الرسالة</button>' +
+      '<div class="field" id="rcfield"><label>صورة التحويل</label>' +
+        '<input id="rcinput" type="file" accept="image/*" capture="environment" style="display:none" onchange="onReceipt(this)">' +
+        '<input id="rcgal" type="file" accept="image/*" style="display:none" onchange="onReceipt(this)">' +
+        '<div class="upbox" id="upbox">' +
+          '<div class="uic">' + icCam() + '</div>' +
+          '<b>ارفع صورة التحويل</b>' +
+          '<span>صوّر الإيصال بالكاميرا أو اختاره من الاستوديو</span>' +
+          '<div class="upbtns">' +
+            '<button type="button" class="btn-mini" onclick="pickReceipt(\'cam\')">صوّر الإيصال</button>' +
+            '<button type="button" class="btn-mini" onclick="pickReceipt(\'gal\')">اختار من الاستوديو</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="rcprev" id="rcprev" style="display:none"><img id="rcimg" alt="صورة التحويل"><button type="button" class="chg" onclick="clearReceipt()">غيّر الصورة</button></div>' +
+      '</div>' +
+      '<p class="formnote" id="fnote"></p>' +
+      '<button class="btn btn-gold" style="width:100%;margin-top:12px" onclick="confirmOrder()">تأكيد الطلب</button>' +
       '<button class="wabtn" style="margin-top:9px" onclick="sendOrder()">ابعت على واتساب ' + AR(ET_NUM) + '</button>' +
+      '<details class="dtl"><summary>شوف الرسالة اللي هتتبعت</summary>' +
+        '<div class="msgbox" id="ckmsg">' + esc(txt) + '</div>' +
+        '<button class="btn-mini" style="margin-top:8px" onclick="copyText(document.getElementById(\'ckmsg\').textContent, this)">انسخ الرسالة</button>' +
+      '</details>' +
       '<button class="backlink" onclick="ckStep(2)">‹ رجوع للتحويل</button>' +
-      '<p class="pnote">أول ما التحويل يتأكد، الملفات بتوصلك على نفس المحادثة على واتساب.</p>' +
+      '<p class="pnote">صورة التحويل بتتحفظ مع طلبك. وابعت نسخة على واتساب كمان عشان نتأكد أسرع.</p>' +
       '</div>' + safeLine();
+  } else {
+    const o = lastOrder;
+    if (!o) {
+      return header() + '<div class="empty"><div class="ic">' + icBag() + '</div><h3>مفيش طلب</h3><p>ابدأ من الكتب.</p><a class="btn btn-gold" href="#/books">شوف الكتب</a></div>' + footer();
+    }
+    body = '<div class="ckwrap"><div class="step4ok">' +
+        '<div class="big">' + icCheck() + '</div>' +
+        '<h3>تم استلام طلبك</h3>' +
+        '<p>رقم الطلب <b style="direction:ltr;display:inline-block">' + o.ref + '</b><br>حالته دلوقتي <span class="chip-status st-new">مستني تأكيد التحويل</span></p>' +
+      '</div>' +
+      '<div class="oref"><span>الموبايل</span><b style="direction:ltr">' + esc(o.phone) + '</b></div>' +
+      '<a class="btn btn-gold" style="width:100%;margin-top:12px;text-align:center;display:block" href="#/order/' + o.ref + '">تابع طلبك</a>' +
+      '<button class="wabtn" style="margin-top:9px" onclick="sendOrder()">ابعت صورة التحويل على واتساب ' + AR(ET_NUM) + '</button>' +
+      '<p class="pnote">احتفظ برقم الطلب ده. أول ما نتأكد من التحويل، بنبعتلك الملفات على واتساب.</p>' +
+      '<details class="dtl"><summary>شوف تفاصيل الطلب</summary><div class="msgbox">' + esc(orderTextFrom(o)) + '</div></details>' +
+      '</div>';
   }
-  return header() + progressBar() + body + footer();
+  return header() + (ck.step === 4 ? '' : progressBar()) + body + footer();
+}
+
+/* ================= RECEIPT UPLOAD ================= */
+const icCam = () => '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8.5h2.2L7.5 6h9l1.3 2.5H20v10H4z"/><circle cx="12" cy="13" r="3.4"/></svg>';
+const icCheck = () => '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7"/></svg>';
+function pickReceipt(mode){
+  const el = document.getElementById(mode === 'cam' ? 'rcinput' : 'rcgal');
+  if (el) el.click();
+}
+function onReceipt(inp){
+  const f = inp.files && inp.files[0];
+  if (!f) return;
+  if (!/^image\//.test(f.type)) { fieldErr(inp, 'الملف لازم يكون صورة'); return; }
+  shrinkImage(f, 1100, 0.72).then(function(d){
+    receipt = {data: d, name: f.name || 'receipt.jpg'};
+    fieldOk(inp);
+    const box = document.getElementById('upbox'), prev = document.getElementById('rcprev'), img = document.getElementById('rcimg');
+    if (img) img.src = d;
+    if (box) box.style.display = 'none';
+    if (prev) prev.style.display = 'block';
+    setNote('fnote', '');
+  }).catch(function(){
+    fieldErr(inp, 'مش قادرين نقرا الصورة، جرّب صورة تانية');
+  });
+}
+function clearReceipt(){
+  receipt = {data: '', name: ''};
+  const box = document.getElementById('upbox'), prev = document.getElementById('rcprev'), img = document.getElementById('rcimg');
+  if (img) img.removeAttribute('src');
+  if (box) box.style.display = 'block';
+  if (prev) prev.style.display = 'none';
+}
+function shrinkImage(file, max, q){
+  return new Promise(function(resolve, reject){
+    const rd = new FileReader();
+    rd.onerror = function(){ reject(new Error('read')); };
+    rd.onload = function(){
+      const img = new Image();
+      img.onerror = function(){ reject(new Error('decode')); };
+      img.onload = function(){
+        let w = img.naturalWidth, h = img.naturalHeight;
+        if (!w || !h) { reject(new Error('size')); return; }
+        const k = Math.min(1, max / Math.max(w, h));
+        w = Math.round(w * k); h = Math.round(h * k);
+        const c = document.createElement('canvas');
+        c.width = w; c.height = h;
+        const g = c.getContext('2d');
+        g.fillStyle = '#fff'; g.fillRect(0, 0, w, h);
+        g.drawImage(img, 0, 0, w, h);
+        try { resolve(c.toDataURL('image/jpeg', q)); } catch(e) { reject(e); }
+      };
+      img.src = rd.result;
+    };
+    rd.readAsDataURL(file);
+  });
+}
+
+/* ================= ORDER CONFIRM ================= */
+function orderTextFrom(o){
+  const m = {name: o.methodName, num: o.wallet};
+  let t = 'ميدار — تأكيد طلب\n';
+  t += 'رقم الطلب: ' + o.ref + '\n';
+  t += 'الاسم: ' + (o.name || '—') + '\n';
+  t += 'الموبايل: ' + (o.phone || '—') + '\n';
+  t += 'الكتب:\n';
+  (o.items || []).forEach(function(it){ t += '• ' + it.t + ' — (' + AR(it.q) + ' × ' + money(it.price) + ' = ' + money(it.price * it.q) + ')\n'; });
+  const parts = (o.items || []).map(function(it){ return money(it.price * it.q); });
+  t += 'الحساب: ' + parts.join(' + ') + ' = ' + money(o.total) + '\n';
+  t += 'الإجمالي المطلوب: ' + money(o.total) + '\n';
+  t += 'الطريقة: ' + m.name + ' — ' + m.num + '\n';
+  t += 'حوّلت المبلغ، ودي صورة التحويل.';
+  return t;
+}
+function confirmOrder(){
+  const bad = [];
+  const rc = document.getElementById('rcinput');
+  if (!receipt.data) { fieldErr(rc, 'لازم ترفع صورة التحويل'); bad.push('صورة التحويل'); }
+  if (!ck.name) bad.push('الاسم');
+  if (!phoneOk(ck.phone)) bad.push('رقم الموبايل');
+  setNote('fnote', bad.length ? 'ناقص: ' + bad.join('، ') : '');
+  if (!ck.name || !phoneOk(ck.phone)) { ck.step = 1; render(); setTimeout(readStep1, 30); return; }
+  if (bad.length) return;
+  const o = {
+    ref: ck.ref || newRef(),
+    name: ck.name,
+    phone: ck.phone,
+    items: cart.map(function(i){ const b = findB(i.id); return b ? {id: b.id, t: b.t, q: i.q, price: b.price} : null; }).filter(Boolean),
+    total: total(),
+    method: ck.method,
+    methodName: method().name,
+    wallet: method().num,
+    receipt: receipt.data,
+    receiptName: receipt.name,
+    createdAt: new Date().toISOString(),
+    status: 'new'
+  };
+  api.submitOrder(o).then(function(ok){
+    if (!ok) { fieldErr(rc, 'مش قادرين نحفظ الصورة — جرّب صورة أصغر'); setNote('fnote', 'مش قادرين نحفظ الطلب على الجهاز'); return; }
+    lastOrder = o;
+    cart = []; save(); paintBar();
+    receipt = {data: '', name: ''};
+    ck.step = 4; render(); window.scrollTo(0, 0);
+  });
 }
 const icCard = () => '<svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="14" height="9.5" rx="2"/><path d="M3 8.8h14"/></svg>';
 const icWave = () => '<svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.2 12.6a6.6 6.6 0 0 1 0-5.2M7.4 14.4a9.6 9.6 0 0 1 0-8.8M12.6 5.6a9.6 9.6 0 0 1 0 8.8M15.8 7.4a6.6 6.6 0 0 1 0 5.2"/></svg>';
+
+/* ================= ORDERS API (storage layer) ================= */
+const STORE = {orders: 'meydar_orders', pin: 'meydar_admin_pin'};
+const STATUS_LABEL = {new: 'جديد', confirmed: 'تم التأكيد', delivered: 'تم التسليم', rejected: 'مرفوض'};
+const STATUS_CLASS = {new: 'st-new', confirmed: 'st-confirmed', delivered: 'st-delivered', rejected: 'st-rejected'};
+const api = (function(){
+  const read = function(k){ try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch(e) { return null; } };
+  const write = function(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch(e) { return false; } };
+  async function submitOrder(o){
+    const all = read(STORE.orders) || [];
+    all.unshift(o);
+    const ok = write(STORE.orders, all);
+    if (ok) { try { await notify(o); } catch(e) {} }
+    return ok;
+  }
+  async function listOrders(){ return read(STORE.orders) || []; }
+  async function getOrder(ref){ return (read(STORE.orders) || []).filter(function(o){ return o.ref === ref; })[0] || null; }
+  async function setStatus(ref, st){
+    const all = read(STORE.orders) || [];
+    const o = all.filter(function(x){ return x.ref === ref; })[0];
+    if (o) { o.status = st; o.updatedAt = new Date().toISOString(); write(STORE.orders, all); }
+    return o || null;
+  }
+  /* hook for the backend: Supabase Edge Function → Telegram.
+     مفيش أي توكن في الملف ده، والتوكن لازم يفضل على السيرفر. */
+  async function notify(o){ return {sent: false, reason: 'no-backend'}; }
+  async function sha(txt){
+    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(txt));
+    return Array.prototype.map.call(new Uint8Array(buf), function(b){ return ('0' + b.toString(16)).slice(-2); }).join('');
+  }
+  async function hasPin(){ return !!localStorage.getItem(STORE.pin); }
+  async function setPin(pin){ localStorage.setItem(STORE.pin, await sha(pin)); return true; }
+  async function checkPin(pin){ return localStorage.getItem(STORE.pin) === (await sha(pin)); }
+  return {submitOrder: submitOrder, listOrders: listOrders, getOrder: getOrder, setStatus: setStatus,
+          notify: notify, hasPin: hasPin, setPin: setPin, checkPin: checkPin, backend: 'local'};
+})();
+
+function fmtTime(iso){
+  const d = new Date(iso);
+  if (isNaN(d.getTime())) return '';
+  const p2 = function(n){ return ('0' + n).slice(-2); };
+  return AR(d.getDate()) + '/' + AR(d.getMonth() + 1) + ' — ' + AR(d.getHours()) + ':' + AR(p2(d.getMinutes()));
+}
+
+/* ================= ADMIN ================= */
+let adm = {unlocked: false, orders: null, open: null, err: ''};
+function adminSetPin(){
+  const a = document.getElementById('admpin'), b = document.getElementById('admpin2');
+  fieldOk(a); fieldOk(b);
+  const v = a ? a.value.trim() : '';
+  if (v.length < 4) { fieldErr(a, 'كلمة السر ٤ حروف على الأقل'); adm.err = 'ناقص: كلمة السر'; render(); return; }
+  if (v !== (b ? b.value.trim() : '')) { fieldErr(b, 'الكلمتين مش زي بعض'); adm.err = 'الكلمتين مش زي بعض'; render(); return; }
+  api.setPin(v).then(function(){ adm.unlocked = true; adm.err = ''; render(); });
+}
+function adminLogin(){
+  const a = document.getElementById('admpin');
+  fieldOk(a);
+  const v = a ? a.value.trim() : '';
+  if (!v) { fieldErr(a, 'اكتب كلمة السر'); adm.err = 'ناقص: كلمة السر'; render(); return; }
+  api.checkPin(v).then(function(ok){
+    if (!ok) { adm.err = 'كلمة السر غلط'; render(); const el = document.getElementById('admpin'); if (el) fieldErr(el, 'كلمة السر غلط'); return; }
+    adm.unlocked = true; adm.err = ''; render();
+  });
+}
+function admStatus(ref, st){
+  api.setStatus(ref, st).then(function(){ adm.orders = null; render(); });
+}
+function admReceipt(ref){ adm.open = ref; render(); }
+function admCloseReceipt(){ adm.open = null; render(); }
+function admRefresh(){ adm.orders = null; render(); }
+function orderCard(o){
+  const st = o.status || 'new';
+  return '<div class="ocard"><div class="top"><span class="ref">' + esc(o.ref) + '</span>' +
+      '<span class="chip-status ' + (STATUS_CLASS[st] || 'st-new') + '">' + (STATUS_LABEL[st] || 'جديد') + '</span></div>' +
+    '<div class="meta">' + esc(o.name || '—') + ' · ' + fmtTime(o.createdAt) + '<br>' +
+      esc(o.methodName || '') + ' — <span dir="ltr">' + esc(o.wallet || '') + '</span> · <b>' + money(o.total) + '</b></div>' +
+    '<div class="items">' + (o.items || []).map(function(it){ return esc(it.t) + ' (' + AR(it.q) + ')'; }).join(' · ') + '</div>' +
+    (o.receipt ? '<div class="thumb" onclick="admReceipt(\'' + o.ref + '\')"><img src="' + o.receipt + '" alt="إيصال"></div>' : '<div class="items">مفيش صورة إيصال</div>') +
+    '<div class="acts">' +
+      '<button class="' + (st === 'confirmed' ? 'on' : '') + '" onclick="admStatus(\'' + o.ref + '\',\'confirmed\')">تم التأكيد</button>' +
+      '<button class="' + (st === 'delivered' ? 'on' : '') + '" onclick="admStatus(\'' + o.ref + '\',\'delivered\')">تم التسليم</button>' +
+      '<button class="' + (st === 'rejected' ? 'on' : '') + '" onclick="admStatus(\'' + o.ref + '\',\'rejected\')">رفض</button>' +
+    '</div></div>';
+}
+function vAdmin(){
+  const hasPin = !!localStorage.getItem(STORE.pin);
+  if (!adm.unlocked) {
+    return header() + '<div class="gate">' +
+      '<h2>' + (hasPin ? 'لوحة الإدارة' : 'اعمل كلمة سر للوحة') + '</h2>' +
+      '<p>' + (hasPin ? 'ادخل كلمة السر عشان تشوف الطلبات.' : 'كلمة السر بتتحفظ مشفّرة على الجهاز ده بس، ومش موجودة في كود الموقع.') + '</p>' +
+      '<div class="field"><label for="admpin">كلمة السر</label><input id="admpin" type="password" autocomplete="current-password" placeholder="••••"></div>' +
+      (hasPin ? '' : '<div class="field"><label for="admpin2">تأكيد كلمة السر</label><input id="admpin2" type="password" autocomplete="new-password" placeholder="••••"></div>') +
+      '<p class="formnote" id="admerr">' + esc(adm.err) + '</p>' +
+      '<button class="btn btn-gold" style="width:100%;margin-top:12px" onclick="' + (hasPin ? 'adminLogin()' : 'adminSetPin()') + '">' + (hasPin ? 'دخول' : 'حفظ كلمة السر') + '</button>' +
+      '</div>' + footer();
+  }
+  if (!adm.orders) {
+    api.listOrders().then(function(l){ adm.orders = l; render(); });
+    return header() + '<div class="ckwrap"><p class="pnote">بيتحمّل…</p></div>' + footer();
+  }
+  const groups = {}, order = [];
+  adm.orders.forEach(function(o){ const k = o.phone || '—'; if (!groups[k]) { groups[k] = []; order.push(k); } groups[k].push(o); });
+  const list = order.length ? order.map(function(ph){
+    const arr = groups[ph];
+    const sum = arr.reduce(function(a, o){ return a + (o.total || 0); }, 0);
+    return '<div class="ogrp"><div class="gh"><span dir="ltr">' + esc(ph) + '</span><small>' + AR(arr.length) + ' طلب · ' + money(sum) + '</small></div>' +
+      arr.map(orderCard).join('') + '</div>';
+  }).join('') : '<div class="gate"><h2>مفيش طلبات لسه</h2><p>أول ما حد يبعت طلب هتلاقيه هنا.</p></div>';
+  const openO = adm.open ? (adm.orders.filter(function(o){ return o.ref === adm.open; })[0]) : null;
+  return header() + '<div class="ckwrap">' +
+      '<div class="admhead"><h2>الطلبات (' + AR(adm.orders.length) + ')</h2>' +
+        '<div class="row"><button class="btn-mini" onclick="admRefresh()">تحديث</button>' +
+        '<button class="btn-mini" onclick="adm.unlocked=false;adm.orders=null;render()">خروج</button></div></div>' +
+      '<p class="pnote" style="text-align:start">الطلبات محفوظة على الجهاز ده لحد ما نركّب قاعدة البيانات.</p>' +
+      list +
+    '</div>' +
+    (openO && openO.receipt ? '<div class="overlay" onclick="admCloseReceipt()"><button class="x">×</button><img src="' + openO.receipt + '" alt="إيصال التحويل"></div>' : '') +
+    footer();
+}
+
+/* ================= ORDER TRACKING ================= */
+let trackCache = {};
+function vTrack(ref){
+  const hit = trackCache[ref];
+  if (!hit || (Date.now() - hit.t) > 5000) {
+    api.getOrder(ref).then(function(o){ trackCache[ref] = {o: o, t: Date.now()}; render(); });
+    if (!hit) return header() + '<div class="ckwrap"><p class="pnote">بندوّر على الطلب…</p></div>' + footer();
+  }
+  const o = (trackCache[ref] || {}).o;
+  if (!o) {
+    return header() + '<div class="gate"><h2>مفيش طلب بالرقم ده</h2>' +
+      '<p>اتأكد من رقم الطلب. الطلبات بتتحفظ على الجهاز اللي اتبعتت منه لحد ما نركّب قاعدة البيانات.</p>' +
+      '<a class="btn btn-gold" href="#/" style="display:block;text-align:center;margin-top:12px">الرئيسية</a></div>' + footer();
+  }
+  const st = o.status || 'new';
+  const steps = [
+    {k: 'new', t: 'تم استلام الطلب', d: 'مستني تأكيد التحويل'},
+    {k: 'confirmed', t: 'تم تأكيد التحويل', d: 'الملفات بقت جاهزة'},
+    {k: 'delivered', t: 'تم التسليم', d: 'الملفات اتبعتت على واتساب'}
+  ];
+  const idx = steps.map(function(x){ return x.k; }).indexOf(st);
+  const tl = steps.map(function(x, i){
+    const cls = st === 'rejected' ? '' : (i < idx ? 'done' : (i === idx ? 'now' : ''));
+    return '<div class="stp ' + cls + '"><span class="d">' + (i < idx ? '✓' : AR(i + 1)) + '</span>' +
+      '<p><b>' + x.t + '</b><br>' + x.d + '</p></div>';
+  }).join('');
+  return header() + '<div class="ckwrap">' +
+      '<div class="sechd" style="padding:16px 2px 6px"><div><h2>طلبك</h2><p>رقم الطلب ' + esc(o.ref) + '</p></div></div>' +
+      '<div class="oref"><span>الحالة</span><span class="chip-status ' + (STATUS_CLASS[st] || 'st-new') + '">' + (STATUS_LABEL[st] || 'جديد') + '</span></div>' +
+      (st === 'rejected' ? '<p class="formnote">الطلب مرفوض — كلّمنا على واتساب لو في حاجة مش واضحة.</p>' : '') +
+      '<div class="tl">' + tl + '</div>' +
+      '<details class="dtl"><summary>تفاصيل الطلب</summary><div class="msgbox">' + esc(orderTextFrom(o)) + '</div></details>' +
+      '<a class="btn btn-gold" href="https://wa.me/' + WA + '" target="_blank" rel="noopener" style="display:block;text-align:center;margin-top:12px">كلّمنا على واتساب</a>' +
+    '</div>' + footer();
+}
 
 /* ================= ROUTER ================= */
 function route(){
@@ -1034,6 +1430,8 @@ function route(){
   else if (h === '#/cart') html = vCart();
   else if (h === '#/checkout') html = vCheckout();
   else if (h === '#/how') html = vHow();
+  else if (h.indexOf('#/order/') === 0) html = vTrack(h.slice(8));
+  else if (h === '#/admin') html = vAdmin();
   else html = vHome();
   document.getElementById('app').innerHTML = html;
   closeSheet();
