@@ -67,14 +67,24 @@ button{font-family:inherit;color:inherit}
 
 /* ============ HERO ============ */
 .hero{position:relative;overflow:hidden;padding-bottom:4px}
-.heroin{position:relative;z-index:2;padding:0 20px;text-align:right}
+.aurora{position:absolute;left:-15%;right:-15%;top:-60px;height:250px;pointer-events:none;filter:blur(22px);
+  background:
+   linear-gradient(180deg, rgba(235,178,74,.5) 0%, rgba(235,178,74,0) 58%),
+   radial-gradient(50% 92% at 18% 4%, rgba(238,182,66,.92) 0%, rgba(238,182,66,0) 70%),
+   radial-gradient(44% 88% at 82% -2%, rgba(224,148,96,.72) 0%, rgba(224,148,96,0) 72%),
+   radial-gradient(42% 66% at 52% 34%, rgba(255,234,186,.95) 0%, rgba(255,234,186,0) 70%)}
+.glow{position:absolute;border-radius:50%;filter:blur(26px);pointer-events:none}
+.glow.g1{width:250px;height:250px;right:-90px;top:60px;background:rgba(240,199,107,.42)}
+.glow.g2{width:210px;height:210px;left:-80px;top:300px;background:rgba(226,205,166,.55)}
+.heroin{position:relative;z-index:2;padding:0 20px;text-align:center}
+.eyebrow{display:inline-flex;align-items:center;gap:6px;margin-top:14px;font-size:10.5px;font-weight:800;
+  letter-spacing:.2px;color:#7A6A4A;background:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.9);
+  padding:5px 11px;border-radius:999px;box-shadow:0 6px 16px rgba(80,58,18,.08)}
+.eyebrow i{width:6px;height:6px;border-radius:50%;background:var(--gold2);box-shadow:0 0 0 3px rgba(231,185,63,.2)}
 h1{font-family:var(--f-disp);font-size:33px;line-height:1.22;font-weight:800;letter-spacing:-.3px;margin-top:12px}
-h1 em{font-style:normal;color:inherit}
-.sub{margin:11px 0 0;max-width:100%;font-size:12.5px;line-height:1.8;color:var(--ink2)}
-.ctas{display:flex;gap:9px;margin-top:16px;justify-content:flex-start}
-.ctas .btn{flex:0 0 auto;min-width:0;padding:13px 30px}
-.ctas-link{display:inline-flex;align-items:center;gap:4px;margin-top:13px;font-size:12.5px;font-weight:800;color:var(--ink2);
-  text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;text-decoration-color:rgba(120,95,40,.45)}
+h1 em{font-style:normal;color:var(--gold-d);position:relative}
+.sub{margin:11px auto 0;max-width:320px;font-size:12.5px;line-height:1.8;color:var(--ink2)}
+.ctas{display:flex;gap:9px;margin-top:16px}
 .btn{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;padding:13px 10px;border-radius:11px;
   font-family:var(--f-disp);font-size:14px;font-weight:800;border:0;cursor:pointer}
 .btn-gold{color:#2B1F00;background:linear-gradient(180deg,#F7D57F 0%,#E7B93F 48%,#D3A02A 100%);
@@ -518,7 +528,11 @@ body.hasbar{padding-bottom:86px}
 @media (prefers-reduced-motion:reduce){
   .rv{opacity:1;transform:none;transition:none}
   .cv3d{transition:none}
+  .aurora,.glow{animation:none}
 }
+@keyframes drift{0%{transform:translate3d(0,0,0)}50%{transform:translate3d(-14px,10px,0)}100%{transform:translate3d(0,0,0)}}
+.aurora{animation:drift 22s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.aurora{animation:none}}
 /* ============ RECEIPT / ADMIN / TRACK ============ */
 .upbox{margin-top:8px;padding:18px 14px;border-radius:16px;border:1.5px dashed rgba(170,135,70,.55);
   background:rgba(255,255,255,.55);text-align:center}
@@ -608,6 +622,7 @@ body.hasbar{padding-bottom:86px}
   .hero{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:20px;
     padding:30px 48px 24px}
   .heroin{text-align:right;padding:0}
+  .eyebrow{margin-top:0;font-size:12px}
   h1{font-size:54px;line-height:1.14;margin-top:16px}
   .sub{margin:16px 0 0;max-width:430px;font-size:15px;line-height:1.85}
   .ctas{justify-content:flex-start;gap:12px;margin-top:24px}
@@ -953,12 +968,13 @@ function card(b){
 /* ================= VIEWS ================= */
 function vHome(){
   return header() +
-  '<div class="hero">' +
+  '<div class="hero"><span class="aurora"></span><span class="glow g1"></span><span class="glow g2"></span>' +
     '<div class="heroin">' +
+      '<span class="eyebrow"><i></i>سلسلة ميدار — ٦ كتب PDF للأطفال</span>' +
       '<h1>حروف عربية<br>بتكبر مع <em>طفلك</em></h1>' +
       '<p class="sub">ست كتب من ٤ لـ٧ سنين — جُمَل قصيرة، كلمات مكرّرة، ورسومات مصمّمة خصيصًا للسلسلة.</p>' +
-      '<div class="ctas"><a class="btn btn-gold" href="#/books">اشتري دلوقتي</a></div>' +
-      '<a class="ctas-link" href="#/how">شوف الطريقة</a>' +
+      '<div class="ctas"><a class="btn btn-gold" href="#/books">اشتري دلوقتي</a>' +
+        '<a class="btn btn-glass" href="#/how">شوف الطريقة</a></div>' +
     '</div>' + carouselHTML() +
   '</div>' +
   '<div class="stats">' +
