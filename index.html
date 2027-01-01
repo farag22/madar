@@ -46,8 +46,6 @@ img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
 button{font-family:inherit;color:inherit}
 .page{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column}
-.deco{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
-.deco span{position:absolute;border-radius:50%;filter:blur(54px)}
 
 /* ============ HEADER ============ */
 .hd{position:sticky;top:8px;z-index:40;margin:8px 12px 0;padding:9px 12px;border-radius:18px;
@@ -69,25 +67,15 @@ button{font-family:inherit;color:inherit}
 
 /* ============ HERO ============ */
 .hero{position:relative;overflow:hidden;padding-bottom:4px}
-.aurora{position:absolute;left:-15%;right:-15%;top:-60px;height:250px;pointer-events:none;filter:blur(22px);
-  background:
-   linear-gradient(180deg, rgba(235,178,74,.5) 0%, rgba(235,178,74,0) 58%),
-   radial-gradient(50% 92% at 18% 4%, rgba(238,182,66,.92) 0%, rgba(238,182,66,0) 70%),
-   radial-gradient(44% 88% at 82% -2%, rgba(224,148,96,.72) 0%, rgba(224,148,96,0) 72%),
-   radial-gradient(42% 66% at 52% 34%, rgba(255,234,186,.95) 0%, rgba(255,234,186,0) 70%)}
-.glow{position:absolute;border-radius:50%;filter:blur(26px);pointer-events:none}
-.glow.g1{width:250px;height:250px;right:-90px;top:60px;background:rgba(240,199,107,.42)}
-.glow.g2{width:210px;height:210px;left:-80px;top:300px;background:rgba(226,205,166,.55)}
-.heroin{position:relative;z-index:2;padding:0 20px;text-align:center}
-.eyebrow{display:inline-flex;align-items:center;gap:6px;margin-top:14px;font-size:10.5px;font-weight:800;
-  letter-spacing:.2px;color:#7A6A4A;background:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.9);
-  padding:5px 11px;border-radius:999px;box-shadow:0 6px 16px rgba(80,58,18,.08)}
-.eyebrow i{width:6px;height:6px;border-radius:50%;background:var(--gold2);box-shadow:0 0 0 3px rgba(231,185,63,.2)}
+.heroin{position:relative;z-index:2;padding:0 20px;text-align:right}
 h1{font-family:var(--f-disp);font-size:33px;line-height:1.22;font-weight:800;letter-spacing:-.3px;margin-top:12px}
-h1 em{font-style:normal;color:var(--gold-d);position:relative}
-.sub{margin:11px auto 0;max-width:320px;font-size:12.5px;line-height:1.8;color:var(--ink2)}
-.ctas{display:flex;gap:9px;margin-top:16px}
-.btn{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;padding:13px 10px;border-radius:14px;
+h1 em{font-style:normal;color:inherit}
+.sub{margin:11px 0 0;max-width:100%;font-size:12.5px;line-height:1.8;color:var(--ink2)}
+.ctas{display:flex;gap:9px;margin-top:16px;justify-content:flex-start}
+.ctas .btn{flex:0 0 auto;min-width:0;padding:13px 30px}
+.ctas-link{display:inline-flex;align-items:center;gap:4px;margin-top:13px;font-size:12.5px;font-weight:800;color:var(--ink2);
+  text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;text-decoration-color:rgba(120,95,40,.45)}
+.btn{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;padding:13px 10px;border-radius:11px;
   font-family:var(--f-disp);font-size:14px;font-weight:800;border:0;cursor:pointer}
 .btn-gold{color:#2B1F00;background:linear-gradient(180deg,#F7D57F 0%,#E7B93F 48%,#D3A02A 100%);
   border:1px solid rgba(255,255,255,.6);
@@ -133,9 +121,8 @@ h1 em{font-style:normal;color:var(--gold-d);position:relative}
 .dots button.on{width:16px;border-radius:3px;background:var(--gold)}
 
 /* ============ STATS ============ */
-.stats{display:grid;grid-template-columns:1fr 1fr 1fr;margin:6px 16px 0;padding:12px 6px;border-radius:18px;
-  background:rgba(255,255,255,.62);border:var(--glass-b);backdrop-filter:blur(14px) saturate(170%);
-  -webkit-backdrop-filter:blur(14px) saturate(170%);box-shadow:var(--sh-soft)}
+.stats{display:grid;grid-template-columns:1fr 1fr 1fr;margin:6px 16px 0;padding:12px 6px;border-radius:10px;
+  background:rgba(255,255,255,.55);border:1px solid rgba(160,130,70,.16)}
 .stats div{text-align:center;font-size:10.5px;color:var(--muted);font-weight:800;line-height:1.3;
   border-inline-end:1px solid rgba(160,130,70,.16)}
 .stats div:last-child{border:0}
@@ -153,11 +140,11 @@ section{position:relative;z-index:2;margin-top:26px}
   scrollbar-width:none}
 .rail::-webkit-scrollbar{display:none}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;padding:2px 16px 4px}
-.bcard{flex:0 0 156px;scroll-snap-align:start;background:rgba(255,255,255,.72);border:var(--glass-b);
-  border-radius:18px;padding:9px 9px 10px;box-shadow:var(--sh-soft);backdrop-filter:blur(10px);cursor:pointer}
+.bcard{flex:0 0 156px;scroll-snap-align:start;background:rgba(255,255,255,.62);border:1px solid rgba(160,130,70,.16);
+  border-radius:10px;padding:9px 9px 10px;cursor:pointer}
 .grid .bcard{flex:none}
 .bcard .cv{position:relative;border-radius:12px;overflow:hidden;background:#EADFC6;
-  box-shadow:0 10px 22px rgba(50,35,10,.22), 0 2px 6px rgba(50,35,10,.14);transform:perspective(600px) rotateY(-4deg);
+  box-shadow:0 1px 3px rgba(50,35,10,.14), 0 8px 18px rgba(50,35,10,.14);transform:perspective(600px) rotateY(-4deg);
   transform-origin:100% 50%}
 .bcard .cv img{width:100%;height:auto;object-fit:contain}
 .pdfb{position:absolute;top:7px;left:7px;z-index:3;font-size:8.5px;font-weight:800;letter-spacing:.4px;
@@ -177,9 +164,8 @@ section{position:relative;z-index:2;margin-top:26px}
   box-shadow:0 2px 6px rgba(150,110,20,.3), 0 1px 0 rgba(255,255,255,.5) inset}
 
 /* ============ PREVIEW STRIP ============ */
-.prev{display:flex;align-items:center;gap:11px;margin:0 16px;padding:12px 13px;border-radius:18px;
-  background:var(--glass);border:var(--glass-b);backdrop-filter:blur(14px) saturate(170%);
-  -webkit-backdrop-filter:blur(14px) saturate(170%);box-shadow:var(--sh-soft)}
+.prev{display:flex;align-items:center;gap:11px;margin:0 16px;padding:12px 13px;border-radius:10px;
+  background:rgba(255,255,255,.5);border:1px solid rgba(160,130,70,.16)}
 .prev .pic{flex:0 0 36px;height:36px;border-radius:11px;display:grid;place-items:center;color:var(--gold-d);
   background:linear-gradient(180deg,rgba(255,252,242,.95),rgba(250,236,205,.9));border:1px solid rgba(255,255,255,.9);
   box-shadow:0 2px 5px rgba(80,58,18,.1)}
@@ -188,18 +174,16 @@ section{position:relative;z-index:2;margin-top:26px}
 .prev .go{margin-inline-start:auto;display:flex;align-items:center;gap:2px;font-size:11px;font-weight:800;color:var(--gold-d);white-space:nowrap;background:none;border:0;cursor:pointer}
 
 /* ============ BUNDLE ============ */
-.bundle{position:relative;margin:0 16px;padding:20px 18px 18px;border-radius:22px;overflow:hidden;
-  background:linear-gradient(150deg,#1E3F5C 0%,#122A41 60%,#0D2135 100%);color:#F5EBD8;
-  box-shadow:var(--sh-deep)}
-.bundle .halo{position:absolute;left:-40px;top:-60px;width:220px;height:220px;border-radius:50%;
-  background:radial-gradient(circle,rgba(231,185,63,.35),rgba(231,185,63,0) 70%);filter:blur(10px)}
+.bundle{position:relative;margin:0 16px;padding:20px 18px 18px;border-radius:14px;overflow:hidden;
+  background:linear-gradient(160deg,#1E3F5C 0%,#122A41 70%);color:#F5EBD8;
+  box-shadow:0 2px 6px rgba(20,40,60,.16), 0 14px 30px rgba(20,40,60,.16)}
 .bundle .kick{position:relative;font-size:10px;font-weight:800;letter-spacing:.6px;color:#E7C173}
 .bundle h3{position:relative;font-family:var(--f-disp);font-size:20px;font-weight:800;margin-top:5px}
 .prices{position:relative;display:flex;align-items:center;gap:9px;margin-top:12px;flex-wrap:wrap}
 .prices .now{font-family:var(--f-disp);font-size:29px;font-weight:800;color:#F7D57F;line-height:1}
 .prices .was{font-size:12px;color:rgba(245,235,216,.55);text-decoration:line-through}
-.prices .save{font-size:10px;font-weight:800;color:#122A41;background:linear-gradient(180deg,#F7D57F,#E0AF33);
-  border-radius:7px;padding:2px 7px}
+.prices .save{font-size:10px;font-weight:800;color:#122A41;background:#E7B93F;
+  border-radius:5px;padding:2px 7px}
 .per{position:relative;font-size:11px;color:rgba(245,235,216,.7);margin-top:6px}
 .minis{position:relative;display:flex;gap:4px;margin-top:13px}
 .minis img{width:34px;height:44px;object-fit:contain;border-radius:4px;background:rgba(255,255,255,.08);box-shadow:0 6px 14px rgba(0,0,0,.35)}
@@ -207,8 +191,8 @@ section{position:relative;z-index:2;margin-top:26px}
 
 /* ============ STEPS ============ */
 .steps{display:grid;gap:9px;padding:0 16px}
-.step{display:flex;gap:11px;align-items:flex-start;padding:12px 14px;border-radius:16px;
-  background:rgba(255,255,255,.72);border:var(--glass-b);box-shadow:var(--sh-soft)}
+.step{display:flex;gap:11px;align-items:flex-start;padding:12px 14px;border-radius:10px;
+  background:rgba(255,255,255,.55);border:1px solid rgba(160,130,70,.16)}
 .step .n{flex:0 0 26px;height:26px;border-radius:9px;display:grid;place-items:center;font-family:var(--f-disp);
   font-size:12.5px;font-weight:800;color:#2B1F00;background:linear-gradient(180deg,#F6D481,#DFAE38);
   box-shadow:0 2px 5px rgba(150,110,20,.28), 0 1px 0 rgba(255,255,255,.6) inset}
@@ -216,13 +200,11 @@ section{position:relative;z-index:2;margin-top:26px}
 .step p{font-size:11px;color:var(--muted);line-height:1.55;margin-top:1px}
 
 /* ============ PAY CARD ============ */
-.pay{margin:12px 16px 0;padding:15px 14px 13px;border-radius:20px;background:var(--glass);
-  border:var(--glass-b);backdrop-filter:blur(16px) saturate(175%);-webkit-backdrop-filter:blur(16px) saturate(175%);
-  box-shadow:var(--sh-soft)}
+.pay{margin:12px 16px 0;padding:15px 14px 13px;border-radius:12px;background:rgba(255,255,255,.55);
+  border:1px solid rgba(160,130,70,.16)}
 .payh{display:flex;align-items:center;gap:10px}
 .payh .w{flex:0 0 38px;height:38px;border-radius:12px;display:grid;place-items:center;color:var(--gold-d);
-  background:linear-gradient(180deg,#FFF9EC,#F7E7C2);border:1px solid rgba(255,255,255,.95);
-  box-shadow:0 2px 6px rgba(120,85,10,.14), 0 1px 0 #fff inset}
+  background:rgba(246,228,188,.55);border:1px solid rgba(196,166,100,.28)}
 .payh h4{font-size:13px;font-weight:800}
 .payh p{font-size:10.5px;color:var(--muted);margin-top:1px}
 .wal{display:flex;align-items:center;gap:9px;margin-top:9px;padding:10px 11px;border-radius:14px;
@@ -250,11 +232,11 @@ section{position:relative;z-index:2;margin-top:26px}
 
 /* ============ WHY ============ */
 .why{display:grid;gap:9px;padding:0 16px}
-.wrow{display:flex;gap:12px;align-items:flex-start;padding:13px 14px;border-radius:16px;
-  background:rgba(255,255,255,.7);border:var(--glass-b);box-shadow:var(--sh-soft)}
-.wrow .ic{flex:0 0 36px;height:36px;border-radius:11px;display:grid;place-items:center;color:var(--gold-d);
-  background:linear-gradient(180deg,#FFF9EC,#F6E4BC);border:1px solid rgba(255,255,255,.95);
-  box-shadow:0 2px 6px rgba(120,85,10,.12)}
+.wrow{display:flex;gap:14px;align-items:flex-start;padding:15px 0;background:none;
+  border-bottom:1px solid rgba(160,130,70,.18)}
+.wrow:last-child{border-bottom:0}
+.wrow .ic{flex:0 0 36px;height:36px;border-radius:9px;display:grid;place-items:center;color:var(--gold-d);
+  background:rgba(246,228,188,.55);border:1px solid rgba(196,166,100,.28)}
 .wrow h4{font-size:13px;font-weight:800}
 .wrow p{font-size:11px;color:var(--muted);line-height:1.6;margin-top:2px}
 
@@ -263,9 +245,7 @@ section{position:relative;z-index:2;margin-top:26px}
 .crumbs{display:flex;align-items:center;gap:4px;font-size:10.5px;font-weight:800;color:var(--muted);padding:14px 2px 0}
 .crumbs a{color:var(--gold-d)}
 .pstage{position:relative;margin-top:10px;padding:22px 0 8px;display:grid;place-items:center;overflow:hidden}
-.pstage .halo{position:absolute;width:250px;height:250px;border-radius:50%;filter:blur(34px);
-  background:radial-gradient(circle,rgba(238,182,66,.5),rgba(238,182,66,0) 70%)}
-.pstage .big{position:relative;width:206px;border-radius:6px 12px 12px 6px;overflow:hidden;
+.pstage .big{position:relative;width:206px;border-radius:4px 8px 8px 4px;overflow:hidden;
   transform:perspective(900px) rotateY(-8deg) rotateX(2deg);
   box-shadow:0 6px 14px rgba(50,35,10,.16), 0 34px 60px rgba(50,35,10,.3), 0 60px 90px rgba(50,35,10,.14)}
 .pstage .big img{width:100%;height:auto;object-fit:contain}
@@ -292,8 +272,8 @@ section{position:relative;z-index:2;margin-top:26px}
 
 /* ============ CART ============ */
 .cwrap{padding:0 16px}
-.citem{display:flex;gap:11px;align-items:center;padding:11px;border-radius:16px;background:rgba(255,255,255,.72);
-  border:var(--glass-b);box-shadow:var(--sh-soft);margin-bottom:9px}
+.citem{display:flex;gap:11px;align-items:center;padding:11px;border-radius:10px;background:rgba(255,255,255,.55);
+  border:1px solid rgba(160,130,70,.16);margin-bottom:9px}
 .citem img{width:52px;height:52px;border-radius:9px;object-fit:contain;background:#EADFC6;box-shadow:0 6px 14px rgba(50,35,10,.2)}
 .citem .inf{flex:1;min-width:0}
 .citem h4{font-size:12px;font-weight:800;line-height:1.35}
@@ -304,21 +284,22 @@ section{position:relative;z-index:2;margin-top:26px}
 .qty span{min-width:22px;text-align:center;font-family:var(--f-disp);font-size:13px;font-weight:800}
 .citem .del{border:0;background:none;color:#B4695E;font-size:10px;font-weight:800;cursor:pointer;padding:4px}
 .tot{display:flex;align-items:center;justify-content:space-between;margin:14px 0 4px;padding:13px 14px;
-  border-radius:16px;background:linear-gradient(150deg,#1E3F5C,#122A41);color:#F5EBD8;box-shadow:var(--sh-deep)}
+  border-radius:10px;background:linear-gradient(160deg,#1E3F5C,#122A41);color:#F5EBD8;
+  box-shadow:0 2px 6px rgba(20,40,60,.16), 0 12px 26px rgba(20,40,60,.14)}
 .tot span{font-size:11.5px;font-weight:800;color:rgba(245,235,216,.75)}
 .tot b{font-family:var(--f-disp);font-size:24px;font-weight:800;color:#F7D57F}
 .calc{text-align:center;font-size:12.5px;font-weight:900;color:#6A5636;margin-top:8px;letter-spacing:.2px}
 .empty{padding:44px 20px;text-align:center}
-.empty .ic{width:64px;height:64px;border-radius:20px;margin:0 auto 14px;display:grid;place-items:center;color:var(--gold-d);
-  background:rgba(255,255,255,.7);border:var(--glass-b);box-shadow:var(--sh-soft)}
+.empty .ic{width:64px;height:64px;border-radius:14px;margin:0 auto 14px;display:grid;place-items:center;color:var(--gold-d);
+  background:rgba(255,255,255,.55);border:1px solid rgba(160,130,70,.16)}
 .empty h3{font-family:var(--f-disp);font-size:17px;font-weight:800}
 .empty p{font-size:11.5px;color:var(--muted);margin-top:5px}
 .empty .btn{margin:16px auto 0;max-width:220px}
 
 /* ============ CHECKOUT ============ */
 .ckwrap{padding:0 16px}
-.prog{position:relative;display:flex;margin:14px 16px 0;padding:12px 8px;border-radius:16px;
-  background:rgba(255,255,255,.66);border:var(--glass-b);box-shadow:var(--sh-soft);backdrop-filter:blur(10px)}
+.prog{position:relative;display:flex;margin:14px 16px 0;padding:12px 8px;border-radius:10px;
+  background:rgba(255,255,255,.55);border:1px solid rgba(160,130,70,.16)}
 .prog::before{content:"";position:absolute;right:18%;left:18%;top:26px;height:2px;background:rgba(160,130,70,.22);border-radius:2px}
 .prog .st{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;align-items:center;gap:5px}
 .prog .dot{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-family:var(--f-disp);
@@ -380,12 +361,9 @@ section{position:relative;z-index:2;margin-top:26px}
 .backlink{display:inline-flex;align-items:center;gap:3px;margin-top:12px;font-size:11px;font-weight:800;color:var(--gold-d);background:none;border:0;cursor:pointer}
 
 /* ============ LIBRARY ============ */
-.libhero{position:relative;padding:22px 18px 6px;text-align:center;overflow:hidden}
-.libtag{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;font-weight:900;color:#7A5A12;
-  background:rgba(255,255,255,.78);border:1px solid rgba(255,255,255,.95);border-radius:20px;padding:6px 12px;
-  box-shadow:0 4px 12px rgba(120,85,10,.10)}
+.libhero{position:relative;padding:22px 18px 6px;text-align:right;overflow:hidden}
 .libhero h1{font-family:var(--f-disp);font-size:25px;line-height:1.25;margin-top:12px;letter-spacing:-.2px}
-.libsub{font-size:12px;line-height:1.85;color:#6E6047;margin:10px auto 0;max-width:330px}
+.libsub{font-size:12px;line-height:1.85;color:#6E6047;margin:10px 0 0;max-width:100%}
 .libstack{position:relative;height:152px;margin-top:10px}
 .libstack .bk{position:absolute;left:50%;top:8px;width:104px;height:135px;margin-left:-52px;border-radius:4px 8px 8px 4px;
   overflow:hidden;box-shadow:0 8px 18px rgba(50,35,10,.20), 0 26px 40px rgba(50,35,10,.16)}
@@ -395,8 +373,8 @@ section{position:relative;z-index:2;margin-top:26px}
 .libstack .bk.b0{transform:perspective(800px) rotateY(-6deg) scale(1.06);z-index:3}
 .libfloor{position:absolute;left:50%;bottom:2px;width:210px;height:22px;margin-left:-105px;border-radius:50%;
   background:radial-gradient(ellipse at center,rgba(70,50,15,.22),rgba(70,50,15,0) 70%);filter:blur(4px)}
-.libprice{margin:4px 16px 0;border-radius:18px;overflow:hidden;border:var(--glass-b);box-shadow:var(--sh-soft);
-  background:rgba(255,255,255,.82)}
+.libprice{margin:4px 16px 0;border-radius:12px;overflow:hidden;border:1px solid rgba(160,130,70,.16);
+  background:rgba(255,255,255,.6)}
 .libprice .row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 15px;
   border-bottom:1px dashed rgba(176,138,62,.30)}
 .libprice .row:last-child{border:0}
@@ -540,11 +518,7 @@ body.hasbar{padding-bottom:86px}
 @media (prefers-reduced-motion:reduce){
   .rv{opacity:1;transform:none;transition:none}
   .cv3d{transition:none}
-  .aurora,.glow{animation:none}
 }
-@keyframes drift{0%{transform:translate3d(0,0,0)}50%{transform:translate3d(-14px,10px,0)}100%{transform:translate3d(0,0,0)}}
-.aurora{animation:drift 22s ease-in-out infinite}
-@media (prefers-reduced-motion:reduce){.aurora{animation:none}}
 /* ============ RECEIPT / ADMIN / TRACK ============ */
 .upbox{margin-top:8px;padding:18px 14px;border-radius:16px;border:1.5px dashed rgba(170,135,70,.55);
   background:rgba(255,255,255,.55);text-align:center}
@@ -634,11 +608,10 @@ body.hasbar{padding-bottom:86px}
   .hero{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:20px;
     padding:30px 48px 24px}
   .heroin{text-align:right;padding:0}
-  .eyebrow{margin-top:0;font-size:12px}
   h1{font-size:54px;line-height:1.14;margin-top:16px}
   .sub{margin:16px 0 0;max-width:430px;font-size:15px;line-height:1.85}
   .ctas{justify-content:flex-start;gap:12px;margin-top:24px}
-  .btn{flex:0 0 auto;padding:15px 30px;font-size:15px;border-radius:16px}
+  .btn{flex:0 0 auto;padding:15px 30px;font-size:15px;border-radius:12px}
   .carousel{height:430px;margin-top:0}
   .cv3d{width:198px;height:255px;margin-left:-99px;top:26px}
   .s1{transform:perspective(900px) translateX(178px) rotateY(30deg) scale(.88)}
@@ -662,17 +635,27 @@ body.hasbar{padding-bottom:86px}
   .bcard h3{font-size:14px;min-height:0}
   .price{font-size:22px}
   .grid{grid-template-columns:repeat(3,1fr);gap:18px;padding:2px 48px 4px}
-  .bundle{margin:0 48px;padding:26px 30px}
-  .bundle h3{font-size:26px}
+  .bundle{display:grid;grid-template-columns:1fr 260px;
+    grid-template-areas:"kick minis" "h3 minis" "prices minis" "per minis" "btn minis";
+    gap:0 36px;align-items:center;margin:0 48px;padding:30px 34px}
+  .bundle .kick{grid-area:kick;align-self:end}
+  .bundle h3{grid-area:h3;font-size:26px}
+  .prices{grid-area:prices}
   .prices .now{font-size:34px}
-  .minis img{width:42px;height:54px}
-  .bundle .btn{width:auto;min-width:280px;margin-top:18px}
-  .steps{grid-template-columns:repeat(4,1fr);gap:14px;padding:0 48px}
-  .step{flex-direction:column;gap:9px;padding:14px 16px}
+  .per{grid-area:per}
+  .minis{grid-area:minis;flex-wrap:wrap;justify-content:center;margin-top:0;gap:8px}
+  .minis img{width:64px;height:84px}
+  .bundle .btn{grid-area:btn;justify-self:start;width:auto;min-width:280px;margin-top:14px}
+  .steps{grid-template-columns:repeat(4,1fr);gap:0;padding:0 48px}
+  .step{gap:12px;padding:2px 20px;background:none;border:0;border-inline-end:1px solid rgba(160,130,70,.2);border-radius:0}
+  .step:last-child{border-inline-end:0;padding-inline-end:0}
+  .step .n{flex:0 0 28px;height:28px;border-radius:8px}
   .step h4{font-size:13.5px}
   .step p{font-size:11.5px}
-  .why{grid-template-columns:repeat(3,1fr);gap:14px;padding:0 48px}
-  .wrow{padding:16px}
+  .why{grid-template-columns:1fr;gap:0;padding:0 48px}
+  .wrow{padding:18px 0;gap:16px}
+  .wrow h4{font-size:15px}
+  .wrow p{font-size:12.5px;max-width:620px}
   .safe{width:100%;max-width:720px;margin:18px auto 0;font-size:11.5px}
   .ckwrap{padding:0 48px}
   .prev{margin:0 48px}
@@ -724,8 +707,8 @@ body.hasbar{padding-bottom:86px}
 
 /* ===== المكتبة على الديسكتوب ===== */
 @media (min-width:760px){
-  .libhero{padding:30px 18px 4px}
-  .libhero h1{font-size:34px;max-width:780px;margin-left:auto;margin-right:auto}
+  .libhero{padding:34px 0 4px;width:100%;max-width:780px;margin:0 auto}
+  .libhero h1{font-size:34px;max-width:100%}
   .libsub{max-width:560px;font-size:13px;margin-top:12px}
   .libstack{height:196px;margin-top:14px}
   .libstack .bk{width:132px;height:171px;margin-left:-66px;top:10px}
@@ -736,7 +719,7 @@ body.hasbar{padding-bottom:86px}
   .why.lib{grid-template-columns:1fr 1fr;padding:0 16px}
   .libprice{max-width:640px;margin:4px auto 0}
   .libcta{max-width:640px;margin:16px auto 0;width:calc(100% - 32px)}
-  .libwrap{max-width:780px;margin:0 auto;padding:0 16px}
+  .libwrap{width:100%;max-width:780px;margin:0 auto;padding:0 16px}
   .libwrap .sechd{padding-left:0;padding-right:0}
   .why.lib{grid-template-columns:1fr;padding:0;gap:11px}
   .why.lib .wrow{padding:15px 18px;gap:14px}
@@ -751,7 +734,6 @@ body.hasbar{padding-bottom:86px}
 <script src="https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore-compat.js"></script>
 </head>
 <body>
-<div class="deco"><span style="width:330px;height:330px;left:-150px;top:620px;background:rgba(238,196,104,.3)"></span><span style="width:300px;height:300px;right:-140px;top:1180px;background:rgba(224,176,138,.24)"></span><span style="width:280px;height:280px;left:-120px;top:1900px;background:rgba(240,206,124,.26)"></span><span style="width:300px;height:300px;right:-130px;top:2500px;background:rgba(226,190,150,.22)"></span></div>
 <div class="page" id="app"></div>
 <div class="scrim" id="scrim"></div>
 <div class="sheet" id="sheet"><div class="grab"></div><div id="sheetbody"></div></div>
@@ -883,7 +865,7 @@ function footer(){
       '<div><h5>تسوّق</h5><a href="#/books">كل الكتب</a><a href="#/book/all">السلسلة كاملة</a><a href="#/library">المكتبة</a><a href="#/how">إزاي بتشتري</a></div>' +
       '<div><h5>المساعدة</h5><a href="https://wa.me/' + WA + '" target="_blank" rel="noopener">تواصل معنا</a><a href="#/how">الدفع والتسليم</a><a href="#/books">الأسئلة الشائعة</a></div>' +
     '</div>' +
-    '<div class="fbot"><span>ميدار ٢٠٢٧ — جميع الحقوق محفوظة</span><span><a href="#/track">تابع طلبك</a> · <a href="#/admin">الطلبات</a></span></div>' +
+    '<div class="fbot"><span>ميدار ٢٠٢٧ — جميع الحقوق محفوظة</span><span><a href="#/track">تابع طلبك</a> — <a href="#/admin">الطلبات</a></span></div>' +
   '</footer>';
 }
 function payCard(){
@@ -971,13 +953,12 @@ function card(b){
 /* ================= VIEWS ================= */
 function vHome(){
   return header() +
-  '<div class="hero"><span class="aurora"></span><span class="glow g1"></span><span class="glow g2"></span>' +
+  '<div class="hero">' +
     '<div class="heroin">' +
-      '<span class="eyebrow"><i></i>سلسلة ميدار · ٦ كتب PDF للأطفال</span>' +
       '<h1>حروف عربية<br>بتكبر مع <em>طفلك</em></h1>' +
       '<p class="sub">ست كتب من ٤ لـ٧ سنين — جُمَل قصيرة، كلمات مكرّرة، ورسومات مصمّمة خصيصًا للسلسلة.</p>' +
-      '<div class="ctas"><a class="btn btn-gold" href="#/books">اشتري دلوقتي</a>' +
-        '<a class="btn btn-glass" href="#/how">شوف الطريقة</a></div>' +
+      '<div class="ctas"><a class="btn btn-gold" href="#/books">اشتري دلوقتي</a></div>' +
+      '<a class="ctas-link" href="#/how">شوف الطريقة</a>' +
     '</div>' + carouselHTML() +
   '</div>' +
   '<div class="stats">' +
@@ -985,18 +966,18 @@ function vHome(){
     '<div><b dir="ltr">٤٠–٧٢</b>صفحة PDF</div>' +
     '<div><b>٦ كتب</b>من ٤ لـ ٧ سنين</div>' +
   '</div>' +
-  '<section><div class="sechd"><div><h2>الكتب</h2><p>٦ كتب PDF · تمهيدي والمستوى الثاني</p></div>' +
+  '<section><div class="sechd"><div><h2>الكتب</h2><p>٦ كتب PDF — تمهيدي والمستوى الثاني</p></div>' +
     '<a class="more" href="#/books">كل الكتب ' + chev() + '</a></div>' +
     '<div class="rail">' + BOOKS.map(card).join('') + '</div></section>' +
   (PREVIEW_IMAGES.length ? '<section><div class="prev"><span class="pic">' + icDoc() + '</span><div><h4>شوف قبل ما تشتري</h4><p>افتح معاينة ٣ صفحات من أي كتاب مجانًا.</p></div><button class="go" onclick="openPreview()">اعرض ' + chev() + '</button></div></section>' : '') +
   '<section>' + bundleHTML() + '</section>' +
-  '<section><div class="sechd"><div><h2>إزاي بتشتري؟</h2><p>٤ خطوات والكتب تبقى على موبايلك</p></div></div>' + stepsHTML() + '<div class="ckwrap"><button class="btn btn-gold" style="width:100%;margin-top:12px" onclick="goCheckout()">ابدأ الطلب</button></div>' + safeLine() + '</section>' +
+  '<section><div class="sechd"><div><h2>إزاي بتشتري؟</h2><p>٤ خطوات والكتب تبقى على موبايلك</p></div></div>' + stepsHTML() + '<div class="ckwrap"><button class="btn btn-gold" style="width:100%;max-width:420px;margin-top:12px" onclick="goCheckout()">ابدأ الطلب</button></div>' + safeLine() + '</section>' +
   '<section><div class="sechd"><div><h2>ليه ميدار؟</h2><p>تفاصيل صغيرة بتفرق مع الطفل</p></div></div>' + whyHTML() + '</section>' +
   footer();
 }
 function vBooks(){
   return header() +
-  '<div class="sechd" style="padding-top:16px"><div><h2>كل الكتب</h2><p>٦ كتب PDF · ' + AR(PRICE) + ' ج.م للكتاب</p></div></div>' +
+  '<div class="sechd" style="padding-top:16px"><div><h2>كل الكتب</h2><p>٦ كتب PDF — ' + AR(PRICE) + ' ج.م للكتاب</p></div></div>' +
   '<div class="grid">' + BOOKS.map(card).join('') + '</div>' +
   '<section>' + bundleHTML() + '</section>' +
   '<section><div class="sechd"><div><h2>إزاي بتشتري؟</h2><p>٤ خطوات والكتب تبقى على موبايلك</p></div></div>' + stepsHTML() + payCard() + '</section>' +
@@ -1009,9 +990,9 @@ function vBook(id){
   return header() +
   '<div class="pwrap">' +
     '<div class="crumbs"><a href="#/">الرئيسية</a> ‹ <a href="#/books">الكتب</a> ‹ <span>' + esc(b.t) + '</span></div>' +
-    '<div class="pstage"><span class="halo"></span><div class="big"><img src="' + coverURL(b) + '" alt="غلاف ' + esc(b.t) + '"></div><span class="refl"></span></div>' +
+    '<div class="pstage"><div class="big"><img src="' + coverURL(b) + '" alt="غلاف ' + esc(b.t) + '"></div><span class="refl"></span></div>' +
     '<div class="phead"><h1>' + esc(b.t) + '</h1>' +
-      '<div class="chips"><span class="chip gold">PDF · تسليم على واتساب</span><span class="chip">' + esc(b.lv) + '</span>' +
+      '<div class="chips"><span class="chip gold">PDF — تسليم على واتساب</span><span class="chip">' + esc(b.lv) + '</span>' +
       '<span class="chip">' + AR(b.pg) + ' صفحة</span><span class="chip">A4 للطبع</span></div>' +
       '<p class="pdesc">' + esc(b.d) + '</p>' +
       '<ul class="pbullets">' + b.bullets.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' +
@@ -1061,7 +1042,7 @@ function vCart(){
   '<p class="pnote" style="margin-top:6px">كل الكتب PDF — الملفات بتوصلك على واتساب بعد تأكيد التحويل، ومن غير شحن.</p>' +
   clearCartHTML() +
   '</div>' +
-  '<div class="ckwrap"><button class="btn btn-gold" style="width:100%;margin-top:12px" onclick="goCheckout()">كمّل الدفع</button></div>' + safeLine() +
+  '<div class="ckwrap"><button class="btn btn-gold" style="width:100%;max-width:420px;margin-top:12px" onclick="goCheckout()">كمّل الدفع</button></div>' + safeLine() +
   footer();
 }
 function vLibrary(){
@@ -1073,7 +1054,6 @@ function vLibrary(){
   }).join('');
   return header() +
   '<div class="libhero">' +
-    '<div class="libtag">للمدارس والحضانات والمكتبات</div>' +
     '<h1>مكتبة ميدار — للمدارس والحضانات والمكتبات</h1>' +
     '<p class="libsub">سلسلة تأسيس عربية من ٦ كتب للأطفال من ٤ لـ٧ سنين — PDF جاهز للطباعة، بدون شحن وبدون انتظار.</p>' +
     '<div class="libstack">' + picks + '<div class="libfloor"></div></div>' +
@@ -1106,7 +1086,7 @@ function vLibrary(){
 function vHow(){
   return header() +
   '<div class="sechd" style="padding-top:16px"><div><h2>إزاي بتشتري؟</h2><p>٤ خطوات والكتب تبقى على موبايلك</p></div></div>' +
-  stepsHTML() + '<div class="ckwrap"><button class="btn btn-gold" style="width:100%;margin-top:12px" onclick="goCheckout()">ابدأ الطلب</button></div>' + safeLine() +
+  stepsHTML() + '<div class="ckwrap"><button class="btn btn-gold" style="width:100%;max-width:420px;margin-top:12px" onclick="goCheckout()">ابدأ الطلب</button></div>' + safeLine() +
   '<section><div class="sechd"><div><h2>ليه ميدار؟</h2><p>تفاصيل صغيرة بتفرق مع الطفل</p></div></div>' + whyHTML() + '</section>' +
   footer();
 }
@@ -1116,7 +1096,7 @@ const chev = () => '<svg width="12" height="12" viewBox="0 0 14 14" fill="none" 
 const icDoc = () => '<svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5h8.5L16 8v7.5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5.5a1 1 0 0 1 1-1Z"/><path d="M12 4.5V8h3.5M7 11h6M7 13.5h4"/></svg>';
 const icBag = () => '<svg width="26" height="26" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h14l-1.3 10.2a2 2 0 0 1-2 1.8H6.3a2 2 0 0 1-2-1.8L3 6Z"/><path d="M7 6V4.6a3 3 0 0 1 6 0V6"/></svg>';
 function bundleHTML(plain){
-  return '<div class="bundle"><span class="halo"></span>' +
+  return '<div class="bundle">' +
     '<div class="kick">عرض السلسلة</div><h3>خُد الكتب الستة مع بعض</h3>' +
     '<div class="prices"><span class="now">' + AR(BUNDLE_PRICE) + ' ج.م</span>' +
       '<span class="was">' + AR(LIST) + ' ج.م</span><span class="save">توفير ' + AR(SAVE) + '</span></div>' +
@@ -1178,7 +1158,7 @@ function fallbackCopy(val, done){
 
 /* ================= REVEAL ================= */
 let io = null;
-function reveal(){
+function reveal(){ return; /* content is visible immediately */ }function _revealOld(){
   if (NOFX) return;
   const els = document.querySelectorAll('.page > section, .page > .stats, .page > .cwrap');
   els.forEach(el => el.classList.add('rv'));
@@ -1300,7 +1280,7 @@ function vCheckout(){
   const m = method();
   let body = '';
   if (ck.step === 1) {
-    body = '<div class="ckwrap"><div class="sechd" style="padding:16px 2px 6px"><div><h2>بيانات الطلب</h2><p>' + cartWords(count()) + ' · ' + money(total()) + '</p></div></div>' +
+    body = '<div class="ckwrap"><div class="sechd" style="padding:16px 2px 6px"><div><h2>بيانات الطلب</h2><p>' + cartWords(count()) + ' — ' + money(total()) + '</p></div></div>' +
       '<div class="field"><label for="ckname">اسمك</label>' +
         '<input id="ckname" type="text" inputmode="text" autocomplete="name" placeholder="اكتب اسمك هنا" value="' + esc(ck.name) + '"></div>' +
       '<div class="field"><label for="ckphone">رقم الموبايل اللي حوّلت منه</label>' +
@@ -1331,7 +1311,7 @@ function vCheckout(){
       '<button class="backlink" onclick="ckStep(1)">‹ رجوع للبيانات</button>' +
       '</div>' + safeLine();
   } else if (ck.step === 3) {
-    body = '<div class="ckwrap"><div class="sechd" style="padding:16px 2px 6px"><div><h2>ارفع صورة التحويل</h2><p>' + money(total()) + ' · ' + m.name + ' · <span class="ltrnum">' + spNum(m.num) + '</span></p></div></div>' +
+    body = '<div class="ckwrap"><div class="sechd" style="padding:16px 2px 6px"><div><h2>ارفع صورة التحويل</h2><p>' + money(total()) + ' — ' + m.name + ' — <span class="ltrnum">' + spNum(m.num) + '</span></p></div></div>' +
       receiptHTML() +
       '<div class="amt"><span>المبلغ اللي حوّلته</span><b>' + money(total()) + '</b></div>' +
       '<p class="calc">' + calcLine() + '</p>' +
@@ -1426,7 +1406,7 @@ const camSVG = () => '<svg width="24" height="24" viewBox="0 0 24 24" fill="none
 function receiptHTML(){
   if (ck.receipt) {
     return '<div class="uprev"><img src="' + ck.receipt + '" alt="صورة التحويل">' +
-      '<div class="upmeta"><b>صورة التحويل جاهزة</b><span>' + AR(ck.receiptKB) + ' كيلوبايت · مضغوطة</span></div>' +
+      '<div class="upmeta"><b>صورة التحويل جاهزة</b><span>' + AR(ck.receiptKB) + ' كيلوبايت — مضغوطة</span></div>' +
       '<button type="button" class="uplnk" onclick="clearReceipt()">غيّرها</button></div>';
   }
   return '<div class="upbox"><div class="upic">' + camSVG() + '</div>' +
@@ -1693,7 +1673,7 @@ function admWhen(ts){
   const d = new Date(ts);
   if (isNaN(d.getTime())) return '';
   try {
-    return AR(d.toLocaleDateString('ar-EG', {day: 'numeric', month: 'short'})) + ' · ' +
+    return AR(d.toLocaleDateString('ar-EG', {day: 'numeric', month: 'short'})) + ' — ' +
       AR(d.toLocaleTimeString('ar-EG', {hour: '2-digit', minute: '2-digit'}));
   } catch (e) { return ''; }
 }
@@ -1850,7 +1830,7 @@ function vAdmin(){
     const s = stOf(o.status);
     return '<div class="ordrow" onclick="admOpen(\'' + o.code + '\')">' +
       '<div class="oc">' + esc(o.code) + '</div>' +
-      '<div class="om"><small>' + esc(o.name || 'بدون اسم') + ' · ' + esc(o.phone || '') + '</small>' +
+      '<div class="om"><small>' + esc(o.name || 'بدون اسم') + ' — ' + esc(o.phone || '') + '</small>' +
         '<small>' + admWhen(o.createdAt) + '</small></div>' +
       '<div class="ot">' + money(o.total || 0) + '</div>' +
       '<span class="chip ' + s.c + '">' + s.t + '</span></div>';
@@ -1861,7 +1841,7 @@ function vAdmin(){
     const o = admOrders.find(x => x.code === admSel);
     if (o) {
       const s = stOf(o.status);
-      const items = (o.items || []).map(i => '<div class="tkline"><span>' + esc(i.title) + '</span><b>×' + AR(i.qty) + ' · ' + money((i.price || 0) * i.qty) + '</b></div>').join('');
+      const items = (o.items || []).map(i => '<div class="tkline"><span>' + esc(i.title) + '</span><b>×' + AR(i.qty) + ' — ' + money((i.price || 0) * i.qty) + '</b></div>').join('');
       const rcpt = admReceipt === '' ? '<p class="admnote">بنجيب صورة التحويل…</p>'
         : (admReceipt === 'none' ? '<p class="admnote">مفيش صورة إيصال محفوظة للطلب ده.</p>'
           : '<img class="rcpt" src="' + admReceipt + '" alt="إيصال التحويل">');
@@ -1888,7 +1868,7 @@ function vAdmin(){
   return header() + '<div class="admwrap">' +
     '<div class="admhd"><h2>الطلبات ' + (pend ? '<span class="badge">' + AR(pend) + '</span>' : '') + '</h2>' +
       '<button class="btn-mini" onclick="admSignOut()">خروج</button></div>' +
-    '<p class="admnote" style="margin-top:-4px">' + AR(admOrders.length) + ' طلب · بيتحدّث كل ٤٥ ثانية</p>' +
+    '<p class="admnote" style="margin-top:-4px">' + AR(admOrders.length) + ' طلب — بيتحدّث كل ٤٥ ثانية</p>' +
     list + det + '</div>' + footer();
 }
 
