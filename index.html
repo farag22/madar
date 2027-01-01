@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>مدار — كتب تعليمية للأطفال | سلسلة تأسيس</title>
-<meta name="description" content="مدار: سلسلة تأسيس للأطفال — أربعة كتب: الحروف العربية (مستوى أول وتاني)، الأرقام والعدّ، والكلمات الأولى — مقاس ٨.٥×١١ بوصة، وطلب سهل على واتساب.">
+<meta name="description" content="مدار: سلسلة تأسيس للأطفال — خمسة كتب: الحروف العربية (مستوى أول وتاني)، الأرقام والعدّ، الكلمات الأولى، والجمع والطرح — مقاس ٨.٥×١١ بوصة، وطلب سهل على واتساب.">
 <meta name="keywords" content="كتب أطفال, تعليم الحروف, كي جي وان, كتب تعليمية بالعربي, مدار, KG1, KG2, تأسيس">
 <meta name="author" content="مدار">
 <meta name="theme-color" content="#FFFBF2">
@@ -15,7 +15,7 @@
 <meta property="og:site_name" content="مدار">
 <meta property="og:locale" content="ar_EG">
 <meta property="og:title" content="مدار — كتب بتكبر مع طفلك">
-<meta property="og:description" content="أربعة كتب تأسيس: الحروف العربية (مستوى أول وتاني)، الأرقام والعدّ، والكلمات الأولى — مقاس ٨.٥×١١ بوصة، وطلب على واتساب.">
+<meta property="og:description" content="خمسة كتب تأسيس: الحروف العربية (مستوى أول وتاني)، الأرقام والعدّ، الكلمات الأولى، والجمع والطرح — مقاس ٨.٥×١١ بوصة، وطلب على واتساب.">
 <meta property="og:url" content="https://farag22.github.io/madar/">
 <meta property="og:image" content="https://farag22.github.io/madar/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -386,7 +386,7 @@ body{padding-bottom:96px}
 .hide{display:none!important}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 </style>
-<script>window.MI={ar:"cover-ar.jpg",ar2:"cover-ar2.jpg",math:"cover-math.jpg",words:"cover-words.jpg",all:"cover-all.jpg"};</script>
+<script>window.MI={ar:"cover-ar.jpg",ar2:"cover-ar2.jpg",math:"cover-math.jpg",words:"cover-words.jpg",addsub:"cover-addsub.jpg",all:"cover-all.jpg"};</script>
 </head>
 <body>
 <a class="sr" href="#/books">تخطَّ إلى الكتب</a>
@@ -519,7 +519,11 @@ const BOOKS = [
   {id:'words', t:'الكلمات الأولى', lv:'تمهيدي', price:PRICE, pg:40, c1:'#604091', c2:'#3B2360', cover:MI.words, face:MI.words,
    d:'كلمات من الحياة اليومية — تمهيدي من ٤ لـ ٦ سنين.',
    ds:'كلمات من الحياة اليومية، من ٤ لـ ٦ سنين.',
-   bullets:['كلمات من الحياة اليومية','المستوى الأول: تمهيدي','٤ إلى ٦ سنوات']}
+   bullets:['كلمات من الحياة اليومية','المستوى الأول: تمهيدي','٤ إلى ٦ سنوات']},
+  {id:'addsub', t:'الجمع والطرح', lv:'KG2 · المستوى الثاني', price:PRICE, pg:40, from:5, c1:'#6B1020', c2:'#43070F', cover:MI.addsub, face:MI.addsub,
+   d:'جمع وطرح في حدود ٢٠ مع أصدقائنا الحيوانات — المستوى الثاني (KG2).',
+   ds:'جمع وطرح في حدود ٢٠ مع أصدقائنا الحيوانات.',
+   bullets:['جمع وطرح في حدود ٢٠ مع أصدقائنا الحيوانات','المستوى الثاني (KG2)']}
 ];
 /* ---------- state ---------- */
 let cart = [];
@@ -527,6 +531,7 @@ try { cart = JSON.parse(localStorage.getItem('madar_cart') || '[]').filter(i => 
 const save = () => { try { localStorage.setItem('madar_cart', JSON.stringify(cart)); } catch(e){} paintCount(); };
 /* السلسلة كاملة بسعر أقل — الرقم في مكان واحد، عدّله براحتك */
 const BUNDLE_PRICE = 799;
+const BUNDLE_IDS = ['ar','ar2','math','words'];
 const PERBOOK = 200;   /* نصيب الكتاب في السلسلة — للعرض بس */
 const BUNDLE = {id:'all', t:'سلسلة مدار كاملة (٤ كتب)', lv:'سلسلة كاملة', price:BUNDLE_PRICE, cover:MI.all, c1:'#1B5F98', c2:'#0B2A44',
   d:'الكتب الأربعة مع بعض: الحروف العربية (مستوى أول وتاني)، الأرقام والعدّ، والكلمات الأولى.', bullets:[]};
@@ -636,7 +641,7 @@ const card = b => `<article class="book" data-rv>
   </div></article>`;
 
 const bundleCard = () => `<div class="bundle" data-rv>
-  <div class="stack">${BOOKS.map(b => '<div class="mini">' + (b.cover ? '<img src="' + b.cover + '" alt="غلاف ' + esc(b.t) + '">' : '') + '</div>').join('')}</div>
+  <div class="stack">${BOOKS.filter(b => BUNDLE_IDS.includes(b.id)).map(b => '<div class="mini">' + (b.cover ? '<img src="' + b.cover + '" alt="غلاف ' + esc(b.t) + '">' : '') + '</div>').join('')}</div>
   <div>
     <h3>خُد السلسلة كاملة</h3>
     ${BUNDLE_READY()
@@ -662,7 +667,7 @@ function viewHome(){
     <div>
       <span class="eyebrow"><i></i> مدار — سلسلة تأسيس</span>
       <h1>كتب <span>بتكبر</span> مع طفلك</h1>
-      <p class="lead">أربعة كتب تأسيس بشخصيات أصلية: الحروف العربية (مستويين)، الأرقام والعدّ، والكلمات الأولى. تتبّع منقّط وعدّ ملموس وأنشطة بتحوّل التعلّم لعبة.</p>
+      <p class="lead">خمسة كتب تأسيس بشخصيات أصلية: الحروف العربية (مستويين)، الأرقام والعدّ، الكلمات الأولى، والجمع والطرح. تتبّع منقّط وعدّ ملموس وأنشطة بتحوّل التعلّم لعبة.</p>
       <div class="cta">
         ${BUNDLE_READY()
           ? `<button class="btn btn-primary" onclick="add('all');go('#/cart')">اطلب السلسلة كاملة</button>
@@ -671,7 +676,7 @@ function viewHome(){
         <a class="btn btn-ghost" href="#" onclick="waLink('السلام عليكم، عايز أعرف أكتر عن سلسلة مدار.');return false;">اسأل على واتساب</a>`}
       </div>
       <div class="trust">
-        <div>${IC.book} ٤ كتب كاملة</div>
+        <div>${IC.book} ٥ كتب كاملة</div>
         <div>${IC.layers} ٤٠–٧٢ صفحة لكل كتاب</div>
         <div>${IC.truck} شحن لكل مصر</div>
         <div>${IC.shield} دفع عند الاستلام</div>
@@ -680,7 +685,7 @@ function viewHome(){
     <div class="stage" id="heroimg">
       <div class="tilt" id="tilt">
         <div class="glow1"></div><div class="glow2"></div>
-        <div class="cap"><span><b>٤ كتب</b> في السلسلة</span><i></i><span>٤٠–٧٢ صفحة لكل كتاب</span><i></i><span>ورق سميك</span></div>
+        <div class="cap"><span><b>٥ كتب</b> في السلسلة</span><i></i><span>٤٠–٧٢ صفحة لكل كتاب</span><i></i><span>ورق سميك</span></div>
         <div class="art"><img src="hero-art.webp" alt="شخصيات سلسلة مدار: دبدوب وأرنب وفيل"></div>
         <div class="shelf">
           <div class="sbk s1"><img src="${MI.math}" alt="غلاف الأرقام والعدّ"></div>
@@ -697,7 +702,7 @@ function viewHome(){
     <div class="sec-hd" data-rv><div><h2>أقسام المتجر</h2><p>اختار القسم اللي يناسب سنّ طفلك</p></div></div>
     <div class="cats">
       <a class="cat" href="#/books" data-rv><span class="ic" style="background:#EAF4FD;color:#1B5F98">${IC.book}</span>
-        <div><h3>كتب أطفال</h3><p>سلسلة مدار — ٤ كتب جاهزة للطلب</p></div><span class="go">‹</span></a>
+        <div><h3>كتب أطفال</h3><p>سلسلة مدار — ٥ كتب جاهزة للطلب</p></div><span class="go">‹</span></a>
       <a class="cat" href="#/toys" data-rv><span class="ic" style="background:#FFF6DF;color:#C79A1E">${IC.puzzle}</span>
         <div><h3>ألعاب</h3><p>بطاقات وألعاب تعليمية — قريبًا</p></div><span class="go">‹</span></a>
       <a class="cat" href="#/comics" data-rv><span class="ic" style="background:#F3EDFD;color:#7A5AC8">${IC.comic}</span>
@@ -899,7 +904,7 @@ function viewAbout(){
     <div class="sec-hd" data-rv><div><h2>عن مدار</h2><p>سلسلة تعليمية عربية للأطفال</p></div></div>
     <p class="lead" data-rv>مدار سلسلة كتب تعليمية للأطفال من ٤ لـ ٧ سنين، بتصميم عربي أصلي وشخصيات من إنتاجنا. الهدف إن الطفل يتعلّم الحروف والأرقام والألوان وهو مستمتع، بمستوى طباعة احترافي وورق يستحمل استخدام إيد صغيرة.</p>
     <div class="feat" style="margin-top:18px">
-      ${feat(IC.book, '٤ كتب تأسيس', 'الحروف العربية (مستوى أول وتاني) · الأرقام والعدّ · الكلمات الأولى — مقاس ٨.٥×١١ بوصة.')}
+      ${feat(IC.book, '٥ كتب تأسيس', 'الحروف العربية (مستوى أول وتاني) · الأرقام والعدّ · الكلمات الأولى · الجمع والطرح — مقاس ٨.٥×١١ بوصة.')}
       ${feat(IC.pen, 'إعداد', 'م/ فرج السيد')}
       ${feat(IC.layers, 'المقاس', '٨.٥ × ١١ بوصة')}
     </div>
