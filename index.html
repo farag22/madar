@@ -16,7 +16,7 @@
 <meta property="og:title" content="ميدار — حروف عربية بتكبر مع طفلك">
 <meta property="og:description" content="ستة كتب PDF لتأسيس طفلك من ٤ لـ ٧ سنين — التسليم على واتساب بعد تأكيد التحويل، وتطبعها في أي مكتبة على A4.">
 <meta property="og:url" content="https://farag22.github.io/madar/">
-<meta property="og:image" content="https://farag22.github.io/madar/cover-ar.jpg?v=2">
+<meta property="og:image" content="https://farag22.github.io/madar/cover-ar.jpg?v=4">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="ميدار — حروف عربية بتكبر مع طفلك">
 <meta name="twitter:description" content="ستة كتب PDF لتأسيس طفلك من ٤ لـ ٧ سنين — التسليم على واتساب بعد تأكيد التحويل.">
@@ -803,7 +803,7 @@ const ARF = n => AR(String(n).replace('.', '٫'));
 const money = n => AR(n) + ' ج.م';
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const findB = id => id === 'all' ? BUNDLE : BOOKS.find(b => b.id === id);
-const COVER_V = '?v=3';   /* غيّر الرقم ده كل مرة تتغيّر فيها صور الأغلفة */
+const COVER_V = '?v=4';   /* غيّر الرقم ده كل مرة تتغيّر فيها صور الأغلفة */
 const coverURL = b => b.cover + COVER_V;
 const no = b => BOOKS.indexOf(b) + 1;
 
