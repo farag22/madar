@@ -379,6 +379,19 @@ section{position:relative;z-index:2;margin-top:26px}
 .safe svg{flex:0 0 14px;margin-top:2px}
 .backlink{display:inline-flex;align-items:center;gap:3px;margin-top:12px;font-size:11px;font-weight:800;color:var(--gold-d);background:none;border:0;cursor:pointer}
 
+/* ============ CLEAR CART ============ */
+.clearwrap{margin-top:18px;padding-top:14px;border-top:1px dashed rgba(176,138,62,.30);text-align:center}
+.clearbtn{display:inline-flex;align-items:center;gap:7px;background:none;border:1px solid rgba(180,55,42,.30);
+  color:#A6402F;font-family:inherit;font-size:11.5px;font-weight:900;padding:9px 16px;border-radius:12px;cursor:pointer}
+.clearbtn:active{transform:translateY(1px)}
+.clearask{margin-top:12px;padding:13px 14px;border-radius:16px;background:rgba(180,55,42,.06);
+  border:1px solid rgba(180,55,42,.24);text-align:center}
+.clearask p{font-size:12px;font-weight:900;color:#8C3A2A}
+.clearask .row{display:flex;gap:8px;margin-top:10px}
+.clearask .row .btn{font-size:12px;padding:11px 6px}
+.clearask .row .keep{background:rgba(255,255,255,.9);border:1px solid rgba(176,138,62,.35);color:var(--ink)}
+.clearask .row .wipe{background:linear-gradient(180deg,#E4897C,#C25343);color:#fff}
+
 /* ============ RECEIPT UPLOAD / TRACK / ADMIN ============ */
 .upbox{margin-top:12px;padding:18px 14px;border-radius:18px;text-align:center;
   border:1.6px dashed rgba(176,138,62,.5);background:linear-gradient(180deg,rgba(255,252,244,.92),rgba(250,240,215,.7))}
@@ -951,6 +964,25 @@ function vBook(id){
   '<section><div class="sechd"><div><h2>ليه ميدار؟</h2><p>تفاصيل صغيرة بتفرق مع الطفل</p></div></div>' + whyHTML() + '</section>' +
   footer();
 }
+let clearAsk = false;
+function askClear(){ clearAsk = true; render(); }
+function cancelClear(){ clearAsk = false; render(); }
+function doClearCart(){
+  cart = []; clearAsk = false; save(); render();
+  toast('اتفضت السلة');
+  window.scrollTo(0, 0);
+}
+function clearCartHTML(){
+  if (clearAsk) {
+    return '<div class="clearask"><p>هتفضي السلة كلها، متأكد؟</p>' +
+      '<div class="row"><button class="btn keep" onclick="cancelClear()">رجوع</button>' +
+      '<button class="btn wipe" onclick="doClearCart()">أيوه، فضّيها</button></div></div>';
+  }
+  return '<div class="clearwrap"><button type="button" class="clearbtn" onclick="askClear()">' +
+    '<svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h12M8 6V4.4h4V6M6.4 6l.8 9.2a1.4 1.4 0 0 0 1.4 1.3h3.8a1.4 1.4 0 0 0 1.4-1.3L15.6 6"/></svg>' +
+    'تفريغ السلة</button></div>';
+}
+
 function vCart(){
   if (!cart.length) return header() +
     '<div class="empty"><div class="ic">' + icBag() + '</div><h3>السلة فاضية</h3>' +
@@ -967,6 +999,7 @@ function vCart(){
   '<div class="tot"><span>الإجمالي</span><b>' + money(total()) + '</b></div>' +
     '<p class="calc">' + calcLine() + '</p>' +
   '<p class="pnote" style="margin-top:6px">كل الكتب PDF — الملفات بتوصلك على واتساب بعد تأكيد التحويل، ومن غير شحن.</p>' +
+  clearCartHTML() +
   '</div>' +
   '<div class="ckwrap"><button class="btn btn-gold" style="width:100%;margin-top:12px" onclick="goCheckout()">كمّل الدفع</button></div>' + safeLine() +
   footer();
