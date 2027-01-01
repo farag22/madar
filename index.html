@@ -1329,7 +1329,7 @@ function adminLogin(){
   });
 }
 function admStatus(ref, st){
-  api.setStatus(ref, st).then(function(){ adm.orders = null; render(); });
+  api.setStatus(ref, st).then(function(){ adm.orders = null; trackCache = {}; render(); });
 }
 function admReceipt(ref){ adm.open = ref; render(); }
 function admCloseReceipt(){ adm.open = null; render(); }
@@ -1388,7 +1388,7 @@ function vAdmin(){
 let trackCache = {};
 function vTrack(ref){
   const hit = trackCache[ref];
-  if (!hit || (Date.now() - hit.t) > 5000) {
+  if (!hit || (Date.now() - hit.t) > 1500) {
     api.getOrder(ref).then(function(o){ trackCache[ref] = {o: o, t: Date.now()}; render(); });
     if (!hit) return header() + '<div class="ckwrap"><p class="pnote">بندوّر على الطلب…</p></div>' + footer();
   }
