@@ -1196,7 +1196,7 @@ let ck = {step:1, method:'vf', name:'', phone:'', ref:'', receipt:'', receiptKB:
 const method = () => METHODS.find(m => m.id === ck.method) || METHODS[0];
 function goCheckout(){
   if (!cart.length) { toast('اختار كتاب الأول'); location.hash = '#/books'; return; }
-  ck.step = 1; ck.ref = ''; location.hash = '#/checkout'; render();
+  ck.step = 1; ck.ref = ''; ck.receipt = ''; ck.receiptKB = 0; ck.msg = ''; location.hash = '#/checkout'; render();
 }
 function ckStep(n){
   if (n === 2) {
@@ -1506,6 +1506,7 @@ async function submitOrder(){
     });
     await b.commit();
     ck.msg = msg; ck.step = 4;
+    ck.receipt = ''; ck.receiptKB = 0;   /* مينفعش إيصال طلب قديم يتعلق لطلب جديد */
     cart = []; save();
     render();
   } catch (e) {
