@@ -527,6 +527,11 @@ const BUNDLE = {id:'all', t:'سلسلة مدار كاملة (٤ كتب)', lv:'س
 const findB = id => id === 'all' ? BUNDLE : BOOKS.find(b => b.id === id);
 /* الكتب اللي لسه بتتبني: بتتعرض بس مش بتتباع */
 const BUNDLE_READY = () => BOOKS.every(b => !b.soon);
+const BOOK_NO = b => BOOKS.indexOf(b) + 1;
+const soonList = () => BOOKS.filter(b => b.soon).map(b => 'الكتاب ' + AR(BOOK_NO(b)));
+const readyList = () => BOOKS.filter(b => !b.soon).map(b => 'الكتاب ' + AR(BOOK_NO(b)) + ' (' + b.t + ')');
+const joinAr = a => a.length < 2 ? (a[0] || '') : a.slice(0, -1).join('، ') + ' و' + a[a.length - 1];
+const soonVerb = () => BOOKS.filter(b => b.soon).length > 1 ? 'لسه بيتجهّزوا' : 'لسه بيتجهّز';
 cart = cart.filter(i => i.id === 'all' ? BUNDLE_READY() : !((findB(i.id) || {}).soon));
 const count = () => cart.reduce((a,i)=>a+i.q,0);
 const total = () => cart.reduce((a,i)=>a + findB(i.id).price*i.q, 0);
@@ -582,7 +587,7 @@ function orderMsg(extra){
 function add(id, q){
   q = q || 1;
   if(id === 'all'){
-    if(!BUNDLE_READY()){ toast('السلسلة كاملة هتتاح قريب — الكتب ٢ و٤ لسه بيتجهّزوا'); return; }
+    if(!BUNDLE_READY()){ toast('السلسلة كاملة هتتاح قريب — ' + joinAr(soonList()) + ' ' + soonVerb()); return; }
     cart = [{id:'all', q:1}]; save(); toast('السلسلة كاملة اتضافت للسلة'); paintBar(); return; }
   cart = cart.filter(i => i.id !== 'all');
   const it = cart.find(i => i.id === id);
@@ -634,8 +639,8 @@ const bundleCard = () => `<div class="bundle" data-rv>
       <span class="was">${money(PRICE * 4)}</span>
       <span class="save">توفير ${money(PRICE * 4 - BUNDLE_PRICE)}</span></div>
     <p class="perbook">الكتاب يطلع بـ${money(PERBOOK)} بدل ${money(PRICE)}</p>`
-      : `<p>الكتب ٢ و٤ لسه بيتجهّزوا — السلسلة كاملة بـ${money(BUNDLE_PRICE)} هتتاح أول ما يخلصوا.</p>
-    <p class="perbook">دلوقتي متاح الكتاب ١ (الحروف العربية) والكتاب ٣ (الأرقام والعدّ) — ${money(PRICE)} للنسخة.</p>`}
+      : `<p>${joinAr(soonList())} ${soonVerb()} — السلسلة كاملة بـ${money(BUNDLE_PRICE)} هتتاح أول ما يخلص.</p>
+    <p class="perbook">دلوقتي متاح ${joinAr(readyList())} — ${money(PRICE)} للنسخة.</p>`}
   </div>
   ${BUNDLE_READY()
     ? `<button class="btn btn-gold" onclick="add('all')">أضف السلسلة للسلة</button>`
