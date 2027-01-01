@@ -379,6 +379,36 @@ section{position:relative;z-index:2;margin-top:26px}
 .safe svg{flex:0 0 14px;margin-top:2px}
 .backlink{display:inline-flex;align-items:center;gap:3px;margin-top:12px;font-size:11px;font-weight:800;color:var(--gold-d);background:none;border:0;cursor:pointer}
 
+/* ============ LIBRARY ============ */
+.libhero{position:relative;padding:22px 18px 6px;text-align:center;overflow:hidden}
+.libtag{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;font-weight:900;color:#7A5A12;
+  background:rgba(255,255,255,.78);border:1px solid rgba(255,255,255,.95);border-radius:20px;padding:6px 12px;
+  box-shadow:0 4px 12px rgba(120,85,10,.10)}
+.libhero h1{font-family:var(--f-disp);font-size:25px;line-height:1.25;margin-top:12px;letter-spacing:-.2px}
+.libsub{font-size:12px;line-height:1.85;color:#6E6047;margin:10px auto 0;max-width:330px}
+.libstack{position:relative;height:152px;margin-top:10px}
+.libstack .bk{position:absolute;left:50%;top:8px;width:104px;height:135px;margin-left:-52px;border-radius:4px 8px 8px 4px;
+  overflow:hidden;box-shadow:0 8px 18px rgba(50,35,10,.20), 0 26px 40px rgba(50,35,10,.16)}
+.libstack .bk img{width:100%;height:100%;object-fit:cover}
+.libstack .bk.b1{transform:perspective(800px) translateX(-72px) rotateY(20deg) scale(.86);filter:brightness(.96)}
+.libstack .bk.b2{transform:perspective(800px) translateX(72px) rotateY(-20deg) scale(.86);filter:brightness(.96)}
+.libstack .bk.b0{transform:perspective(800px) rotateY(-6deg) scale(1.06);z-index:3}
+.libfloor{position:absolute;left:50%;bottom:2px;width:210px;height:22px;margin-left:-105px;border-radius:50%;
+  background:radial-gradient(ellipse at center,rgba(70,50,15,.22),rgba(70,50,15,0) 70%);filter:blur(4px)}
+.libprice{margin:4px 16px 0;border-radius:18px;overflow:hidden;border:var(--glass-b);box-shadow:var(--sh-soft);
+  background:rgba(255,255,255,.82)}
+.libprice .row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 15px;
+  border-bottom:1px dashed rgba(176,138,62,.30)}
+.libprice .row:last-child{border:0}
+.libprice .row span{font-size:12px;font-weight:800;color:#5D5344}
+.libprice .row b{font-family:var(--f-disp);font-size:17px;color:var(--gold-d)}
+.libcta{display:flex;align-items:center;justify-content:center;gap:8px;width:calc(100% - 32px);margin:14px 16px 0;
+  padding:15px 16px;border-radius:16px;background:linear-gradient(180deg,#2B7A5B,#1F6248);color:#fff;
+  font-family:var(--f-disp);font-size:14.5px;font-weight:800;border:0;cursor:pointer;
+  box-shadow:0 12px 26px rgba(31,98,72,.30)}
+.libcta:active{transform:translateY(1px)}
+.libnote{text-align:center;font-size:10.5px;color:var(--muted);font-weight:800;margin-top:10px}
+
 /* ============ CLEAR CART ============ */
 .clearwrap{margin-top:18px;padding-top:14px;border-top:1px dashed rgba(176,138,62,.30);text-align:center}
 .clearbtn{display:inline-flex;align-items:center;gap:7px;background:none;border:1px solid rgba(180,55,42,.30);
@@ -687,6 +717,22 @@ body.hasbar{padding-bottom:86px}
 }
 
 @media (min-width:760px){ .hint{display:none} .hintbox{bottom:6px} }
+
+/* ===== المكتبة على الديسكتوب ===== */
+@media (min-width:760px){
+  .libhero{padding:30px 18px 4px}
+  .libhero h1{font-size:34px;max-width:780px;margin-left:auto;margin-right:auto}
+  .libsub{max-width:560px;font-size:13px;margin-top:12px}
+  .libstack{height:196px;margin-top:14px}
+  .libstack .bk{width:132px;height:171px;margin-left:-66px;top:10px}
+  .libstack .bk.b1{transform:perspective(900px) translateX(-106px) rotateY(20deg) scale(.86)}
+  .libstack .bk.b2{transform:perspective(900px) translateX(106px) rotateY(-20deg) scale(.86)}
+  .libstack .bk.b0{transform:perspective(900px) rotateY(-6deg) scale(1.06)}
+  .libfloor{width:290px;margin-left:-145px;bottom:6px}
+  .why.lib{grid-template-columns:1fr 1fr;padding:0 16px}
+  .libprice{max-width:640px;margin:4px auto 0}
+  .libcta{max-width:640px;margin:16px auto 0;width:calc(100% - 32px)}
+}
 </style>
 <script src="https://www.gstatic.com/firebasejs/11.0.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore-compat.js"></script>
@@ -799,7 +845,7 @@ function header(){
       '<svg width="17" height="13" viewBox="0 0 18 14" fill="none" stroke="#1B2730" stroke-width="2" stroke-linecap="round"><path d="M1 1h16M1 7h16M1 13h10"/></svg></div>' +
     '<a class="brand" href="#/"><div class="ar">ميدار</div><div class="lat">MEYDAR</div></a>' +
     '<nav class="dnav">' +
-      '<a href="#/">الرئيسية</a><a href="#/books">الكتب</a><a href="#/how">إزاي بتشتري</a>' +
+      '<a href="#/">الرئيسية</a><a href="#/books">الكتب</a><a href="#/library">المكتبة</a><a href="#/how">إزاي بتشتري</a>' +
       '<a href="https://wa.me/' + WA + '" target="_blank" rel="noopener">كلّمنا</a>' +
     '</nav>' +
     '<a class="ib cart' + (count() ? ' has' : '') + '" href="#/cart" aria-label="السلة">' +
@@ -811,6 +857,7 @@ function menuHTML(){
   return '<h3>القائمة</h3>' +
     '<a class="lnk" href="#/" onclick="closeSheet()">الرئيسية<span>›</span></a>' +
     '<a class="lnk" href="#/books" onclick="closeSheet()">كل الكتب<span>›</span></a>' +
+    '<a class="lnk" href="#/library" onclick="closeSheet()">المكتبة — للمدارس والحضانات<span>›</span></a>' +
     '<a class="lnk" href="#/how" onclick="closeSheet()">إزاي بتشتري<span>›</span></a>' +
     '<a class="lnk" href="#/track" onclick="closeSheet()">تابع طلبك<span>›</span></a>' +
     '<a class="lnk" href="https://wa.me/' + WA + '" target="_blank" rel="noopener">كلّمنا على واتساب<span>›</span></a>';
@@ -820,7 +867,7 @@ function footer(){
     '<div class="brand"><div class="ar">ميدار</div><div class="lat">MEYDAR</div></div>' +
     '<p class="tag">كتب أطفال عربية مصوّرة — من ٤ لـ ٧ سنين. سلسلة ميدار: الحروف، الأرقام، الكلمات، والقراءة. PDF جاهز للطبع.</p>' +
     '<div class="fgrid">' +
-      '<div><h5>تسوّق</h5><a href="#/books">كل الكتب</a><a href="#/book/all">السلسلة كاملة</a><a href="#/how">إزاي بتشتري</a></div>' +
+      '<div><h5>تسوّق</h5><a href="#/books">كل الكتب</a><a href="#/book/all">السلسلة كاملة</a><a href="#/library">المكتبة</a><a href="#/how">إزاي بتشتري</a></div>' +
       '<div><h5>المساعدة</h5><a href="https://wa.me/' + WA + '" target="_blank" rel="noopener">تواصل معنا</a><a href="#/how">الدفع والتسليم</a><a href="#/books">الأسئلة الشائعة</a></div>' +
     '</div>' +
     '<div class="fbot"><span>ميدار ٢٠٢٧ — جميع الحقوق محفوظة</span><span><a href="#/track">تابع طلبك</a> · <a href="#/admin">الطلبات</a></span></div>' +
@@ -1004,6 +1051,43 @@ function vCart(){
   '<div class="ckwrap"><button class="btn btn-gold" style="width:100%;margin-top:12px" onclick="goCheckout()">كمّل الدفع</button></div>' + safeLine() +
   footer();
 }
+function vLibrary(){
+  const msg = encodeURIComponent('السلام عليكم، عايز أعرف تفاصيل ميدار للمدارس/الحضانات');
+  const wa = 'https://wa.me/' + WA + '?text=' + msg;
+  const picks = ['math','ar','words'].map((id, i) => {
+    const b = BOOKS.find(x => x.id === id) || BOOKS[i] || BOOKS[0];
+    return '<div class="bk b' + i + '"><img src="' + coverURL(b) + '" alt="غلاف ' + esc(b.t) + '" loading="lazy"></div>';
+  }).join('');
+  return header() +
+  '<div class="libhero">' +
+    '<div class="libtag">للمدارس والحضانات والمكتبات</div>' +
+    '<h1>مكتبة ميدار — للمدارس والحضانات والمكتبات</h1>' +
+    '<p class="libsub">سلسلة تأسيس عربية من ٦ كتب للأطفال من ٤ لـ٧ سنين — PDF جاهز للطباعة، بدون شحن وبدون انتظار.</p>' +
+    '<div class="libstack">' + picks + '<div class="libfloor"></div></div>' +
+  '</div>' +
+  '<section><div class="sechd" style="padding-top:8px"><div><h2>ليه ميدار؟</h2><p>أربع حاجات بتفرق مع المدرسة أو الحضانة</p></div></div>' +
+    '<div class="why lib">' +
+      '<div class="wrow"><span class="ic"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5h5.5v11H4zM10.5 4.5H16v11h-5.5z"/><path d="M9.5 4.5h1"/></svg></span>' +
+        '<div><h4>٦ كتب متدرّجة</h4><p>الحروف العربية (مستويين)، الأرقام والعدّ، الكلمات الأولى، القراءة والجمل، الجمع والطرح.</p></div></div>' +
+      '<div class="wrow"><span class="ic"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6.2 3.5h7.6v3.2H6.2z"/><path d="M4.4 9.2h11.2a1.6 1.6 0 0 1 1.6 1.6v3.4h-2.6v2.3H5.4v-2.3H2.8v-3.4a1.6 1.6 0 0 1 1.6-1.6Z"/><path d="M7 12.6h6v3.9H7z"/></svg></span>' +
+        '<div><h4>PDF بمقاس A4</h4><p>تطبعهم في أي مكتبة، بأي كمية تحتاجها.</p></div></div>' +
+      '<div class="wrow"><span class="ic"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10.6 2.8H16v5.4l-7.6 7.6a1.6 1.6 0 0 1-2.3 0L3.2 13a1.6 1.6 0 0 1 0-2.3z"/><circle cx="13" cy="6" r="1.2"/></svg></span>' +
+        '<div><h4>السعر واضح ومنشور</h4><p>مفيش انتظار لعرض سعر على الخاص.</p></div></div>' +
+      '<div class="wrow"><span class="ic"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 6.4h13.6v7.2H3.2z"/><path d="M3.2 9.4h13.6"/><path d="M5.8 12.4h2.4"/></svg></span>' +
+        '<div><h4>بتوصل على واتساب</h4><p>بعد تأكيد التحويل — مفيش شحن ومفيش مخزون.</p></div></div>' +
+    '</div></section>' +
+  '<section><div class="sechd" style="padding-top:16px"><div><h2>الأسعار</h2><p>سعر واحد للكل — من غير مفاوضات</p></div></div>' +
+    '<div class="libprice">' +
+      '<div class="row"><span>الكتاب الواحد</span><b>' + money(PRICE) + '</b></div>' +
+      '<div class="row"><span>السلسلة كاملة — ٦ كتب</span><b>' + money(BUNDLE_PRICE) + '</b></div>' +
+    '</div></section>' +
+  '<button class="libcta" onclick="window.open(\'' + wa + '\',\'_blank\')">' +
+    '<svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a9.9 9.9 0 0 0-8.5 15L2 22l5.2-1.4A9.9 9.9 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20Zm4.5-5.9c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.1-.2 0-.4.1-.5l.7-.8c.1-.2.1-.3 0-.5l-.7-1.6c-.1-.2-.2-.2-.4-.2h-.5c-.2 0-.5.1-.7.4-.3.3-.9 1-.9 2.2s.9 2.5 1 2.7c.1.2 1.6 2.6 4 3.5 2 .8 2.4.6 2.8.6.4 0 1.4-.6 1.6-1.1.2-.5.2-1 .1-1.1z"/></svg>' +
+    'كلّمنا على واتساب</button>' +
+  '<p class="libnote">للطلبات بالكمية — كلّمنا ونتفق على التفاصيل.</p>' +
+  footer();
+}
+
 function vHow(){
   return header() +
   '<div class="sechd" style="padding-top:16px"><div><h2>إزاي بتشتري؟</h2><p>٤ خطوات والكتب تبقى على موبايلك</p></div></div>' +
@@ -1773,6 +1857,7 @@ function route(){
   else if (h === '#/cart') html = vCart();
   else if (h === '#/checkout') html = vCheckout();
   else if (h === '#/how') html = vHow();
+  else if (h === '#/library') html = vLibrary();
   else if (h === '#/track') html = vTrack();
   else if (h === '#/admin') { admStart(); html = vAdmin(); }
   else html = vHome();
