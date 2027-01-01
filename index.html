@@ -1502,7 +1502,6 @@ async function submitOrder(){
     b.set(fdb.collection('track').doc(code), {
       code: code, orderId: code, status: 'pending', total: tot,
       items: items.map(i => ({title: i.title, qty: i.qty})),
-      ids: items.map(i => i.id),
       phoneHash: hash, createdAt: FV().serverTimestamp()
     });
     await b.commit();
@@ -1537,7 +1536,14 @@ const ST = {
 };
 const stOf = k => ST[k] || {t: 'قيد المراجعة', c: 'pending'};
 function dlHTML(code, d, phone){
-  const ids = (d.ids || []).filter(Boolean);
+  let ids = (d.ids || []).filter(Boolean);
+  if (!ids.length) {
+    /* مش بنخزّن الـids في الطلب (قواعد السيرفر بترفض أي حقل زيادة) — بنجيبهم من عناوين الكتب */
+    ids = (d.items || []).map(function(it){
+      const b = (BOOKS || []).find(function(x){ return x.t === it.title; });
+      return b ? b.id : null;
+    }).filter(Boolean);
+  }
   const base = WORKER + '/dl?code=' + encodeURIComponent(code) + '&phone=' + encodeURIComponent(phone || '');
   let url = base, label = 'نزّل السلسلة كاملة (PDF)';
   if (ids.length === 1) { url = base + '&book=' + encodeURIComponent(ids[0]); label = 'نزّل الكتاب (PDF)'; }
