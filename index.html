@@ -32,7 +32,7 @@
 
 :root{
   --paper:#FFFBF2; --paper2:#FFF3DF; --paper3:#FFEBCB;
-  --ink:#22303C; --ink2:#3C4A57; --muted:#7C736A;
+  --ink:#22303C; --ink2:#3C4A57; --muted:#6E655C;
   --blue:#1B5F98; --blue-d:#123F66; --blue-l:#5FB0E8; --sky:#E7F3FD;
   --gold:#F0BE3A; --gold-d:#C79A1E; --gold-l:#FFF4D2;
   --coral:#F2765B; --mint:#3E9F3A; --mint-l:#EAF6E8;
@@ -133,7 +133,7 @@ nav.top a.on::after{content:"";position:absolute;inset-inline:0;bottom:-2px;heig
 .stage .glow2{position:absolute;inset:auto -25% -30% -25%;height:70%;transform:translateZ(-70px);
   background:radial-gradient(closest-side,rgba(95,176,232,.26),transparent 72%)}
 .stage .art{position:relative;width:100%;display:flex;justify-content:center;z-index:2;margin-top:4px;overflow:hidden;border-radius:30px}
-.stage .art img{width:96%;max-width:560px;height:auto;display:block;filter:saturate(.74) brightness(.84) contrast(1.04)}
+.stage .art img{width:96%;max-width:560px;height:auto;display:block;filter:saturate(.92) brightness(.97) contrast(1.02)}
 .stage .art::after{content:"";position:absolute;inset:-2px;pointer-events:none;
   background:radial-gradient(ellipse 56% 54% at 50% 58%,rgba(8,19,32,0) 30%,rgba(8,19,32,.45) 58%,rgba(8,19,32,.9) 82%,#081320 96%)}
 @media(min-width:760px){.stage .art img{width:86%;max-width:560px}}
@@ -148,6 +148,7 @@ nav.top a.on::after{content:"";position:absolute;inset-inline:0;bottom:-2px;heig
 .sbk.s4{transform:rotate(3deg) translateY(-2px)}
 .sbk.s5{transform:rotate(4.5deg) translateY(-2px)}
 .sbk.s6{transform:rotate(7deg) translateY(-3px)}
+@media(max-width:759px){.shelf .sbk:nth-child(n+4){display:none}.shelf .sbk{flex:1 1 0}}
 .plank{position:absolute;inset-inline:-4%;bottom:0;height:15px;border-radius:5px;
   background:linear-gradient(#A5703F,#6B4423 60%,#4A2E16);box-shadow:0 14px 24px rgba(0,0,0,.6)}
 .plank::after{content:"";position:absolute;inset:0 0 auto;height:3px;border-radius:5px;background:rgba(255,255,255,.22)}
@@ -212,9 +213,9 @@ section{padding:30px 0}
   padding:4px 10px;font-size:11px;font-weight:700;color:var(--blue);box-shadow:0 4px 10px rgba(34,48,60,.14)}
 .book .in{padding:11px 12px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
 .book h3{font-size:15px;line-height:1.35}
-.book .in p{font-size:12px;color:var(--muted);line-height:1.55;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.book .in p{font-size:13px;color:var(--muted);line-height:1.55;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .book .row{display:flex;flex-direction:column;gap:7px;margin-top:auto;padding-top:6px}
-.book .row .price{display:flex;align-items:baseline;gap:5px}
+.book .row .price{display:flex;align-items:baseline;gap:5px;font-size:14.5px;color:var(--ink2)}
 .book .row .add{width:100%;text-align:center}
 .price{font-weight:700;font-size:16.5px;color:var(--blue);line-height:1.2;white-space:nowrap}
 .price b{font-weight:700}
@@ -222,10 +223,10 @@ section{padding:30px 0}
 .bundle .now b{color:var(--gold)}
 .bundle .now i{color:#CFE3F5;font-size:.5em}
 .price small{font-size:11px;font-weight:700;color:var(--muted);display:block}
-.add{background:var(--paper3);border:2px solid #F3DFB8;color:#5A4318;font-weight:700;font-size:12.5px;padding:8px 11px;
-  border-radius:12px;transition:background .2s,transform .15s}
-.add:hover{background:#FFE3AF}
-.add:active{transform:scale(.96)}
+.add{background:linear-gradient(180deg,#FFD469,#F0BE3A);border:2px solid #C79A1E;color:#3B2B00;font-weight:700;font-size:13px;padding:9px 11px;
+  border-radius:12px;box-shadow:0 4px 0 #C79A1E,0 8px 16px rgba(199,154,30,.22);transition:transform .15s,box-shadow .2s,background .2s}
+.add:hover{background:linear-gradient(180deg,#FFDF80,#F5C64B)}
+.add:active{transform:translateY(2px);box-shadow:0 2px 0 #C79A1E}
 .book .row .add-pdf{background:#fff;border:2px solid var(--line);color:var(--ink);box-shadow:0 2px 0 rgba(34,48,60,.05)}
 .book .row .add-pdf:hover{background:#F3F9FF;border-color:#CFE3F5}
 .book .paynote,.bundle .paynote{display:block;font-size:10.5px;line-height:1.5;color:var(--muted);margin-top:1px;text-align:center}
@@ -237,10 +238,24 @@ section{padding:30px 0}
 .pcard .pcv img{width:100%;height:100%;object-fit:contain;display:block;border-radius:5px;
   box-shadow:0 6px 14px rgba(34,48,60,.16)}
 .pcard .in{padding:10px 12px 12px;display:flex;flex-direction:column;gap:5px;flex:1}
-.pcard h3{font-size:13.5px;line-height:1.35}
-.pcard .pg{font-size:11px;color:var(--muted)}
+.pcard h3{font-size:14px;line-height:1.35}
+.pcard .pg{font-size:12px;color:var(--muted)}
 .pcard .row{display:flex;flex-direction:column;gap:6px;margin-top:auto;padding-top:6px}
-.pdfnote{font-size:12px;color:var(--muted);line-height:1.7;margin-top:10px;text-align:center}
+.pcard .add{background:linear-gradient(180deg,#2C79BC,#1B5F98);border-color:#123F66;color:#fff;
+  box-shadow:0 4px 0 #123F66,0 8px 16px rgba(27,95,152,.22)}
+.pcard .add:hover{background:linear-gradient(180deg,#3586CC,#1E6BA9)}
+.pcard .ptop{display:flex;align-items:center;gap:6px}
+.pdfbadge{background:var(--blue);color:#fff;font-size:10px;font-weight:700;letter-spacing:.02em;
+  border-radius:6px;padding:2px 7px}
+.bundle-pdf{background:linear-gradient(135deg,#FFFFFF,#F3F8FD);color:var(--ink);border:2px solid var(--line);
+  box-shadow:0 18px 34px rgba(34,48,60,.10)}
+.bundle-pdf::after{display:none}
+.bundle-pdf h3{color:var(--blue)}
+.bundle-pdf p{color:var(--ink2)}
+.bundle-pdf .now b{color:var(--blue)}
+.bundle-pdf .was{color:var(--muted)}
+.bundle-pdf .save{background:rgba(27,95,152,.10);border-color:rgba(27,95,152,.28);color:var(--blue)}
+.pdfnote{font-size:13px;color:var(--muted);line-height:1.7;margin-top:10px;text-align:center}
 .pdfstrip{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;
   background:#fff;border:2px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:14px;box-shadow:0 6px 16px rgba(34,48,60,.05)}
 .pdfstrip b{display:block;font-size:14px}
@@ -675,7 +690,7 @@ const cardRow = b => b.soon
   : `<div class="row"><span class="price">${priceHTML(b.price)}<small>للنسخة</small></span>
       <button class="add" onclick="add('${b.id}')">أضف للسلة</button></div>`;
 const card = b => `<article class="book" data-rv>
-  <a class="cv" href="#/book/${b.id}" aria-label="صفحة ${esc(b.t)}">${book3d(b)}<span class="lv">${b.lvCard || b.lv}</span></a>
+  <a class="cv" href="#/book/${b.id}" aria-label="صفحة ${esc(b.t)}">${book3d(b)}</a>
   <div class="in">
     <h3><a href="#/book/${b.id}">${b.t}</a></h3>
     <p>${b.ds || b.d}</p>
@@ -689,12 +704,12 @@ const pdfCard = b => `<article class="pcard" data-rv>
   <div class="pcv">${b.cover ? `<img src="${b.cover}" alt="غلاف ${esc(b.t)}" loading="lazy">` : ''}</div>
   <div class="in">
     <h3>${b.t}</h3>
-    <span class="pg">${AR(b.pg)} صفحة · PDF</span>
+    <div class="ptop"><span class="pdfbadge">PDF</span><span class="pg">${AR(b.pg)} صفحة</span></div>
     <div class="row"><span class="price">${money(PDF_PRICE)}</span>
       <button class="add" onclick="pdfOrder('${b.id}')">اطلب PDF</button></div>
   </div></article>`;
 
-const pdfBundleCard = () => `<div class="bundle" data-rv>
+const pdfBundleCard = () => `<div class="bundle bundle-pdf" data-rv>
   <div class="stack">${PDF_BOOKS().map(b => '<div class="mini">' + (b.cover ? '<img src="' + b.cover + '" alt="غلاف ' + esc(b.t) + '">' : '') + '</div>').join('')}</div>
   <div>
     <h3>السلسلة كلها PDF</h3>
@@ -703,7 +718,7 @@ const pdfBundleCard = () => `<div class="bundle" data-rv>
       <span class="was">${money(PDF_LIST_PRICE())}</span>
       <span class="save">توفير ${money(PDF_LIST_PRICE() - PDF_BUNDLE_PRICE)}</span></div>
   </div>
-  <button class="btn btn-gold" onclick="pdfOrder('all')">اطلب السلسلة</button>
+  <button class="btn btn-primary" onclick="pdfOrder('all')">اطلب السلسلة</button>
 </div>`;
 
 const bundleCard = () => `<div class="bundle" data-rv>
@@ -754,10 +769,10 @@ function viewHome(){
         <div class="cap"><span><b>٦ كتب</b> في السلسلة</span><i></i><span>٤٠–٧٢ صفحة لكل كتاب</span><i></i><span>ورق سميك</span></div>
         <div class="art"><img src="hero-art.webp" alt="شخصيات سلسلة مدار: دبدوب وأرنب وفيل"></div>
         <div class="shelf">
-          <div class="sbk s1"><img src="${MI.math}" alt="غلاف الأرقام والعدّ"></div>
-          <div class="sbk s2"><img src="${MI.words}" alt="غلاف الكلمات الأولى"></div>
-          <div class="sbk s3"><img src="${MI.ar2}" alt="غلاف الحروف العربية — المستوى الثاني"></div>
-          <div class="sbk s4"><img src="${MI.ar}" alt="غلاف الحروف العربية" fetchpriority="high"></div>
+          <div class="sbk s1"><img src="${MI.ar}" alt="غلاف الحروف العربية" fetchpriority="high"></div>
+          <div class="sbk s2"><img src="${MI.ar2}" alt="غلاف الحروف العربية — المستوى الثاني"></div>
+          <div class="sbk s3"><img src="${MI.math}" alt="غلاف الأرقام والعدّ"></div>
+          <div class="sbk s4"><img src="${MI.words}" alt="غلاف الكلمات الأولى"></div>
           <div class="sbk s5"><img src="${MI.addsub}" alt="غلاف الجمع والطرح"></div>
           <div class="sbk s6"><img src="${MI.read}" alt="غلاف القراءة والجمل"></div>
           <div class="plank"></div>
