@@ -440,7 +440,7 @@ body{padding-bottom:96px}
       <p style="margin-top:6px">الشحن لكل محافظات مصر · الدفع عند الاستلام</p>
     </div>
   </div>
-  <div class="wrap copy">© ٢٠٢٦ مدار — جميع الحقوق محفوظة</div>
+  <div class="wrap copy">© <span id="yr">٢٠٢٦</span> مدار — جميع الحقوق محفوظة</div>
 </footer>
 
 
@@ -480,6 +480,8 @@ const WA = '201115413154';
 /* ========================================================= */
 
 const AR = n => String(n).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+const YREL = document.getElementById('yr');
+if (YREL) YREL.textContent = AR(new Date().getFullYear());
 const money = n => AR(n.toLocaleString('en-US')) + ' ج.م';
 const priceHTML = n => '<b>' + AR(n.toLocaleString('en-US')) + '</b><i>ج.م</i>';
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
