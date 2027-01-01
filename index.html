@@ -306,6 +306,7 @@ section{position:relative;z-index:2;margin-top:26px}
   border-radius:16px;background:linear-gradient(150deg,#1E3F5C,#122A41);color:#F5EBD8;box-shadow:var(--sh-deep)}
 .tot span{font-size:11.5px;font-weight:800;color:rgba(245,235,216,.75)}
 .tot b{font-family:var(--f-disp);font-size:24px;font-weight:800;color:#F7D57F}
+.calc{text-align:center;font-size:11px;font-weight:800;color:var(--muted);margin-top:7px;letter-spacing:.2px}
 .empty{padding:44px 20px;text-align:center}
 .empty .ic{width:64px;height:64px;border-radius:20px;margin:0 auto 14px;display:grid;place-items:center;color:var(--gold-d);
   background:rgba(255,255,255,.7);border:var(--glass-b);box-shadow:var(--sh-soft)}
@@ -802,6 +803,7 @@ function vCart(){
       '<button onclick="setQty(\'' + i.id + '\',' + (i.q + 1) + ')">+</button></div>' +
       '<button class="del" onclick="removeItem(\'' + i.id + '\')">شيل</button></div>'; }).join('') +
   '<div class="tot"><span>الإجمالي</span><b>' + money(total()) + '</b></div>' +
+    '<p class="calc">' + calcLine() + '</p>' +
   '<p class="pnote" style="margin-top:6px">كل الكتب PDF — تحميل فوري بعد تأكيد التحويل، ومن غير شحن.</p>' +
   '</div>' +
   '<div class="ckwrap"><button class="btn btn-gold" style="width:100%;margin-top:12px" onclick="goCheckout()">كمّل الدفع</button></div>' + safeLine() +
@@ -918,14 +920,20 @@ function ckStep(n){
   ck.step = n; render(); window.scrollTo(0,0);
 }
 function pickMethod(id){ const inp = document.getElementById('ckname'); if (inp) ck.name = inp.value.trim(); ck.method = id; render(); }
+function calcLine(){
+  if (!cart.length) return '';
+  const parts = cart.map(i => { const b = findB(i.id); return b ? money(b.price * i.q) : ''; }).filter(Boolean);
+  return parts.join(' + ') + ' = ' + money(total());
+}
 function orderText(){
   const m = method();
   let t = 'ميدار — تأكيد طلب\n';
   if (ck.ref) t += 'رقم الطلب: ' + ck.ref + '\n';
   t += 'الاسم: ' + (ck.name || '—') + '\n';
   t += 'الكتب:\n';
-  cart.forEach(i => { const b = findB(i.id); if (b) t += '• ' + b.t + ' × ' + AR(i.q) + ' = ' + money(b.price * i.q) + '\n'; });
-  t += 'الإجمالي: ' + money(total()) + '\n';
+  cart.forEach(i => { const b = findB(i.id); if (b) t += '• ' + b.t + ' — ' + AR(i.q) + ' × ' + money(b.price) + ' = ' + money(b.price * i.q) + '\n'; });
+  t += 'الحساب: ' + calcLine() + '\n';
+  t += 'الإجمالي المطلوب: ' + money(total()) + '\n';
   t += 'الطريقة: ' + m.name + ' — ' + m.num + '\n';
   t += 'حوّلت المبلغ، ودي صورة التحويل.';
   return t;
@@ -961,6 +969,7 @@ function vCheckout(){
           '<div><b>' + x.name + '</b><small>' + x.num + '</small></div></div>').join('') +
       '</div>' +
       '<div class="amt"><span>المبلغ المطلوب</span><b>' + money(total()) + '</b></div>' +
+      '<p class="calc">' + calcLine() + '</p>' +
       '<button class="btn btn-gold" style="width:100%;margin-top:14px" onclick="ckStep(2)">كمّل للتحويل</button>' +
       '<p class="pnote">هتختار المحفظة، وتحوّل المبلغ، وبعدها تبعت صورة التحويل على واتساب.</p>' +
       '</div>' + safeLine();
