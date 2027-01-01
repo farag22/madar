@@ -530,11 +530,11 @@ let cart = [];
 try { cart = JSON.parse(localStorage.getItem('madar_cart') || '[]').filter(i => BOOKS.some(b => b.id === i.id)); } catch(e) { cart = []; }
 const save = () => { try { localStorage.setItem('madar_cart', JSON.stringify(cart)); } catch(e){} paintCount(); };
 /* السلسلة كاملة بسعر أقل — الرقم في مكان واحد، عدّله براحتك */
-const BUNDLE_PRICE = 799;
-const BUNDLE_IDS = ['ar','ar2','math','words'];
-const PERBOOK = 200;   /* نصيب الكتاب في السلسلة — للعرض بس */
-const BUNDLE = {id:'all', t:'سلسلة مدار كاملة (٤ كتب)', lv:'سلسلة كاملة', price:BUNDLE_PRICE, cover:MI.all, c1:'#1B5F98', c2:'#0B2A44',
-  d:'الكتب الأربعة مع بعض: الحروف العربية (مستوى أول وتاني)، الأرقام والعدّ، والكلمات الأولى.', bullets:[]};
+const BUNDLE_PRICE = 999;
+const BUNDLE_IDS = ['ar','ar2','math','words','addsub'];
+const PERBOOK = Math.round(BUNDLE_PRICE / BUNDLE_IDS.length);   /* نصيب الكتاب في السلسلة — للعرض بس */
+const BUNDLE = {id:'all', t:'سلسلة مدار كاملة — ٥ كتب', lv:'سلسلة كاملة', price:BUNDLE_PRICE, cover:MI.all, c1:'#1B5F98', c2:'#0B2A44',
+  d:'الكتب الخمسة مع بعض: الحروف العربية (مستوى أول وتاني)، الأرقام والعدّ، الكلمات الأولى، والجمع والطرح.', bullets:[]};
 const findB = id => id === 'all' ? BUNDLE : BOOKS.find(b => b.id === id);
 /* الكتب اللي لسه بتتبني: بتتعرض بس مش بتتباع */
 const BUNDLE_READY = () => BOOKS.every(b => !b.soon);
@@ -586,10 +586,10 @@ function orderMsg(extra){
   cart.forEach(i => {
     const b = findB(i.id);
     t += '• ' + b.t + ' × ' + AR(i.q) + ' = ' + eg(b.price*i.q) + '\n';
-    if(b.id === 'all') t += '   (٤ كتب — الكتاب بـ' + eg(PERBOOK) + ' بدل ' + eg(PRICE) + ')\n';
+    if(b.id === 'all') t += '   (٥ كتب — الكتاب بـ' + eg(PERBOOK) + ' بدل ' + eg(PRICE) + ')\n';
   });
   t += '\nالإجمالي: ' + eg(total());
-  if(cart.some(i => i.id === 'all')) t += '\nوفّرت: ' + eg(PRICE*4 - BUNDLE_PRICE) + ' عن شراء الكتب واحد واحد';
+  if(cart.some(i => i.id === 'all')) t += '\nوفّرت: ' + eg(PRICE*BUNDLE_IDS.length - BUNDLE_PRICE) + ' عن شراء الكتب واحد واحد';
   if(extra) t += '\n\n' + extra;
   return t;
 }
@@ -645,10 +645,10 @@ const bundleCard = () => `<div class="bundle" data-rv>
   <div>
     <h3>خُد السلسلة كاملة</h3>
     ${BUNDLE_READY()
-      ? `<p>الكتب الأربعة مع بعض — أرخص من إنك تشتريهم واحد واحد.</p>
+      ? `<p>الكتب الخمسة مع بعض — أرخص من إنك تشتريهم واحد واحد.</p>
     <div class="prices"><span class="now">${priceHTML(BUNDLE_PRICE)}</span>
-      <span class="was">${money(PRICE * 4)}</span>
-      <span class="save">توفير ${money(PRICE * 4 - BUNDLE_PRICE)}</span></div>
+      <span class="was">${money(PRICE * BUNDLE_IDS.length)}</span>
+      <span class="save">توفير ${money(PRICE * BUNDLE_IDS.length - BUNDLE_PRICE)}</span></div>
     <p class="perbook">الكتاب يطلع بـ${money(PERBOOK)} بدل ${money(PRICE)}</p>`
       : `<p>${joinAr(soonList())} ${soonVerb()} — السلسلة كاملة بـ${money(BUNDLE_PRICE)} هتتاح أول ما يخلص.</p>
     <p class="perbook">دلوقتي متاح ${joinAr(readyList())} — ${money(PRICE)} للنسخة.</p>`}
@@ -779,7 +779,7 @@ const buyBlock = b => b.soon
           <button class="btn btn-wa" onclick="waLink('السلام عليكم، عايز أطلب كتاب ${b.t} من سلسلة مدار.')">${IC.wa} اطلب على واتساب</button>
         </div>
         ${BUNDLE_READY() ? `<div class="upsell">
-          <div><b>خُد السلسلة كاملة بـ${money(BUNDLE_PRICE)}</b><span>الكتاب يطلع بـ${money(PERBOOK)} بدل ${money(PRICE)} — توفير ${money(PRICE*4-BUNDLE_PRICE)}</span></div>
+          <div><b>خُد السلسلة كاملة بـ${money(BUNDLE_PRICE)}</b><span>الكتاب يطلع بـ${money(PERBOOK)} بدل ${money(PRICE)} — توفير ${money(PRICE*BUNDLE_IDS.length-BUNDLE_PRICE)}</span></div>
           <button class="btn btn-gold" onclick="add('all');go('#/cart')">أضف السلسلة</button>
         </div>` : ''}`;
 let pq = 1;
@@ -836,7 +836,7 @@ function viewCart(){
         <button class="btn btn-primary" style="width:100%;margin-top:12px" onclick="go('#/checkout')">إتمام الطلب</button>
         <button class="btn btn-ghost" style="width:100%;margin-top:8px" onclick="go('#/books')">أكمل تسوّق</button>
         ${cart.some(i=>i.id==='all') ? '<p style="font-size:11.5px;color:var(--muted);margin-top:10px;text-align:center">السلسلة كاملة — الأربع كتب بسعر واحد.</p>'
-          : (BUNDLE_READY() ? '<button class="btn btn-gold" style="width:100%;margin-top:8px;white-space:normal;line-height:1.35" onclick="add(\'all\')">السلسلة كاملة بـ' + money(BUNDLE_PRICE) + ' بدل ' + money(PRICE*4) + ' — الكتاب يطلع ' + money(PERBOOK) + '</button>' : '')}
+          : (BUNDLE_READY() ? '<button class="btn btn-gold" style="width:100%;margin-top:8px;white-space:normal;line-height:1.35" onclick="add(\'all\')">السلسلة كاملة بـ' + money(BUNDLE_PRICE) + ' بدل ' + money(PRICE*BUNDLE_IDS.length) + ' — الكتاب يطلع ' + money(PERBOOK) + '</button>' : '')}
       </div>
     </div>
   </div></section>`;
