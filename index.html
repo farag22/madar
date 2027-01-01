@@ -407,6 +407,7 @@ footer .tag{text-align:center;font-size:10.5px;color:#7A6A4A;line-height:1.7;mar
   background:#122A41;color:#F5EBD8;border:1px solid rgba(255,255,255,.10);box-shadow:0 18px 40px rgba(20,30,40,.40);
   transform:translateY(140%);transition:transform .4s cubic-bezier(.22,.8,.2,1)}
 .fbar.on{transform:translateY(0)}
+body.hasbar{padding-bottom:86px}
 .fbar .t{flex:1;font-size:11px;font-weight:800;color:rgba(245,235,216,.8)}
 .fbar .t b{display:block;font-family:var(--f-disp);font-size:16px;color:#F7D57F;margin-top:1px}
 .fbar a{background:linear-gradient(180deg,#F7D57F,#E0AF33);color:#2B1F00;font-family:var(--f-disp);
@@ -515,6 +516,7 @@ function paintBar(){
   if (!bar) return;
   const show = count() > 0 && !/^#\/(cart|book)/.test(location.hash);
   bar.classList.toggle('on', show);
+  document.body.classList.toggle('hasbar', show);
   if (show) bar.innerHTML = '<div class="t">' + cartWords(count()) + ' في السلة<b>' + money(total()) + '</b></div>' +
     '<a href="#/cart">كمّل الطلب</a>';
 }
