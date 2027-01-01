@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ميدار — كتب أطفال عربية PDF | سلسلة تأسيس</title>
-<meta name="description" content="سلسلة ميدار: ستة كتب PDF لتأسيس الأطفال من ٤ لـ ٧ سنين — الحروف العربية (مستوى أول وتاني)، الأرقام والعدّ، الكلمات الأولى، الجمع والطرح، والقراءة والجمل. التسليم على واتساب بعد تأكيد التحويل، وتطبعها في أي مكتبة.">
+<meta name="description" content="سلسلة ميدار: ستة كتب PDF لتأسيس الأطفال من ٤ لـ ٧ سنين، ومعاها كتاب تلوين مجاني (المستوى صفر) — الحروف العربية (مستوى أول وتاني)، الأرقام والعدّ، الكلمات الأولى، الجمع والطرح، والقراءة والجمل. التسليم على واتساب بعد تأكيد التحويل، وتطبعها في أي مكتبة.">
 <meta name="keywords" content="كتب أطفال PDF, تعليم الحروف, تأسيس, كي جي وان, كي جي تو, كتب عربية للأطفال, ميدار">
 <meta name="author" content="Meedar">
 <meta name="theme-color" content="#FBF1DA">
@@ -150,6 +150,18 @@ section{position:relative;z-index:2;margin-top:26px}
   scrollbar-width:none}
 .rail::-webkit-scrollbar{display:none}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;padding:2px 16px 4px}
+.zero{display:flex;gap:12px;align-items:center;margin:2px 16px 4px;padding:12px;border-radius:16px;
+  background:rgba(255,255,255,.74);border:1px solid rgba(160,130,70,.22);
+  box-shadow:0 1px 2px rgba(70,50,15,.05),0 10px 24px rgba(70,50,15,.10);cursor:pointer}
+.zero .zc{flex:0 0 76px}
+.zero .zc img{width:76px;height:auto;display:block;border-radius:8px;
+  box-shadow:0 2px 6px rgba(50,35,10,.16),0 8px 18px rgba(50,35,10,.12)}
+.zero .zt{flex:1;min-width:0}
+.zero .zlab{font-size:9.5px;font-weight:800;color:var(--gold-d);letter-spacing:.2px}
+.zero h3{font-size:14px;font-weight:800;margin:2px 0 3px;line-height:1.35}
+.zero p{font-size:11.5px;color:var(--muted);line-height:1.5;margin:0 0 8px}
+.zero .zbtn{display:inline-block;background:var(--navy);color:#F7F4EC;border-radius:9px;padding:8px 14px;
+  font-size:11.5px;font-weight:800}
 .bcard{flex:0 0 156px;scroll-snap-align:start;background:rgba(255,255,255,.62);border:1px solid rgba(160,130,70,.16);
   border-radius:10px;padding:9px 9px 10px;cursor:pointer}
 .grid .bcard{flex:none}
@@ -421,7 +433,7 @@ section{position:relative;z-index:2;margin-top:26px}
 .upbtns .btn{font-size:12.5px;padding:11px 8px}
 .uprev{margin-top:12px;padding:10px;border-radius:18px;background:#fff;border:1px solid rgba(176,138,62,.28);
   display:flex;align-items:center;gap:11px;box-shadow:0 8px 22px rgba(90,64,20,.10)}
-.uprev img{width:56px;height:72px;object-fit:cover;border-radius:10px;box-shadow:0 4px 12px rgba(60,40,10,.18)}
+.uprev img{width:56px;height:72px;object-fit:contain;background:#F4EFE3;border-radius:10px;box-shadow:0 4px 12px rgba(60,40,10,.18)}
 .uprev .upmeta{flex:1;text-align:right}
 .uprev .upmeta b{display:block;font-size:12.5px}
 .uprev .upmeta span{font-size:10.5px;color:var(--muted);font-weight:800}
@@ -646,6 +658,12 @@ body.hasbar{padding-bottom:86px}
   .sechd h2{font-size:26px}
   .sechd p{font-size:12px}
   .rail{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;overflow:visible;padding:2px 48px 4px}
+  .zero{gap:16px;padding:14px 16px;margin:2px 0 6px;max-width:430px}
+  .zero .zc{flex:0 0 104px}
+  .zero .zc img{width:104px}
+  .zero p{font-size:11.5px}
+  .zero h3{font-size:17px}
+  .zero p{font-size:12.5px}
   .bcard{flex:none;padding:11px 11px 13px}
   .bcard h3{font-size:14px;min-height:0}
   .price{font-size:22px}
@@ -782,6 +800,10 @@ const BOOKS = [
    d:'جمل قصيرة من حياتنا اليومية — المستوى الثاني (KG2).',
    bullets:['جمل قصيرة من حياتنا اليومية','المستوى الثاني (KG2)']}
 ];
+const LEVEL0 = {id:'color', t:'كتاب التلوين', lv:'المستوى صفر', pg:32, price:0, free:true,
+  cover:'cover-color.jpg',
+  d:'كتاب تلوين بخطوط كبيرة مع أصدقائنا الحيوانات. الطفل يمسك القلم ويمشي على الخطوط والأشكال، وبعدها يلوّن شخصيات السلسلة.',
+  bullets:['٣٢ صفحة تلوين على A4','خطوط كبيرة تناسب إيد الطفل','نفس شخصيات السلسلة','مجاني، مدخل للسلسلة']};
 const BUNDLE = {id:'all', t:'السلسلة كاملة — ٦ كتب', lv:'سلسلة كاملة', pg:278, cover:'cover-all.jpg',
   d:'الكتب الستة مع بعض: الحروف العربية (مستوى أول وتاني)، الأرقام والعدّ، الكلمات الأولى، الجمع والطرح، والقراءة والجمل.',
   bullets:['٦ كتب PDF — ٢٧٨ صفحة','من ٤ لـ ٧ سنين','تطبعها في أي مكتبة على A4']};
@@ -799,7 +821,8 @@ const AR = n => String(n).replace(/[0-9]/g, d => D[+d]);
 const ARF = n => AR(String(n).replace('.', '٫'));
 const money = n => AR(n) + ' ج.م';
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const findB = id => id === 'all' ? BUNDLE : BOOKS.find(b => b.id === id);
+const findB = id => id === 'all' ? BUNDLE : (id === LEVEL0.id ? LEVEL0 : BOOKS.find(b => b.id === id));
+const isFreeB = b => !!b && !b.price;
 const COVER_V = '?v=5';   /* غيّر الرقم ده كل مرة تتغيّر فيها صور الأغلفة */
 const coverURL = b => b.cover + COVER_V;
 const no = b => BOOKS.indexOf(b) + 1;
@@ -811,13 +834,15 @@ const save = () => { try { localStorage.setItem('meydar_cart', JSON.stringify(ca
 const count = () => cart.reduce((s,i) => s + i.q, 0);
 const total = () => cart.reduce((s,i) => { const b = findB(i.id); return s + (b ? b.price * i.q : 0); }, 0);
 function addToCart(id, q){
+  /* الكتب PDF — نسخة واحدة لكل كتاب، مفيش كمية تتزود */
   const it = cart.find(i => i.id === id);
-  if (it) it.q += (q || 1); else cart.push({id, q: q || 1});
+  if (it) { save(); toast('الكتاب ده في السلة بالفعل'); paintBar(); return; }
+  cart.push({id, q: 1});
   save(); toast('اتضاف للسلة'); paintBar();
 }
 function setQty(id, q){
   const it = cart.find(i => i.id === id); if (!it) return;
-  it.q = q; if (it.q < 1) cart = cart.filter(i => i.id !== id);
+  if (q < 1) cart = cart.filter(i => i.id !== id); else it.q = 1;
   save(); paintBar(); if (location.hash.indexOf('#/cart') === 0) render();
 }
 function removeItem(id){ cart = cart.filter(i => i.id !== id); save(); paintBar(); render(); }
@@ -875,12 +900,12 @@ function menuHTML(){
 function footer(){
   return '<footer>' +
     '<div class="brand"><div class="ar">ميدار</div><div class="lat">Meedar</div></div>' +
-    '<p class="tag">كتب أطفال عربية مصوّرة — من ٤ لـ ٧ سنين. سلسلة ميدار: الحروف، الأرقام، الكلمات، والقراءة. PDF جاهز للطبع.</p>' +
+    '<p class="tag">كتب أطفال عربية مصوّرة من ٤ لـ ٧ سنين. سلسلة ميدار: الحروف، الأرقام، الكلمات، والقراءة. PDF جاهز للطبع.</p>' +
     '<div class="fgrid">' +
       '<div><h5>تسوّق</h5><a href="#/books">كل الكتب</a><a href="#/book/all">السلسلة كاملة</a><a href="#/library">المكتبة</a><a href="#/how">إزاي بتشتري</a></div>' +
-      '<div><h5>المساعدة</h5><a href="https://wa.me/' + WA + '" target="_blank" rel="noopener">تواصل معنا</a><a href="#/how">الدفع والتسليم</a><a href="#/books">الأسئلة الشائعة</a></div>' +
+      '<div><h5>المساعدة</h5><a href="https://wa.me/' + WA + '" target="_blank" rel="noopener">تواصل معنا</a><a href="#/how">الدفع والتسليم</a></div>' +
     '</div>' +
-    '<div class="fbot"><span>ميدار ٢٠٢٧ — جميع الحقوق محفوظة</span><span><a href="#/track">تابع طلبك</a> — <a href="#/admin">الطلبات</a></span></div>' +
+    '<div class="fbot"><span>ميدار ٢٠٢٧ · جميع الحقوق محفوظة</span><span><a href="#/track">تابع طلبك</a></span></div>' +
   '</footer>';
 }
 function payCard(){
@@ -954,12 +979,20 @@ function bindCarousel(){
 }
 
 /* ================= CARDS ================= */
+function zeroCard(){
+  return '<a class="zero" href="#/book/' + LEVEL0.id + '">' +
+    '<span class="zc"><img src="' + coverURL(LEVEL0) + '" alt="غلاف ' + esc(LEVEL0.t) + '" loading="lazy"></span>' +
+    '<span class="zt"><span class="zlab">' + LEVEL0.lv + ' · قبل السلسلة</span>' +
+    '<h3>' + esc(LEVEL0.t) + '</h3>' +
+    '<p>' + AR(LEVEL0.pg) + ' صفحة تلوين بخطوط كبيرة، بنفس شخصيات السلسلة.</p>' +
+    '<span class="zbtn">اطلبه مجانًا</span></span></a>';
+}
 function card(b){
   return '<article class="bcard" onclick="location.hash=\'#/book/' + b.id + '\'">' +
     '<div class="cv"><img src="' + coverURL(b) + '" alt="غلاف ' + esc(b.t) + '" loading="lazy"></div>' +
     '<h3>' + esc(b.t) + '</h3>' +
     '<div class="tags"><span class="lvl">' + esc(b.lv) + '</span><span class="pdfc">PDF</span></div>' +
-    '<div class="row"><span class="price">' + AR(b.price) + '<small>ج.م</small></span>' +
+    '<div class="row"><span class="price">' + (isFreeB(b) ? 'مجاني' : AR(b.price) + '<small>ج.م</small>') + '</span>' +
       '<button class="add" aria-label="أضف ' + esc(b.t) + ' إلى السلة" onclick="event.stopPropagation();addToCart(\'' + b.id + '\')">' +
         '<svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 3v10M3 8h10"/></svg></button></div>' +
   '</article>';
@@ -970,7 +1003,7 @@ function vHome(){
   return header() +
   '<div class="hero"><span class="aurora"></span><span class="glow g1"></span><span class="glow g2"></span>' +
     '<div class="heroin">' +
-      '<span class="eyebrow"><i></i>سلسلة ميدار — ٦ كتب PDF للأطفال</span>' +
+      '<span class="eyebrow"><i></i>سلسلة ميدار · ٦ كتب PDF وكتاب تلوين مجاني</span>' +
       '<h1>حروف عربية<br>بتكبر مع <em>طفلك</em></h1>' +
       '<p class="sub">ست كتب من ٤ لـ٧ سنين — جُمَل قصيرة، كلمات مكرّرة، ورسومات مصمّمة خصيصًا للسلسلة.</p>' +
       '<div class="ctas"><a class="btn btn-gold" href="#/books">اشتري دلوقتي</a>' +
@@ -980,9 +1013,10 @@ function vHome(){
   '<div class="stats">' +
     '<div><b>على واتساب</b>بعد تأكيد التحويل</div>' +
     '<div><b dir="ltr">٤٠–٧٢</b>صفحة PDF</div>' +
-    '<div><b>٦ كتب</b>من ٤ لـ ٧ سنين</div>' +
+    '<div><b>٦ كتب + تلوين</b>من ٤ لـ ٧ سنين</div>' +
   '</div>' +
-  '<section><div class="sechd"><div><h2>الكتب</h2><p>٦ كتب PDF — تمهيدي والمستوى الثاني</p></div>' +
+  '<section><div class="sechd"><div><h2>المستوى صفر</h2><p>قبل السلسلة، كتاب تلوين مجاني</p></div></div>' + zeroCard() + '</section>' +
+  '<section><div class="sechd"><div><h2>الكتب</h2><p>٦ كتب PDF، تمهيدي والمستوى الثاني</p></div>' +
     '<a class="more" href="#/books">كل الكتب ' + chev() + '</a></div>' +
     '<div class="rail">' + BOOKS.map(card).join('') + '</div></section>' +
   (PREVIEW_IMAGES.length ? '<section><div class="prev"><span class="pic">' + icDoc() + '</span><div><h4>شوف قبل ما تشتري</h4><p>افتح معاينة ٣ صفحات من أي كتاب مجانًا.</p></div><button class="go" onclick="openPreview()">اعرض ' + chev() + '</button></div></section>' : '') +
@@ -993,7 +1027,8 @@ function vHome(){
 }
 function vBooks(){
   return header() +
-  '<div class="sechd" style="padding-top:16px"><div><h2>كل الكتب</h2><p>٦ كتب PDF — ' + AR(PRICE) + ' ج.م للكتاب</p></div></div>' +
+  '<div class="sechd" style="padding-top:16px"><div><h2>كل الكتب</h2><p>٦ كتب PDF بـ' + AR(PRICE) + ' ج.م للكتاب، وكتاب التلوين مجاني</p></div></div>' +
+  zeroCard() +
   '<div class="grid">' + BOOKS.map(card).join('') + '</div>' +
   '<section>' + bundleHTML() + '</section>' +
   '<section><div class="sechd"><div><h2>إزاي بتشتري؟</h2><p>٤ خطوات والكتب تبقى على موبايلك</p></div></div>' + stepsHTML() + payCard() + '</section>' +
@@ -1008,16 +1043,23 @@ function vBook(id){
     '<div class="crumbs"><a href="#/">الرئيسية</a> ‹ <a href="#/books">الكتب</a> ‹ <span>' + esc(b.t) + '</span></div>' +
     '<div class="pstage"><div class="big"><img src="' + coverURL(b) + '" alt="غلاف ' + esc(b.t) + '"></div><span class="refl"></span></div>' +
     '<div class="phead"><h1>' + esc(b.t) + '</h1>' +
-      '<div class="chips"><span class="chip gold">PDF — تسليم على واتساب</span><span class="chip">' + esc(b.lv) + '</span>' +
+      '<div class="chips">' + (isFreeB(b) ? '<span class="chip gold">مجاني</span>' : '<span class="chip gold">PDF — تسليم على واتساب</span>') + '<span class="chip">' + esc(b.lv) + '</span>' +
       '<span class="chip">' + AR(b.pg) + ' صفحة</span><span class="chip">A4 للطبع</span></div>' +
       '<p class="pdesc">' + esc(b.d) + '</p>' +
       '<ul class="pbullets">' + b.bullets.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' +
     '</div>' +
     (isBundle ? bundleHTML(true) : '') +
   '</div>' +
-  '<div class="buybar"><div class="pp"><b>' + AR(b.price) + ' ج.م</b><span>' + (isBundle ? 'السلسلة كاملة' : 'سعر الكتاب') + '</span></div>' +
-    '<button class="btn btn-gold" onclick="addToCart(\'' + b.id + '\');location.hash=\'#/cart\'">اشتري الكتاب</button></div>' +
-  '<section><div class="sechd"><div><h2>بعد ما تدفع</h2><p>الملف بيوصلك على واتساب</p></div></div>' + stepsHTML(true) + '</section>' +
+  '<div class="buybar"><div class="pp"><b>' + (isFreeB(b) ? 'مجاني' : AR(b.price) + ' ج.م') + '</b><span>' + (isBundle ? 'السلسلة كاملة' : (isFreeB(b) ? 'مدخل للسلسلة' : 'سعر الكتاب')) + '</span></div>' +
+    '<button class="btn btn-gold" onclick="addToCart(\'' + b.id + '\');location.hash=\'#/cart\'">' + (isFreeB(b) ? 'اطلبه مجانًا' : 'اشتري الكتاب') + '</button></div>' +
+  (isFreeB(b)
+    ? '<section><div class="sechd"><div><h2>إزاي يوصلك؟</h2><p>مجاني، ومن غير أي دفع</p></div></div>' +
+        '<div class="steps">' +
+          '<div class="step"><span class="n">١</span><div><h4>اطلبه من غير فلوس</h4><p>ضيفه للسلة وكمّل، مفيش تحويل ولا بيانات بطاقة.</p></div></div>' +
+          '<div class="step"><span class="n">٢</span><div><h4>اكتب اسمك ورقمك</h4><p>عشان نقدر نبعتلك الملف ونربطه برقمك.</p></div></div>' +
+          '<div class="step"><span class="n">٣</span><div><h4>هنأكد ونبعت</h4><p>بنأكد الطلب وبيوصلك رابط التحميل على واتساب ' + AR(ET_NUM) + '.</p></div></div>' +
+        '</div></section>'
+    : '<section><div class="sechd"><div><h2>بعد ما تدفع</h2><p>الملف بيوصلك على واتساب</p></div></div>' + stepsHTML(true) + '</section>') +
   '<section><div class="sechd"><div><h2>ليه ميدار؟</h2><p>تفاصيل صغيرة بتفرق مع الطفل</p></div></div>' + whyHTML() + '</section>' +
   footer();
 }
@@ -1049,16 +1091,14 @@ function vCart(){
   '<div class="cwrap"><div class="sechd" style="padding:16px 2px 8px"><div><h2>السلة</h2><p>' + cartWords(count()) + '</p></div></div>' +
   cart.map(i => { const b = findB(i.id); if (!b) return '';
     return '<div class="citem"><img src="' + coverURL(b) + '" alt="">' +
-      '<div class="inf"><h4>' + esc(b.t) + '</h4><div class="pr">' + money(b.price * i.q) + '</div></div>' +
-      '<div class="qty"><button onclick="setQty(\'' + i.id + '\',' + (i.q - 1) + ')">−</button><span>' + AR(i.q) + '</span>' +
-      '<button onclick="setQty(\'' + i.id + '\',' + (i.q + 1) + ')">+</button></div>' +
+      '<div class="inf"><h4>' + esc(b.t) + '</h4><div class="pr">' + (isFreeB(b) ? 'مجاني' : money(b.price * i.q)) + '</div></div>' +
       '<button class="del" onclick="removeItem(\'' + i.id + '\')">شيل</button></div>'; }).join('') +
-  '<div class="tot"><span>الإجمالي</span><b>' + money(total()) + '</b></div>' +
+  '<div class="tot"><span>الإجمالي</span><b>' + (total() === 0 ? 'مجاني' : money(total())) + '</b></div>' +
     '<p class="calc">' + calcLine() + '</p>' +
-  '<p class="pnote" style="margin-top:6px">كل الكتب PDF — الملفات بتوصلك على واتساب بعد تأكيد التحويل، ومن غير شحن.</p>' +
+  '<p class="pnote" style="margin-top:6px">كل الكتب PDF، والملفات بتوصلك على واتساب بعد تأكيد التحويل، ومن غير شحن.</p>' +
   clearCartHTML() +
   '</div>' +
-  '<div class="ckwrap"><button class="btn btn-gold" style="width:100%;max-width:420px;margin-top:12px" onclick="goCheckout()">كمّل الدفع</button></div>' + safeLine() +
+  '<div class="ckwrap"><button class="btn btn-gold" style="width:100%;max-width:420px;margin-top:12px" onclick="goCheckout()">' + (total() === 0 ? 'اطلبه مجانًا' : 'كمّل الدفع') + '</button></div>' + (total() === 0 ? freeLine() : safeLine()) +
   footer();
 }
 function vLibrary(){
@@ -1071,7 +1111,7 @@ function vLibrary(){
   return header() +
   '<div class="libhero">' +
     '<h1>مكتبة ميدار — للمدارس والحضانات والمكتبات</h1>' +
-    '<p class="libsub">سلسلة تأسيس عربية من ٦ كتب للأطفال من ٤ لـ٧ سنين — PDF جاهز للطباعة، بدون شحن وبدون انتظار.</p>' +
+    '<p class="libsub">سلسلة تأسيس عربية من ٦ كتب للأطفال من ٤ لـ٧ سنين، ومعاها كتاب تلوين مجاني. PDF جاهز للطباعة، بدون شحن وبدون انتظار.</p>' +
     '<div class="libstack">' + picks + '<div class="libfloor"></div></div>' +
   '</div>' +
   '<div class="libwrap">' +
@@ -1189,11 +1229,13 @@ function reveal(){ return; /* content is visible immediately */ }function _revea
 
 /* ================= CHECKOUT ================= */
 const METHODS = [
-  {id:'vf', name:'فودافون كاش', num:VF_NUM, tel:'tel:*9%23', how:'*9#', app:'أنا ڤودافون'},
-  {id:'et', name:'اتصالات كاش', num:ET_NUM, tel:'tel:*777*1%23', how:'*777*1#', app:'etisalat money'}
+  {id:'vf', name:'فودافون كاش', num:VF_NUM, tel:'tel:*9%23', how:'*9#', app:'أنا فودافون'},
+  {id:'et', name:'اتصالات كاش', num:ET_NUM, tel:'tel:*777*1%23', how:'*777*1#', app:'اتصالات كاش'}
 ];
 let ck = {step:1, method:'vf', name:'', phone:'', ref:'', receipt:'', receiptKB:0, msg:''};
 const method = () => METHODS.find(m => m.id === ck.method) || METHODS[0];
+/* طلب مجاني: إجمالي صفر، من غير تحويل ومن غير إيصال */
+const isFree = () => cart.length > 0 && total() === 0;
 function goCheckout(){
   if (!cart.length) { toast('اختار كتاب الأول'); location.hash = '#/books'; return; }
   ck.step = 1; ck.ref = ''; ck.receipt = ''; ck.receiptKB = 0; ck.msg = ''; location.hash = '#/checkout'; render();
@@ -1244,13 +1286,17 @@ function readStep1(){
   errFocusUsed = false;
   const bad = [];
   if (!ck.name) { fieldErr(n, 'اكتب اسمك'); bad.push('الاسم'); }
-  else if (ck.name.length < 3) { fieldErr(n, 'الاسم قصير — اكتب الاسم الأول على الأقل'); bad.push('الاسم'); }
+  else if (ck.name.length < 3) { fieldErr(n, 'الاسم قصير، اكتب الاسم الأول على الأقل'); bad.push('الاسم'); }
   if (!ck.phone) { fieldErr(p, 'اكتب رقم الموبايل اللي حوّلت منه'); bad.push('رقم الموبايل'); }
-  else if (!phoneOk(ck.phone)) { fieldErr(p, 'الرقم لازم ١١ رقم ويبدأ بـ٠ — مثال 01012345678'); bad.push('رقم الموبايل'); }
+  else if (!phoneOk(ck.phone)) { fieldErr(p, 'الرقم لازم ١١ رقم ويبدأ بـ٠، مثال 01012345678'); bad.push('رقم الموبايل'); }
   setNote('fnote', bad.length ? 'ناقص: ' + bad.join('، ') : '');
   return bad.length ? bad.join('، ') : '';
 }
-function pickMethod(id){ const inp = document.getElementById('ckname'); if (inp) ck.name = inp.value.trim(); ck.method = id; render(); }
+function pickMethod(id){
+  const inp = document.getElementById('ckname'); if (inp) ck.name = inp.value.trim();
+  const ph = document.getElementById('ckphone'); if (ph) ck.phone = normPhone(ph.value);
+  ck.method = id; render();
+}
 function spNum(n){ return String(n || '').replace(/(\d{4})(\d{3})(\d{4})/, '$1 $2 $3'); }
 function calcLine(){
   if (!cart.length) return '';
@@ -1260,61 +1306,72 @@ function calcLine(){
 }
 function orderText(){
   const m = method();
-  let t = 'ميدار — تأكيد طلب\n';
+  let t = 'ميدار · تأكيد طلب\n';
   if (ck.ref) t += 'رقم الطلب: ' + ck.ref + '\n';
   t += 'الاسم: ' + (ck.name || '—') + '\n';
   t += 'الموبايل: ' + (ck.phone || '—') + '\n';
   t += 'الكتب:\n';
-  cart.forEach(i => { const b = findB(i.id); if (b) t += '• ' + b.t + ' — (' + AR(i.q) + ' × ' + money(b.price) + ' = ' + money(b.price * i.q) + ')' + '\n'; });
+  cart.forEach(i => { const b = findB(i.id); if (b) t += '• ' + b.t + ' · (' + AR(i.q) + ' × ' + money(b.price) + ' = ' + money(b.price * i.q) + ')' + '\n'; });
   { const cl = calcLine(); if (cl) t += 'الحساب: ' + cl + '\n'; }
-  t += 'الإجمالي المطلوب: ' + money(total()) + '\n';
-  t += 'الطريقة: ' + m.name + ' — ' + m.num + '\n';
+  t += 'الإجمالي المطلوب: ' + (total() === 0 ? 'مجانًا' : money(total())) + '\n';
+  t += 'الطريقة: ' + m.name + ' · ' + m.num + '\n';
   t += 'حوّلت المبلغ، ودي صورة التحويل.';
   return t;
 }
 function copyText(txt, btn){
   const old = btn.textContent;
-  const done = () => { btn.textContent = 'اتنسخت ✓'; setTimeout(() => { btn.textContent = old; }, 1600); };
+  const done = () => { btn.textContent = 'اتنسخ ✓'; setTimeout(() => { btn.textContent = old; }, 1600); };
   if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, () => fallbackCopy(txt, done));
   else fallbackCopy(txt, done);
 }
 function progressBar(){
-  const L = ['البيانات','التحويل','الإيصال'];
+  const free = isFree();
+  const L = free ? ['البيانات','التأكيد'] : ['البيانات','التحويل','الإيصال'];
+  const cur = free ? (ck.step === 4 ? 2 : 1) : ck.step;
   return '<div class="prog">' + L.map((t, i) => {
-    const n = i + 1, cls = ck.step === n ? 'on' : (ck.step > n ? 'done' : '');
-    return '<div class="st ' + cls + '"><div class="dot">' + (ck.step > n ? '✓' : AR(n)) + '</div><div class="lb">' + t + '</div></div>';
+    const n = i + 1, cls = cur === n ? 'on' : (cur > n ? 'done' : '');
+    return '<div class="st ' + cls + '"><div class="dot">' + (cur > n ? '✓' : AR(n)) + '</div><div class="lb">' + t + '</div></div>';
   }).join('') + '</div>';
 }
 function safeLine(){
   return '<div class="safe"><svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2.8 4 5.2v4.3c0 3.6 2.5 6.6 6 7.7 3.5-1.1 6-4.1 6-7.7V5.2z"/><path d="m7.6 10 1.8 1.8 3.2-3.4"/></svg>' +
     '<div>التحويل بيتم في تطبيقك انت، والصفحة دي مش بتخصم حاجة ومش بتطلب بيانات بطاقتك.</div></div>';
 }
+function freeLine(){
+  return '<div class="safe"><svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2.8 4 5.2v4.3c0 3.6 2.5 6.6 6 7.7 3.5-1.1 6-4.1 6-7.7V5.2z"/><path d="m7.6 10 1.8 1.8 3.2-3.4"/></svg>' +
+    '<div>الكتاب ده مجاني. مفيش تحويل ومفيش بيانات بطاقة، ومحتاجين اسمك ورقمك بس عشان نوصّلك الملف.</div></div>';
+}
 function vCheckout(){
   if (!cart.length && ck.step !== 4) {
     return header() + '<div class="empty"><div class="ic">' + icBag() + '</div><h3>السلة فاضية</h3><p>اختار كتاب الأول وبعدين ادفع.</p><a class="btn btn-gold" href="#/books">شوف الكتب</a></div>' + footer();
   }
   const m = method();
+  const free = isFree();
   let body = '';
   if (ck.step === 1) {
-    body = '<div class="ckwrap"><div class="sechd" style="padding:16px 2px 6px"><div><h2>بيانات الطلب</h2><p>' + cartWords(count()) + ' — ' + money(total()) + '</p></div></div>' +
+    body = '<div class="ckwrap"><div class="sechd" style="padding:16px 2px 6px"><div><h2>بيانات الطلب</h2><p>' + cartWords(count()) + '، ' + (free ? 'مجانًا' : money(total())) + '</p></div></div>' +
       '<div class="field"><label for="ckname">اسمك</label>' +
         '<input id="ckname" type="text" inputmode="text" autocomplete="name" placeholder="اكتب اسمك هنا" value="' + esc(ck.name) + '"></div>' +
-      '<div class="field"><label for="ckphone">رقم الموبايل اللي حوّلت منه</label>' +
-        '<input id="ckphone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx" value="' + esc(ck.phone) + '">' +
-        '<div class="fhint">١١ رقم — يبدأ بـ٠ أو +٢٠. الرقم ده اللي بنطابق عليه التحويل.</div></div>' +
+      '<div class="field"><label for="ckphone">رقم الموبايل</label>' +
+        '<input id="ckphone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01012345678" value="' + esc(ck.phone) + '">' +
+        '<div class="fhint">١١ رقم يبدأ بـ٠. بنطابق عليه التحويل، فاكتب الرقم اللي هتحوّل منه.</div></div>' +
+      (free ? '' :
       '<div class="field"><label>طريقة الدفع</label>' +
         METHODS.map(x => '<div class="mcard' + (x.id === ck.method ? ' on' : '') + '" onclick="pickMethod(\'' + x.id + '\')">' +
           '<span class="rd"></span><span class="w">' + (x.id === 'vf' ? icCard() : icWave()) + '</span>' +
           '<div><b>' + x.name + '</b><small>' + x.num + '</small></div></div>').join('') +
       '</div>' +
       '<div class="amt"><span>المبلغ المطلوب</span><b>' + money(total()) + '</b></div>' +
-      '<p class="calc">' + calcLine() + '</p>' +
+      '<p class="calc">' + calcLine() + '</p>') +
       '<p class="formnote" id="fnote"></p>' +
-      '<button class="btn btn-gold" style="width:100%;margin-top:14px" onclick="ckStep(2)">كمّل للتحويل</button>' +
-      '<p class="pnote">بعد التحويل هتبعت صورة التحويل على واتساب في آخر خطوة.</p>' +
-      '</div>' + safeLine();
+      (free
+        ? '<button class="btn btn-gold" style="width:100%;margin-top:14px" onclick="submitOrder()">احصل على الكتاب</button>' +
+          '<p class="pnote">الكتاب مجاني. سجّل اسمك ورقمك، وهنبعتلك رابط التحميل على واتساب بعد التأكيد.</p>'
+        : '<button class="btn btn-gold" style="width:100%;margin-top:14px" onclick="ckStep(2)">كمّل للتحويل</button>' +
+          '<p class="pnote">بعد التحويل هتبعت صورة التحويل على واتساب في آخر خطوة.</p>') +
+      '</div>' + (free ? freeLine() : safeLine());
   } else if (ck.step === 2) {
-    body = '<div class="ckwrap"><div class="sechd" style="padding:16px 2px 6px"><div><h2>حوّل ' + money(total()) + '</h2><p>' + m.name + (ck.name ? ' — ' + esc(ck.name) : '') + '</p></div></div>' +
+    body = '<div class="ckwrap"><div class="sechd" style="padding:16px 2px 6px"><div><h2>حوّل ' + money(total()) + '</h2><p>' + m.name + (ck.name ? ' · ' + esc(ck.name) : '') + '</p></div></div>' +
       '<div class="bignum"><b>' + spNum(m.num) + '</b>' +
         '<button type="button" data-copy="' + m.num + '">انسخ الرقم</button></div>' +
       '<div class="tsteps">' +
@@ -1324,24 +1381,24 @@ function vCheckout(){
         '<div class="tstep"><span class="n">٤</span><p>خُد صورة للتحويل، وارجع هنا واضغط «حوّلت المبلغ».</p></div>' +
       '</div>' +
       '<button class="btn btn-gold" style="width:100%;margin-top:14px" onclick="ckStep(3)">حوّلت المبلغ</button>' +
-      '<button class="backlink" onclick="ckStep(1)">‹ رجوع للبيانات</button>' +
+      '<button class="backlink" onclick="ckStep(1)">رجوع للبيانات</button>' +
       '</div>' + safeLine();
   } else if (ck.step === 3) {
-    body = '<div class="ckwrap"><div class="sechd" style="padding:16px 2px 6px"><div><h2>ارفع صورة التحويل</h2><p>' + money(total()) + ' — ' + m.name + ' — <span class="ltrnum">' + spNum(m.num) + '</span></p></div></div>' +
+    body = '<div class="ckwrap"><div class="sechd" style="padding:16px 2px 6px"><div><h2>ارفع صورة التحويل</h2><p>' + money(total()) + '، ' + m.name + '، <span class="ltrnum">' + spNum(m.num) + '</span></p></div></div>' +
       receiptHTML() +
       '<div class="amt"><span>المبلغ اللي حوّلته</span><b>' + money(total()) + '</b></div>' +
       '<p class="calc">' + calcLine() + '</p>' +
       '<p class="formnote" id="upnote"></p>' +
       '<button class="btn btn-gold" id="subbtn" style="width:100%;margin-top:14px" onclick="submitOrder()"' + (ck.receipt ? '' : ' disabled') + '>ابعت الطلب</button>' +
-      (ck.receipt ? '' : '<p class="pnote" style="margin-top:6px">ارفع صورة التحويل الأول — بعدها زرار «ابعت الطلب» بيشتغل.</p>') +
-      '<button class="backlink" onclick="ckStep(2)">‹ رجوع للتحويل</button>' +
+      (ck.receipt ? '' : '<p class="pnote" style="margin-top:6px">ارفع صورة التحويل الأول، بعدها زرار «ابعت الطلب» بيشتغل.</p>') +
+      '<button class="backlink" onclick="ckStep(2)">رجوع للتحويل</button>' +
       '<p class="pnote">الطلب بيتسجل برقم، وتقدر تتابع حالته في أي وقت من «تابع طلبك».</p>' +
       '</div>' + safeLine();
   } else {
     const txt = ck.msg || orderText();
     body = '<div class="ckwrap">' +
       '<div class="okcard"><div class="okic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></div>' +
-        '<h3>وصلنا طلبك</h3><p>هنراجع صورة التحويل ونأكد الطلب. بعد التأكيد الملفات بتنزل من صفحة الطلب، ولينك التحميل بيوصلك على واتساب كمان.</p></div>' +
+        '<h3>وصلنا طلبك</h3><p>' + (ck.free ? 'الكتاب مجاني، فمفيش تحويل محتاج مراجعة. بنأكد الطلب وبيوصلك رابط التحميل على واتساب، وتقدر تنزّله من صفحة الطلب.' : 'هنراجع صورة التحويل ونأكد الطلب. بعد التأكيد الملفات بتنزل من صفحة الطلب، ولينك التحميل بيوصلك على واتساب كمان.') + '</p></div>' +
       '<div class="oref"><span>رقم الطلب</span><b>' + esc(ck.ref) + '</b></div>' +
       '<button class="btn btn-gold" style="width:100%;margin-top:12px" onclick="location.hash=\'#/track?code=' + encodeURIComponent(ck.ref) + '\'">تابع طلبك</button>' +
       '<div class="msgbox" id="ckmsg">' + esc(txt) + '</div>' +
@@ -1422,12 +1479,12 @@ const camSVG = () => '<svg width="24" height="24" viewBox="0 0 24 24" fill="none
 function receiptHTML(){
   if (ck.receipt) {
     return '<div class="uprev"><img src="' + ck.receipt + '" alt="صورة التحويل">' +
-      '<div class="upmeta"><b>صورة التحويل جاهزة</b><span>' + AR(ck.receiptKB) + ' كيلوبايت — مضغوطة</span></div>' +
+      '<div class="upmeta"><b>صورة التحويل جاهزة</b><span>' + AR(ck.receiptKB) + ' كيلوبايت · مضغوطة</span></div>' +
       '<button type="button" class="uplnk" onclick="clearReceipt()">غيّرها</button></div>';
   }
   return '<div class="upbox"><div class="upic">' + camSVG() + '</div>' +
     '<b>صوّر إيصال التحويل</b>' +
-    '<p>صورة من الكاميرا أو من الاستوديو — بنضغطها قبل ما تتبعت، ومحدش يشوفها غيرنا.</p>' +
+    '<p>صورة من الكاميرا أو من الاستوديو · بنضغطها قبل ما تتبعت، ومحدش يشوفها غيرنا.</p>' +
     '<div class="upbtns">' +
       '<button type="button" class="btn btn-gold" onclick="pickReceipt(\'cam\')">افتح الكاميرا</button>' +
       '<button type="button" class="btn btn-glass" onclick="pickReceipt(\'lib\')">من الاستوديو</button>' +
@@ -1456,7 +1513,7 @@ function bindReceipt(){
         render();
       } catch (e) {
         console.warn(e);
-        if (note) { note.textContent = 'مش قادرين نقرا الصورة دي — جرّب صورة تانية'; note.style.color = '#B4372A'; }
+        if (note) { note.textContent = 'مش قادرين نقرا الصورة دي، جرّب صورة تانية'; note.style.color = '#B4372A'; }
       }
       el.value = '';
     });
@@ -1469,13 +1526,14 @@ async function submitOrder(){
   const btn = document.getElementById('subbtn');
   const bad = readStep1();
   if (bad) { ck.step = 1; render(); setTimeout(readStep1, 40); return; }
-  if (!ck.receipt) {
+  const freeOrder = total() === 0;
+  if (!freeOrder && !ck.receipt) {
     if (note) { note.textContent = 'لازم ترفع صورة التحويل الأول'; note.style.color = '#B4372A'; }
     toast('ارفع صورة التحويل الأول');
     return;
   }
   if (!fbOk) {
-    if (note) { note.textContent = 'مش قادرين نسجّل الطلب دلوقتي — ابعت على واتساب'; note.style.color = '#B4372A'; }
+    if (note) { note.textContent = 'مش قادرين نسجّل الطلب دلوقتي، ابعت على واتساب'; note.style.color = '#B4372A'; }
     return;
   }
   if (btn) { btn.disabled = true; btn.textContent = 'بيتبعت…'; }
@@ -1499,11 +1557,11 @@ async function submitOrder(){
     const msg = orderText();
     const b = fdb.batch();
     b.set(fdb.collection('orders').doc(code), {
-      orderId: code, code: code, name: ck.name, phone: phone, email: null,
+      orderId: code, code: code, name: ck.name, phone: phone,
       items: items, total: tot, wallet: ck.method, status: 'pending',
       createdAt: FV().serverTimestamp(), phoneHash: hash
     });
-    b.set(fdb.collection('receipts').doc(code), {
+    if (ck.receipt) b.set(fdb.collection('receipts').doc(code), {
       orderId: code, dataUrl: ck.receipt, createdAt: FV().serverTimestamp()
     });
     b.set(fdb.collection('track').doc(code), {
@@ -1515,10 +1573,10 @@ async function submitOrder(){
     try {
       fetch(WORKER + '/notify', {method: 'POST', headers: {'Content-Type': 'application/json'},
         body: JSON.stringify({code: code, name: ck.name, phone: ck.phone,
-          items: items.map(i => ({title: i.title, qty: i.qty})), total: tot, delivery: ck.delivery || ''})
+          items: items.map(i => ({title: i.title, qty: i.qty})), total: tot})
       }).catch(function(){});
     } catch (e) {}
-    ck.msg = msg; ck.step = 4;
+    ck.free = (tot === 0); ck.msg = msg; ck.step = 4;
     ck.receipt = ''; ck.receiptKB = 0;   /* مينفعش إيصال طلب قديم يتعلق لطلب جديد */
     cart = []; save();
     render();
@@ -1527,8 +1585,8 @@ async function submitOrder(){
     ck.ref = '';
     if (btn) { btn.disabled = false; btn.textContent = 'ابعت الطلب'; }
     const why = (e && e.code === 'permission-denied')
-      ? 'السيرفر رفض الطلب — ابعت على واتساب'
-      : 'حصلت مشكلة في الإرسال — جرّب تاني أو ابعت على واتساب';
+      ? 'السيرفر رفض الطلب، ابعت على واتساب'
+      : 'حصلت مشكلة في الإرسال، جرّب تاني أو ابعت على واتساب';
     if (note) { note.textContent = why; note.style.color = '#B4372A'; }
     toast(why);
   }
@@ -1542,18 +1600,35 @@ const ST = {
   delivered: {t: 'تم التسليم',        c: 'delivered'}
 };
 const stOf = k => ST[k] || {t: 'قيد المراجعة', c: 'pending'};
-function dlHTML(code, d, phone){
-  let ids = (d.ids || []).filter(Boolean);
-  if (!ids.length) {
+function dlIds(d){
+  /* السلسلة كاملة بتتفتح لكتبها الستة (جودة أصلية، zip) — مفيش book=all */
+  const six = (BOOKS || []).map(function(b){ return b.id; });
+  const known = [BUNDLE, LEVEL0].concat(BOOKS || []);
+  let raw = (d.ids || []).filter(Boolean);
+  if (!raw.length) {
     /* مش بنخزّن الـids في الطلب (قواعد السيرفر بترفض أي حقل زيادة) — بنجيبهم من عناوين الكتب */
-    ids = (d.items || []).map(function(it){
-      const b = (BOOKS || []).find(function(x){ return x.t === it.title; });
+    raw = (d.items || []).map(function(it){
+      const b = known.find(function(x){ return x.t === it.title; });
       return b ? b.id : null;
     }).filter(Boolean);
   }
+  const set = {};
+  raw.forEach(function(id){
+    if (id === 'all' || id === 'series') six.forEach(function(x){ set[x] = 1; });
+    else set[id] = 1;
+  });
+  /* ترتيب ثابت: كتب السلسلة بترتيبها، وبعدهم المستوى صفر */
+  const out = six.filter(function(id){ return set[id]; });
+  if (set[LEVEL0.id]) out.push(LEVEL0.id);
+  return out;
+}
+function dlHTML(code, d, phone){
+  const ids = dlIds(d);
+  const sixN = (BOOKS || []).length;
   const base = WORKER + '/dl?code=' + encodeURIComponent(code) + '&phone=' + encodeURIComponent(phone || '');
-  let url = base, label = 'نزّل السلسلة كاملة (PDF)';
+  let url = base, label = 'نزّل السلسلة كاملة (ملف مضغوط)';
   if (ids.length === 1) { url = base + '&book=' + encodeURIComponent(ids[0]); label = 'نزّل الكتاب (PDF)'; }
+  else if (ids.length === sixN && ids.indexOf(LEVEL0.id) < 0) { url = base + '&books=' + encodeURIComponent(ids.join(',')); label = 'نزّل السلسلة كاملة (ملف مضغوط)'; }
   else if (ids.length === 2) { url = base + '&books=' + encodeURIComponent(ids.join(',')); label = 'نزّل الكتابين (ملف مضغوط)'; }
   else if (ids.length > 2) { url = base + '&books=' + encodeURIComponent(ids.join(',')); label = 'نزّل الكتب (' + AR(ids.length) + ' ملفات مضغوطة)'; }
   return '<a class="btn btn-gold" style="width:100%;margin-top:12px;display:block;text-align:center;text-decoration:none" href="' + url + '" target="_blank" rel="noopener">' + label + '</a>' +
@@ -1570,7 +1645,7 @@ function trackCardHTML(code, d, phone){
     lines +
     '<div class="tkline"><span>الإجمالي</span><b>' + money(d.total || 0) + '</b></div>' +
     extra +
-    '<button class="wabtn" style="margin-top:12px" onclick="window.open(\'https://wa.me/' + WA + '?text=' + encodeURIComponent('ميدار — استفسار عن الطلب ' + code) + '\',\'_blank\')">كلّمنا على واتساب</button>' +
+    '<button class="wabtn" style="margin-top:12px" onclick="window.open(\'https://wa.me/' + WA + '?text=' + encodeURIComponent('ميدار · استفسار عن الطلب ' + code) + '\',\'_blank\')">كلّمنا على واتساب</button>' +
     '</div>';
 }
 async function doTrack(){
@@ -1610,7 +1685,7 @@ function vTrack(){
     '<div class="field"><label for="tkcode">رقم الطلب</label>' +
       '<input id="tkcode" type="text" inputmode="text" autocomplete="off" placeholder="MD-XXXX" value="' + esc(pre) + '"></div>' +
     '<div class="field"><label for="tkphone">رقم الموبايل</label>' +
-      '<input id="tkphone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx"></div>' +
+      '<input id="tkphone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01012345678"></div>' +
     '<p class="formnote" id="tknote"></p>' +
     '<button class="btn btn-gold" style="width:100%;margin-top:14px" onclick="doTrack()">اعرف حالة الطلب</button>' +
     '<div id="tkres"></div>' +
