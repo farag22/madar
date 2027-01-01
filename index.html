@@ -333,6 +333,10 @@ section{position:relative;z-index:2;margin-top:26px}
   background:rgba(255,255,255,.88);font-family:inherit;font-size:13px;color:var(--ink);outline:none;
   box-shadow:0 1px 3px rgba(80,58,18,.06) inset}
 .field input:focus{border-color:#D2A22C;box-shadow:0 0 0 3px rgba(231,185,63,.2)}
+.field.bad input{border-color:#C0392B;box-shadow:0 0 0 3px rgba(192,57,43,.14)}
+.ferr{display:none;margin-top:6px;font-size:11.5px;font-weight:800;color:#B4372A}
+.field.bad .ferr{display:block}
+.fhint{margin-top:6px;font-size:10.5px;font-weight:700;color:var(--muted)}
 .mcard{display:flex;align-items:center;gap:10px;padding:12px;border-radius:14px;background:rgba(255,255,255,.68);
   border:1px solid rgba(255,255,255,.92);margin-top:9px;cursor:pointer;
   box-shadow:0 2px 8px rgba(80,58,18,.07);transition:box-shadow .2s ease, background .2s ease, border-color .2s ease}
@@ -913,11 +917,28 @@ function goCheckout(){
 function ckStep(n){
   if (n === 2) {
     const inp = document.getElementById('ckname');
-    if (inp) { ck.name = inp.value.trim(); }
-    if (!ck.name) { toast('اكتب اسمك الأول'); inp && inp.focus(); return; }
+    if (inp) { ck.name = inp.value.trim(); fieldOk(inp); }
   }
   if (n === 3 && !ck.ref) ck.ref = newRef();
   ck.step = n; render(); window.scrollTo(0,0);
+}
+/* أي رفض لازم يبان جنب الخانة نفسها: إطار أحمر + سطر أحمر + سكرول + فوكس */
+function fieldErr(el, msg){
+  if (!el) return;
+  const wrap = el.closest('.field') || el.parentNode;
+  wrap.classList.add('bad');
+  let m = wrap.querySelector('.ferr');
+  if (!m) { m = document.createElement('div'); m.className = 'ferr'; wrap.appendChild(m); }
+  m.textContent = msg;
+  el.setAttribute('aria-invalid', 'true');
+  el.scrollIntoView({block: 'center', behavior: 'smooth'});
+  try { el.focus({preventScroll: true}); } catch(e) { el.focus(); }
+}
+function fieldOk(el){
+  if (!el) return;
+  const wrap = el.closest('.field') || el.parentNode;
+  if (wrap) wrap.classList.remove('bad');
+  el.removeAttribute('aria-invalid');
 }
 function pickMethod(id){ const inp = document.getElementById('ckname'); if (inp) ck.name = inp.value.trim(); ck.method = id; render(); }
 function calcLine(){
@@ -961,8 +982,9 @@ function vCheckout(){
   let body = '';
   if (ck.step === 1) {
     body = '<div class="ckwrap"><div class="sechd" style="padding:16px 2px 6px"><div><h2>بيانات الطلب</h2><p>' + cartWords(count()) + ' · ' + money(total()) + '</p></div></div>' +
-      '<div class="field"><label for="ckname">اسمك</label>' +
-        '<input id="ckname" type="text" inputmode="text" autocomplete="name" placeholder="اكتب اسمك هنا" value="' + esc(ck.name) + '"></div>' +
+      '<div class="field"><label for="ckname">اسمك <span style="font-weight:700;color:var(--muted)">(مش إلزامي)</span></label>' +
+        '<input id="ckname" type="text" inputmode="text" autocomplete="name" placeholder="اكتب اسمك هنا" value="' + esc(ck.name) + '">' +
+        '<div class="fhint">مش إلزامي — اكتبه لو تحب نناديك باسمك في الرسالة.</div></div>' +
       '<div class="field"><label>طريقة الدفع</label>' +
         METHODS.map(x => '<div class="mcard' + (x.id === ck.method ? ' on' : '') + '" onclick="pickMethod(\'' + x.id + '\')">' +
           '<span class="rd"></span><span class="w">' + (x.id === 'vf' ? icCard() : icWave()) + '</span>' +
@@ -974,7 +996,7 @@ function vCheckout(){
       '<p class="pnote">هتختار المحفظة، وتحوّل المبلغ، وبعدها تبعت صورة التحويل على واتساب.</p>' +
       '</div>' + safeLine();
   } else if (ck.step === 2) {
-    body = '<div class="ckwrap"><div class="sechd" style="padding:16px 2px 6px"><div><h2>حوّل ' + money(total()) + '</h2><p>' + m.name + ' — ' + (ck.name ? esc(ck.name) : '') + '</p></div></div>' +
+    body = '<div class="ckwrap"><div class="sechd" style="padding:16px 2px 6px"><div><h2>حوّل ' + money(total()) + '</h2><p>' + m.name + (ck.name ? ' — ' + esc(ck.name) : '') + '</p></div></div>' +
       '<div class="bignum"><b>' + m.num.replace(/(\d{4})(\d{3})(\d{4})/, '$1 $2 $3') + '</b>' +
         '<button type="button" data-copy="' + m.num + '">انسخ الرقم</button></div>' +
       '<div class="tsteps">' +
