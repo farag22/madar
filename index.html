@@ -438,6 +438,10 @@ section{position:relative;z-index:2;margin-top:26px}
 .uprev .upmeta b{display:block;font-size:12.5px}
 .uprev .upmeta span{font-size:10.5px;color:var(--muted);font-weight:800}
 .uplnk{background:none;border:0;color:var(--gold-d);font-family:inherit;font-size:11.5px;font-weight:900;cursor:pointer;padding:6px}
+.calc:empty{display:none}
+.ltrnum{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.uprev img{border:1px solid rgba(60,40,10,.08)}
+.btn[disabled],.btn:disabled{opacity:.5;filter:saturate(.5);cursor:not-allowed;box-shadow:none;transform:none}
 .okcard{margin-top:8px;padding:18px 16px;border-radius:20px;text-align:center;background:linear-gradient(180deg,#FFFDF6,#FAF0D8);
   border:1px solid rgba(176,138,62,.26);box-shadow:0 14px 34px rgba(90,64,20,.10)}
 .okcard .okic{width:52px;height:52px;margin:0 auto 10px;border-radius:50%;display:flex;align-items:center;justify-content:center;
@@ -771,19 +775,19 @@ const BOOKS = [
   {id:'math', t:'الأرقام والعدّ', lv:'تمهيدي', pg:40, cover:'cover-math.jpg',
    d:'من ١ إلى ٢٠ مع أصدقائنا الحيوانات — تمهيدي من ٤ لـ ٦ سنين.',
    bullets:['من ١ إلى ٢٠ مع أصدقائنا الحيوانات','المستوى الأول: تمهيدي','٤ إلى ٦ سنوات']},
-  {id:'words', t:'الكلمات الأولى', lv:'تمهيدي', pg:40, cover:'cover-words.jpg',
+  {id:'words', t:'الكلمات الأولى', lv:'تمهيدي', pg:42, cover:'cover-words.jpg',
    d:'كلمات من الحياة اليومية — تمهيدي من ٤ لـ ٦ سنين.',
    bullets:['كلمات من الحياة اليومية','المستوى الأول: تمهيدي','٤ إلى ٦ سنوات']},
-  {id:'addsub', t:'الجمع والطرح', lv:'مستوى ٢', pg:40, cover:'cover-addsub.jpg',
+  {id:'addsub', t:'الجمع والطرح', lv:'مستوى ٢', pg:42, cover:'cover-addsub.jpg',
    d:'جمع وطرح في حدود ٢٠ مع أصدقائنا الحيوانات — المستوى الثاني (KG2).',
    bullets:['جمع وطرح في حدود ٢٠ مع أصدقائنا الحيوانات','المستوى الثاني (KG2)']},
-  {id:'read', t:'القراءة والجمل', lv:'مستوى ٢', pg:40, cover:'cover-read.jpg',
+  {id:'read', t:'القراءة والجمل', lv:'مستوى ٢', pg:42, cover:'cover-read.jpg',
    d:'جمل قصيرة من حياتنا اليومية — المستوى الثاني (KG2).',
    bullets:['جمل قصيرة من حياتنا اليومية','المستوى الثاني (KG2)']}
 ];
-const BUNDLE = {id:'all', t:'السلسلة كاملة — ٦ كتب', lv:'سلسلة كاملة', pg:272, cover:'cover-all.jpg',
+const BUNDLE = {id:'all', t:'السلسلة كاملة — ٦ كتب', lv:'سلسلة كاملة', pg:278, cover:'cover-all.jpg',
   d:'الكتب الستة مع بعض: الحروف العربية (مستوى أول وتاني)، الأرقام والعدّ، الكلمات الأولى، الجمع والطرح، والقراءة والجمل.',
-  bullets:['٦ كتب PDF — ٢٧٢ صفحة','من ٤ لـ ٧ سنين','تطبعها في أي مكتبة على A4']};
+  bullets:['٦ كتب PDF — ٢٧٨ صفحة','من ٤ لـ ٧ سنين','تطبعها في أي مكتبة على A4']};
 BOOKS.forEach(b => { b.price = PRICE; });
 BUNDLE.price = BUNDLE_PRICE;
 const LIST = PRICE * BOOKS.length;              /* ٨٩٤ */
@@ -799,7 +803,7 @@ const ARF = n => AR(String(n).replace('.', '٫'));
 const money = n => AR(n) + ' ج.م';
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const findB = id => id === 'all' ? BUNDLE : BOOKS.find(b => b.id === id);
-const COVER_V = '?v=2';   /* غيّر الرقم ده كل مرة تتغيّر فيها صور الأغلفة */
+const COVER_V = '?v=3';   /* غيّر الرقم ده كل مرة تتغيّر فيها صور الأغلفة */
 const coverURL = b => b.cover + COVER_V;
 const no = b => BOOKS.indexOf(b) + 1;
 
@@ -1206,6 +1210,7 @@ function ckStep(n){
   ck.step = n; render(); window.scrollTo(0,0);
 }
 /* أي رفض لازم يبان جنب الخانة نفسها: إطار أحمر + سطر أحمر + سكرول + فوكس */
+let errFocusUsed = false;
 function fieldErr(el, msg){
   if (!el) return;
   const wrap = el.closest('.field') || el.parentNode;
@@ -1213,6 +1218,8 @@ function fieldErr(el, msg){
   let m = wrap.querySelector('.ferr');
   if (!m) { m = document.createElement('div'); m.className = 'ferr'; wrap.appendChild(m); }
   m.textContent = msg;
+  if (errFocusUsed) return;
+  errFocusUsed = true;
   el.setAttribute('aria-invalid', 'true');
   try { el.scrollIntoView({block: 'center', behavior: 'smooth'}); } catch(e) { el.scrollIntoView(); }
   try { el.focus({preventScroll: true}); } catch(e) { try { el.focus(); } catch(e2) {} }
@@ -1238,6 +1245,7 @@ function readStep1(){
   if (n) ck.name = n.value.trim();
   if (p) ck.phone = normPhone(p.value);
   fieldOk(n); fieldOk(p);
+  errFocusUsed = false;
   const bad = [];
   if (!ck.name) { fieldErr(n, 'اكتب اسمك'); bad.push('الاسم'); }
   else if (ck.name.length < 3) { fieldErr(n, 'الاسم قصير — اكتب الاسم الأول على الأقل'); bad.push('الاسم'); }
@@ -1247,9 +1255,11 @@ function readStep1(){
   return bad.length ? bad.join('، ') : '';
 }
 function pickMethod(id){ const inp = document.getElementById('ckname'); if (inp) ck.name = inp.value.trim(); ck.method = id; render(); }
+function spNum(n){ return String(n || '').replace(/(\d{4})(\d{3})(\d{4})/, '$1 $2 $3'); }
 function calcLine(){
   if (!cart.length) return '';
   const parts = cart.map(i => { const b = findB(i.id); return b ? money(b.price * i.q) : ''; }).filter(Boolean);
+  if (parts.length < 2) return '';   /* كتاب واحد: «١٤٩ = ١٤٩» مش سطر حساب */
   return parts.join(' + ') + ' = ' + money(total());
 }
 function orderText(){
@@ -1260,7 +1270,7 @@ function orderText(){
   t += 'الموبايل: ' + (ck.phone || '—') + '\n';
   t += 'الكتب:\n';
   cart.forEach(i => { const b = findB(i.id); if (b) t += '• ' + b.t + ' — (' + AR(i.q) + ' × ' + money(b.price) + ' = ' + money(b.price * i.q) + ')' + '\n'; });
-  t += 'الحساب: ' + calcLine() + '\n';
+  { const cl = calcLine(); if (cl) t += 'الحساب: ' + cl + '\n'; }
   t += 'الإجمالي المطلوب: ' + money(total()) + '\n';
   t += 'الطريقة: ' + m.name + ' — ' + m.num + '\n';
   t += 'حوّلت المبلغ، ودي صورة التحويل.';
@@ -1273,7 +1283,7 @@ function copyText(txt, btn){
   else fallbackCopy(txt, done);
 }
 function progressBar(){
-  const L = ['البيانات','التحويل','التأكيد'];
+  const L = ['البيانات','التحويل','الإيصال'];
   return '<div class="prog">' + L.map((t, i) => {
     const n = i + 1, cls = ck.step === n ? 'on' : (ck.step > n ? 'done' : '');
     return '<div class="st ' + cls + '"><div class="dot">' + (ck.step > n ? '✓' : AR(n)) + '</div><div class="lb">' + t + '</div></div>';
@@ -1309,7 +1319,7 @@ function vCheckout(){
       '</div>' + safeLine();
   } else if (ck.step === 2) {
     body = '<div class="ckwrap"><div class="sechd" style="padding:16px 2px 6px"><div><h2>حوّل ' + money(total()) + '</h2><p>' + m.name + (ck.name ? ' — ' + esc(ck.name) : '') + '</p></div></div>' +
-      '<div class="bignum"><b>' + m.num.replace(/(\d{4})(\d{3})(\d{4})/, '$1 $2 $3') + '</b>' +
+      '<div class="bignum"><b>' + spNum(m.num) + '</b>' +
         '<button type="button" data-copy="' + m.num + '">انسخ الرقم</button></div>' +
       '<div class="tsteps">' +
         '<div class="tstep"><span class="n">١</span><p>افتح تطبيق ' + m.app + '، أو اطلب <code>' + m.how + '</code> من تليفونك.</p></div>' +
@@ -1321,12 +1331,13 @@ function vCheckout(){
       '<button class="backlink" onclick="ckStep(1)">‹ رجوع للبيانات</button>' +
       '</div>' + safeLine();
   } else if (ck.step === 3) {
-    body = '<div class="ckwrap"><div class="sechd" style="padding:16px 2px 6px"><div><h2>ارفع صورة التحويل</h2><p>' + money(total()) + ' · ' + m.name + '</p></div></div>' +
+    body = '<div class="ckwrap"><div class="sechd" style="padding:16px 2px 6px"><div><h2>ارفع صورة التحويل</h2><p>' + money(total()) + ' · ' + m.name + ' · <span class="ltrnum">' + spNum(m.num) + '</span></p></div></div>' +
       receiptHTML() +
       '<div class="amt"><span>المبلغ اللي حوّلته</span><b>' + money(total()) + '</b></div>' +
       '<p class="calc">' + calcLine() + '</p>' +
       '<p class="formnote" id="upnote"></p>' +
-      '<button class="btn btn-gold" id="subbtn" style="width:100%;margin-top:14px" onclick="submitOrder()">ابعت الطلب</button>' +
+      '<button class="btn btn-gold" id="subbtn" style="width:100%;margin-top:14px" onclick="submitOrder()"' + (ck.receipt ? '' : ' disabled') + '>ابعت الطلب</button>' +
+      (ck.receipt ? '' : '<p class="pnote" style="margin-top:6px">ارفع صورة التحويل الأول — بعدها زرار «ابعت الطلب» بيشتغل.</p>') +
       '<button class="backlink" onclick="ckStep(2)">‹ رجوع للتحويل</button>' +
       '<p class="pnote">الطلب بيتسجل برقم، وتقدر تتابع حالته في أي وقت من «تابع طلبك».</p>' +
       '</div>' + safeLine();
@@ -1334,7 +1345,7 @@ function vCheckout(){
     const txt = ck.msg || orderText();
     body = '<div class="ckwrap">' +
       '<div class="okcard"><div class="okic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></div>' +
-        '<h3>وصلنا طلبك</h3><p>هنراجع صورة التحويل ونأكد الطلب. الملفات بتوصلك على واتساب بعد تأكيد التحويل.</p></div>' +
+        '<h3>وصلنا طلبك</h3><p>هنراجع صورة التحويل ونأكد الطلب. بعد التأكيد الملفات بتنزل من صفحة الطلب، ولينك التحميل بيوصلك على واتساب كمان.</p></div>' +
       '<div class="oref"><span>رقم الطلب</span><b>' + esc(ck.ref) + '</b></div>' +
       '<button class="btn btn-gold" style="width:100%;margin-top:12px" onclick="location.hash=\'#/track?code=' + encodeURIComponent(ck.ref) + '\'">تابع طلبك</button>' +
       '<div class="msgbox" id="ckmsg">' + esc(txt) + '</div>' +
