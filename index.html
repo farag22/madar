@@ -404,7 +404,7 @@ footer .tag{text-align:center;font-size:10.5px;color:#7A6A4A;line-height:1.7;mar
 /* ============ FLOATING CART BAR ============ */
 .fbar{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;max-width:436px;margin:0 auto;
   display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:16px;
-  background:rgba(18,42,65,.96);color:#F5EBD8;box-shadow:0 18px 40px rgba(20,30,40,.36);
+  background:#122A41;color:#F5EBD8;border:1px solid rgba(255,255,255,.10);box-shadow:0 18px 40px rgba(20,30,40,.40);
   transform:translateY(140%);transition:transform .4s cubic-bezier(.22,.8,.2,1)}
 .fbar.on{transform:translateY(0)}
 .fbar .t{flex:1;font-size:11px;font-weight:800;color:rgba(245,235,216,.8)}
@@ -508,13 +508,14 @@ function paintBadge(){
   const h = document.querySelector('.hd .cart');
   if (h) { h.classList.toggle('has', count() > 0); const b = h.querySelector('b'); if (b) b.textContent = AR(count()); }
 }
+function cartWords(n){ if (n === 1) return 'كتاب واحد'; if (n === 2) return 'كتابين'; if (n <= 10) return AR(n) + ' كتب'; return AR(n) + ' كتاب'; }
 function paintBar(){
   paintBadge();
   const bar = document.getElementById('fbar');
   if (!bar) return;
   const show = count() > 0 && !/^#\/(cart|book)/.test(location.hash);
   bar.classList.toggle('on', show);
-  if (show) bar.innerHTML = '<div class="t">' + AR(count()) + ' كتب في السلة<b>' + money(total()) + '</b></div>' +
+  if (show) bar.innerHTML = '<div class="t">' + cartWords(count()) + ' في السلة<b>' + money(total()) + '</b></div>' +
     '<a href="#/cart">كمّل الطلب</a>';
 }
 function openSheet(html){ document.getElementById('sheetbody').innerHTML = html;
@@ -694,7 +695,7 @@ function vCart(){
     '<p>اختار كتاب من السلسلة، أو خُد الستة كلهم بسعر أقل.</p>' +
     '<a class="btn btn-gold" href="#/books">شوف الكتب</a></div>' + footer();
   return header() +
-  '<div class="cwrap"><div class="sechd" style="padding:16px 2px 8px"><div><h2>السلة</h2><p>' + AR(count()) + ' كتب</p></div></div>' +
+  '<div class="cwrap"><div class="sechd" style="padding:16px 2px 8px"><div><h2>السلة</h2><p>' + cartWords(count()) + '</p></div></div>' +
   cart.map(i => { const b = findB(i.id); if (!b) return '';
     return '<div class="citem"><img src="' + b.cover + '" alt="">' +
       '<div class="inf"><h4>' + esc(b.t) + '</h4><div class="pr">' + money(b.price * i.q) + '</div></div>' +
@@ -850,7 +851,7 @@ function vCheckout(){
   const m = method();
   let body = '';
   if (ck.step === 1) {
-    body = '<div class="ckwrap"><div class="sechd" style="padding:16px 2px 6px"><div><h2>بيانات الطلب</h2><p>' + AR(count()) + ' كتب · ' + money(total()) + '</p></div></div>' +
+    body = '<div class="ckwrap"><div class="sechd" style="padding:16px 2px 6px"><div><h2>بيانات الطلب</h2><p>' + cartWords(count()) + ' · ' + money(total()) + '</p></div></div>' +
       '<div class="field"><label for="ckname">اسمك</label>' +
         '<input id="ckname" type="text" inputmode="text" autocomplete="name" placeholder="اكتب اسمك هنا" value="' + esc(ck.name) + '"></div>' +
       '<div class="field"><label>طريقة الدفع</label>' +
