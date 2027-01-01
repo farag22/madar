@@ -360,6 +360,10 @@ section{position:relative;z-index:2;margin-top:26px}
 .tstep p{font-size:11.5px;color:var(--ink2);line-height:1.6}
 .tstep code{font-family:var(--f-disp);font-size:12px;font-weight:800;color:#8A3B2E;background:rgba(231,185,63,.16);
   border-radius:6px;padding:1px 5px;direction:ltr;display:inline-block}
+.oref{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding:10px 14px;
+  border-radius:12px;background:rgba(255,255,255,.82);border:1px dashed rgba(170,135,70,.5);
+  font-size:11.5px;font-weight:800;color:#5A4B2C}
+.oref b{font-family:var(--f-disp);font-size:14px;font-weight:800;color:#8A3B2E;letter-spacing:.8px;direction:ltr}
 .msgbox{margin-top:12px;padding:13px 14px;border-radius:14px;background:rgba(255,255,255,.9);
   border:1px dashed rgba(170,135,70,.5);font-size:11.5px;line-height:1.95;white-space:pre-wrap;color:var(--ink2);
   max-height:230px;overflow:auto}
@@ -897,11 +901,12 @@ const METHODS = [
   {id:'vf', name:'فودافون كاش', num:VF_NUM, tel:'tel:*9%23', how:'*9#', app:'أنا ڤودافون'},
   {id:'et', name:'اتصالات كاش', num:ET_NUM, tel:'tel:*777*1%23', how:'*777*1#', app:'etisalat money'}
 ];
-let ck = {step:1, method:'vf', name:''};
+let ck = {step:1, method:'vf', name:'', ref:''};
+function newRef(){ return 'MD-' + Math.random().toString(36).slice(2,6).toUpperCase(); }
 const method = () => METHODS.find(m => m.id === ck.method) || METHODS[0];
 function goCheckout(){
   if (!cart.length) { toast('اختار كتاب الأول'); location.hash = '#/books'; return; }
-  ck.step = 1; location.hash = '#/checkout'; render();
+  ck.step = 1; ck.ref = ''; location.hash = '#/checkout'; render();
 }
 function ckStep(n){
   if (n === 2) {
@@ -909,12 +914,14 @@ function ckStep(n){
     if (inp) { ck.name = inp.value.trim(); }
     if (!ck.name) { toast('اكتب اسمك الأول'); inp && inp.focus(); return; }
   }
+  if (n === 3 && !ck.ref) ck.ref = newRef();
   ck.step = n; render(); window.scrollTo(0,0);
 }
 function pickMethod(id){ const inp = document.getElementById('ckname'); if (inp) ck.name = inp.value.trim(); ck.method = id; render(); }
 function orderText(){
   const m = method();
   let t = 'ميدار — تأكيد طلب\n';
+  if (ck.ref) t += 'رقم الطلب: ' + ck.ref + '\n';
   t += 'الاسم: ' + (ck.name || '—') + '\n';
   t += 'الكتب:\n';
   cart.forEach(i => { const b = findB(i.id); if (b) t += '• ' + b.t + ' × ' + AR(i.q) + ' = ' + money(b.price * i.q) + '\n'; });
@@ -973,6 +980,7 @@ function vCheckout(){
   } else {
     const txt = orderText();
     body = '<div class="ckwrap"><div class="sechd" style="padding:16px 2px 6px"><div><h2>آخر خطوة</h2><p>ابعت الرسالة دي على واتساب مع صورة التحويل</p></div></div>' +
+      '<div class="oref"><span>رقم الطلب</span><b>' + ck.ref + '</b></div>' +
       '<div class="msgbox" id="ckmsg">' + esc(txt) + '</div>' +
       '<button class="btn btn-gold" style="width:100%;margin-top:12px" onclick="copyText(document.getElementById(\'ckmsg\').textContent, this)">انسخ الرسالة</button>' +
       '<button class="wabtn" style="margin-top:9px" onclick="sendOrder()">ابعت على واتساب ' + AR(ET_NUM) + '</button>' +
@@ -1003,6 +1011,7 @@ function route(){
   if (document.getElementById('car')) { bindCarousel(); paintCarousel(); }
   reveal();
 }
+function render(){ route(); }
 window.addEventListener('hashchange', route);
 document.addEventListener('DOMContentLoaded', route);
 if (document.readyState !== 'loading') route();
