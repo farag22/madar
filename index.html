@@ -183,6 +183,8 @@ section{position:relative;z-index:2;margin-top:26px}
 .bcard .tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:3px}
 .pdfc{display:inline-block;font-size:9.5px;font-weight:800;letter-spacing:.3px;color:#8A3B2E;
   background:rgba(255,246,240,.95);border:1px solid rgba(196,120,96,.42);border-radius:7px;padding:2px 7px}
+.pgc{display:inline-block;font-size:9.5px;font-weight:800;letter-spacing:.3px;color:#3F6B54;
+  background:rgba(238,248,242,.95);border:1px solid rgba(96,160,124,.35);border-radius:7px;padding:2px 7px}
 .lvl{display:inline-block;font-size:9.5px;font-weight:800;color:#7A6A4A;background:rgba(240,228,203,.85);
   border:1px solid rgba(255,255,255,.8);border-radius:7px;padding:2px 7px;margin-top:2px}
 .bcard .row{display:flex;align-items:center;justify-content:space-between;margin-top:9px}
@@ -830,7 +832,14 @@ const STAGE2 = [
    bullets:['ثمانية دروس · ٣٠ صفحة على مقاس A4','السكون في أول الكلمة ووسطها وآخرها','الشدة مع الحركات الثلاث والتنوين','من ٧ لـ ٩ سنين']},
   {id:'st3', t:'اللام الشمسية والقمرية', lv:'المرحلة الثانية · الكتاب ٣ من ٦', pg:30, cover:'cover-st3.jpg', s2:1,
    d:'متى نسمع اللام ومتى تختفي: ثمانية دروس عن اللام القمرية والحروف القمرية، واللام الشمسية والحروف الشمسية، والسكون على اللام القمرية، والشدة بعد اللام الشمسية.',
-   bullets:['ثمانية دروس · ٣٠ صفحة على مقاس A4','اللام القمرية والشمسية وحروف كل واحدة','الشدة بعد اللام الشمسية والسكون على القمرية','من ٧ لـ ٩ سنين']}
+   bullets:['ثمانية دروس · ٣٠ صفحة على مقاس A4','اللام القمرية والشمسية وحروف كل واحدة','الشدة بعد اللام الشمسية والسكون على القمرية','من ٧ لـ ٩ سنين']},
+  {id:'st4', t:'التاء المفتوحة والمربوطة', lv:'المرحلة الثانية · الكتاب ٤ من ٦', pg:40, cover:'cover-st4.jpg', s2:1, soon:1,
+   d:'حرف واحد بيتنطق بطريقتين: ثمانية دروس تفرّق بين التاء المفتوحة (ت) والتاء المربوطة (ة)، واختبار الوقف، وتاء الفعل، وجمع المؤنث والأسماء المؤنثة، والنوعان مع بعض، وآخرها مراجعة وتصنيف، ومعاهم نشاطان وقراءتان وإملاء ومفتاح إجابات.',
+   bullets:['ثمانية دروس · ٤٠ صفحة على مقاس A4','التاء المفتوحة والمربوطة واختبار الوقف','تاء الفعل وجمع المؤنث والأسماء المؤنثة','من ٧ لـ ٩ سنين']},
+  {id:'st5', t:'الهمزة', lv:'المرحلة الثانية · الكتاب ٥ من ٦', pg:40, cover:'cover-st5.jpg', s2:1, soon:1,
+   d:'همزة تُنطق وهمزة تسقط: ثمانية دروس تفرّق بين همزة القطع وهمزة الوصل والفرق بينهما، والهمزة في أول الكلمة ووسطها وآخرها، وهمزة الفعل، وقاعدة «اكتب الهمزة صح»، ومعاهم نشاطان وقراءتان وإملاء ومفتاح إجابات.',
+   bullets:['ثمانية دروس · ٤٠ صفحة على مقاس A4','همزة القطع وهمزة الوصل والفرق بينهما','الهمزة في الوسط والآخر وهمزة الفعل','من ٧ لـ ٩ سنين']},
+
 ];
 const PREVIEWS = {
   ar:['pv-ar-1.jpg','pv-ar-2.jpg','pv-ar-3.jpg'],
@@ -841,7 +850,9 @@ const PREVIEWS = {
   read:['pv-read-1.jpg','pv-read-2.jpg','pv-read-3.jpg'],
   st1:['pv-st1-1.jpg','pv-st1-2.jpg','pv-st1-3.jpg'],
   st2:['pv-st2-1.jpg','pv-st2-2.jpg','pv-st2-3.jpg'],
-  st3:['pv-st3-1.jpg','pv-st3-2.jpg','pv-st3-3.jpg']
+  st3:['pv-st3-1.jpg','pv-st3-2.jpg','pv-st3-3.jpg'],
+  st4:['pv-st4-1.jpg','pv-st4-2.jpg','pv-st4-3.jpg'],
+  st5:['pv-st5-1.jpg','pv-st5-2.jpg','pv-st5-3.jpg']
 };
 const L0_PDF = 'https://github.com/farag22/madar/releases/download/coloring-book-v1/rahim-coloring-book.pdf';   /* التحميل المباشر لكتاب التلوين */
 const LEVEL0 = {id:'color', t:'كتاب التلوين', lv:'المستوى صفر', pg:32, pgPdf:34, price:0, free:true,
@@ -1033,11 +1044,11 @@ function zeroCard(){
     '<span class="zbtn">حمّل مجانًا</span></span></a>';
 }
 function card(b){
-  const soon = b.s2 && !S2_LIVE;
+  const soon = b.soon || (b.s2 && !S2_LIVE);
   return '<article class="bcard" onclick="location.hash=\'#/book/' + b.id + '\'">' +
     '<div class="cv"><img src="' + coverURL(b) + '" alt="غلاف ' + esc(b.t) + '" loading="lazy"></div>' +
     '<h3>' + esc(b.t) + '</h3>' +
-    '<div class="tags"><span class="lvl">' + esc(b.lv) + '</span><span class="pdfc">PDF</span></div>' +
+    '<div class="tags"><span class="lvl">' + esc(b.lv) + '</span><span class="pgc">' + AR(b.pg) + ' صفحة</span><span class="pdfc">PDF</span></div>' +
     '<div class="row"><span class="price">' + (isFreeB(b) ? 'مجاني' : AR(b.price) + '<small>ج.م</small>') + '</span>' +
       (soon ? '<span class="soon">قريبًا</span>' :
       '<button class="add" aria-label="أضف ' + esc(b.t) + ' إلى السلة" onclick="event.stopPropagation();addToCart(\'' + b.id + '\')">' +
@@ -1077,10 +1088,10 @@ function vHome(){
 }
 function vBooks(){
   return header() +
-  '<div class="sechd" style="padding-top:16px"><div><h2>كل الكتب</h2><p>المرحلة الأولى ٦ كتب · والمرحلة الثانية ٣ كتب جديدة · ' + AR(PRICE) + ' ج.م للكتاب، وكتاب التلوين مجاني</p></div></div>' +
+  '<div class="sechd" style="padding-top:16px"><div><h2>كل الكتب</h2><p>' + AR(BOOKS.length + STAGE2.length + 1) + (BOOKS.length + STAGE2.length + 1 <= 10 ? ' كتب: ' : ' كتابًا: ') + AR(BOOKS.length) + ' في المرحلة الأولى + ' + AR(STAGE2.length) + ' في المرحلة الثانية + كتاب التلوين مجانًا · ' + AR(PRICE) + ' ج.م للكتاب</p></div></div>' +
   zeroCard() +
   '<div class="grid">' + BOOKS.map(card).join('') + '</div>' +
-  '<section><div class="sechd"><div><h2>المرحلة الثانية</h2><p>٣ كتب جديدة لسن ٧ لـ ٩ سنين · ' + AR(PRICE) + ' ج.م للكتاب · والكتب ٤–٦ في الطريق</p></div></div>' +
+  '<section><div class="sechd"><div><h2>المرحلة الثانية</h2><p>' + AR(STAGE2.length) + ' كتب لسن ٧ لـ ٩ سنين · ' + AR(PRICE) + ' ج.م للكتاب' + (6 - STAGE2.length > 1 ? ' · والكتب ' + AR(STAGE2.length + 1) + '–٦ في الطريق' : (6 - STAGE2.length === 1 ? ' · والكتاب ٦ في الطريق' : '')) + '</p></div></div>' +
     '<div class="grid">' + STAGE2.map(card).join('') + '</div></section>' +
   '<section>' + bundleHTML() + '</section>' +
   '<section><div class="sechd"><div><h2>إزاي بتشتري؟</h2><p>٤ خطوات والكتب تبقى على موبايلك</p></div></div>' + stepsHTML() + payCard() + '</section>' +
@@ -1117,7 +1128,7 @@ function vBook(id){
   '<div class="buybar"><div class="pp"><b>' + (isFreeB(b) ? 'مجاني' : AR(b.price) + ' ج.م') + '</b><span>' + (isBundle ? 'السلسلة كاملة' : (isFreeB(b) ? 'مدخل للسلسلة' : 'سعر الكتاب')) + '</span></div>' +
     (isFreeB(b)
       ? '<a class="btn btn-gold" style="text-decoration:none" href="' + L0_PDF + '" download>حمّل الكتاب مجاني (PDF)</a>'
-      : (b.s2 && !S2_LIVE
+      : ((b.soon || (b.s2 && !S2_LIVE))
           ? '<span class="btn btn-glass" style="opacity:.75;cursor:default">قريبًا للبيع</span>'
           : '<button class="btn btn-gold" onclick="addToCart(\'' + b.id + '\');location.hash=\'#/cart\'">اشتري الكتاب</button>')) + '</div>' +
   (isFreeB(b)
