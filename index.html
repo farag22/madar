@@ -1012,7 +1012,7 @@ function vHome(){
   '</div>' +
   '<div class="stats">' +
     '<div><b>على واتساب</b>بعد تأكيد التحويل</div>' +
-    '<div><b dir="ltr">٤٠–٧٢</b>صفحة PDF</div>' +
+    '<div><b>' + AR(BOOKS.reduce(function(t,x){ return t + x.pg; }, 0)) + '</b>صفحة PDF</div>' +
     '<div><b>٦ كتب + تلوين</b>من ٤ لـ ٧ سنين</div>' +
   '</div>' +
   '<section><div class="sechd"><div><h2>المستوى صفر</h2><p>قبل السلسلة، كتاب تلوين مجاني</p></div></div>' + zeroCard() + '</section>' +
