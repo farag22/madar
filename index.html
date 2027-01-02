@@ -809,10 +809,10 @@ const BOOKS = [
    bullets:['جمل قصيرة من حياتنا اليومية','المستوى الثاني (KG2)']}
 ];
 const L0_PDF = 'https://github.com/farag22/madar/releases/download/coloring-book-v1/rahim-coloring-book.pdf';   /* التحميل المباشر لكتاب التلوين */
-const LEVEL0 = {id:'color', t:'كتاب التلوين', lv:'المستوى صفر', pg:32, price:0, free:true,
+const LEVEL0 = {id:'color', t:'كتاب التلوين', lv:'المستوى صفر', pg:32, pgPdf:34, price:0, free:true,
   cover:'cover-rahim.jpg',
-  d:'رحيم ولد صغير، وده كتاب تلوينه. ٣٢ صفحة خطوط كبيرة على مقاس A4، رحيم فيها في مشاهد مختلفة من يومه: البيت، الحديقة، البحر، السوق، وعيد ميلاده. الطفل يمشي على الخطوط ويلوّن المشاهد بنفسه.',
-  bullets:['٣٢ صفحة تلوين على مقاس A4','رحيم في مشاهد مختلفة: البيت، الحديقة، البحر، السوق، عيد ميلاد','خطوط كبيرة تناسب إيد الطفل','مجاني، مدخل للسلسلة']};
+  d:'رحيم ولد صغير، وده كتاب تلوينه: ٣٢ صفحة تلوين بخطوط كبيرة على مقاس A4، وفي الأول غلاف رحيم بالألوان وفي الآخر غلاف خلفي بهوية ميدار · ٣٤ صفحة PDF. رحيم فيها في مشاهد مختلفة من يومه: البيت، الحديقة، البحر، السوق، وعيد ميلاده. الطفل يمشي على الخطوط ويلوّن المشاهد بنفسه.',
+  bullets:['٣٢ صفحة تلوين + غلافين ملوّنين (٣٤ صفحة PDF)','رحيم في مشاهد مختلفة: البيت، الحديقة، البحر، السوق، عيد ميلاد','خطوط كبيرة تناسب إيد الطفل','مجاني، مدخل للسلسلة']};
 const BUNDLE = {id:'all', t:'السلسلة كاملة — ٦ كتب', lv:'سلسلة كاملة', pg:278, cover:'cover-all.jpg',
   d:'الكتب الستة مع بعض: الحروف العربية (مستوى أول وتاني)، الأرقام والعدّ، الكلمات الأولى، الجمع والطرح، والقراءة والجمل.',
   bullets:['٦ كتب PDF — ٢٧٨ صفحة','من ٤ لـ ٧ سنين','تطبعها في أي مكتبة على A4']};
@@ -1056,7 +1056,7 @@ function vBook(id){
     '<div class="pstage"><div class="big"><img src="' + coverURL(b) + '" alt="غلاف ' + esc(b.t) + '"></div><span class="refl"></span></div>' +
     '<div class="phead"><h1>' + esc(b.t) + '</h1>' +
       '<div class="chips">' + (isFreeB(b) ? '<span class="chip gold">مجاني</span>' : '<span class="chip gold">PDF — تسليم على واتساب</span>') + '<span class="chip">' + esc(b.lv) + '</span>' +
-      '<span class="chip">' + AR(b.pg) + ' صفحة</span><span class="chip">A4 للطبع</span></div>' +
+      '<span class="chip">' + AR(b.pgPdf || b.pg) + ' صفحة</span><span class="chip">A4 للطبع</span></div>' +
       '<p class="pdesc">' + esc(b.d) + '</p>' +
       '<ul class="pbullets">' + b.bullets.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' +
     '</div>' +
@@ -1069,7 +1069,7 @@ function vBook(id){
   (isFreeB(b)
     ? '<section><div class="sechd"><div><h2>حمّله واطبعه</h2><p>تحميل مباشر، من غير تسجيل ولا انتظار</p></div></div>' +
         '<div class="steps">' +
-          '<div class="step"><span class="n">١</span><div><h4>نزّل الملف</h4><p>٣٢ صفحة PDF على مقاس A4، بيفتح على الموبايل والكمبيوتر.</p></div></div>' +
+          '<div class="step"><span class="n">١</span><div><h4>نزّل الملف</h4><p>' + AR(LEVEL0.pgPdf) + ' صفحة PDF على مقاس A4، بيفتح على الموبايل والكمبيوتر.</p></div></div>' +
           '<div class="step"><span class="n">٢</span><div><h4>اطبعه في أي مكتبة</h4><p>ورق A4 عادي، أبيض وأسود أو ملوّن — انت تختار.</p></div></div>' +
           '<div class="step"><span class="n">٣</span><div><h4>رحيم يلوّن مع طفلك</h4><p>خطوط كبيرة تناسب إيد الطفل من ٣ لـ ٥ سنين.</p></div></div>' +
         '</div>' +
