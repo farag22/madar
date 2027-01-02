@@ -93,6 +93,13 @@ h1 em{font-style:normal;color:var(--gold-d);position:relative}
     0 6px 14px rgba(150,110,20,.32), 0 16px 30px rgba(150,110,20,.18)}
 .btn-glass{color:var(--ink);background:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.95);
   box-shadow:0 2px 6px rgba(70,50,15,.08), 0 12px 26px rgba(70,50,15,.1);backdrop-filter:blur(10px)}
+.free-cta{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:10px;padding:12px 14px;border-radius:11px;
+  background:rgba(255,255,255,.88);border:1.5px solid rgba(184,135,26,.5);color:var(--ink);text-decoration:none;
+  font-family:var(--f-disp);font-size:13.5px;font-weight:800;
+  box-shadow:0 6px 16px rgba(18,42,65,.07)}
+.free-cta b{color:var(--gold-d);font-weight:800}
+.free-cta svg{flex:0 0 auto;color:var(--gold-d)}
+.free-cta:active{transform:translateY(1px)}
 .btn:active{transform:translateY(1px)}
 
 /* ============ CAROUSEL 3D ============ */
@@ -638,6 +645,7 @@ body.hasbar{padding-bottom:86px}
   h1{font-size:54px;line-height:1.14;margin-top:16px}
   .sub{margin:16px 0 0;max-width:430px;font-size:15px;line-height:1.85}
   .ctas{justify-content:flex-start;gap:12px;margin-top:24px}
+  .free-cta{display:inline-flex;margin-top:12px;padding:12px 22px;font-size:14px}
   .btn{flex:0 0 auto;padding:15px 30px;font-size:15px;border-radius:12px}
   .carousel{height:430px;margin-top:0}
   .cv3d{width:198px;height:255px;margin-left:-99px;top:26px}
@@ -800,6 +808,7 @@ const BOOKS = [
    d:'جمل قصيرة من حياتنا اليومية — المستوى الثاني (KG2).',
    bullets:['جمل قصيرة من حياتنا اليومية','المستوى الثاني (KG2)']}
 ];
+const L0_PDF = 'rahim-coloring-book.pdf';   /* التحميل المباشر لكتاب التلوين */
 const LEVEL0 = {id:'color', t:'كتاب التلوين', lv:'المستوى صفر', pg:32, price:0, free:true,
   cover:'cover-rahim.jpg',
   d:'رحيم ولد صغير، وده كتاب تلوينه. ٣٢ صفحة خطوط كبيرة على مقاس A4، رحيم فيها في مشاهد مختلفة من يومه: البيت، الحديقة، البحر، السوق، وعيد ميلاده. الطفل يمشي على الخطوط ويلوّن المشاهد بنفسه.',
@@ -985,7 +994,7 @@ function zeroCard(){
     '<span class="zt"><span class="zlab">' + LEVEL0.lv + ' · قبل السلسلة</span>' +
     '<h3>' + esc(LEVEL0.t) + '</h3>' +
     '<p>' + AR(LEVEL0.pg) + ' صفحة تلوين مع رحيم، بخطوط كبيرة.</p>' +
-    '<span class="zbtn">اطلبه مجانًا</span></span></a>';
+    '<span class="zbtn">حمّل مجانًا</span></span></a>';
 }
 function card(b){
   return '<article class="bcard" onclick="location.hash=\'#/book/' + b.id + '\'">' +
@@ -1008,6 +1017,9 @@ function vHome(){
       '<p class="sub">ست كتب من ٤ لـ٧ سنين — جُمَل قصيرة، كلمات مكرّرة، ورسومات مصمّمة خصيصًا للسلسلة.</p>' +
       '<div class="ctas"><a class="btn btn-gold" href="#/books">اشتري دلوقتي</a>' +
         '<a class="btn btn-glass" href="#/how">شوف الطريقة</a></div>' +
+      '<a class="free-cta" href="#/book/' + LEVEL0.id + '">' +
+        '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v8m0 0 3-3m-3 3L5 7M3 13.5h10"/></svg>' +
+        'حمّل كتاب التلوين <b>مجاني</b></a>' +
     '</div>' + carouselHTML() +
   '</div>' +
   '<div class="stats">' +
@@ -1051,14 +1063,18 @@ function vBook(id){
     (isBundle ? bundleHTML(true) : '') +
   '</div>' +
   '<div class="buybar"><div class="pp"><b>' + (isFreeB(b) ? 'مجاني' : AR(b.price) + ' ج.م') + '</b><span>' + (isBundle ? 'السلسلة كاملة' : (isFreeB(b) ? 'مدخل للسلسلة' : 'سعر الكتاب')) + '</span></div>' +
-    '<button class="btn btn-gold" onclick="addToCart(\'' + b.id + '\');location.hash=\'#/cart\'">' + (isFreeB(b) ? 'اطلبه مجانًا' : 'اشتري الكتاب') + '</button></div>' +
+    (isFreeB(b)
+      ? '<a class="btn btn-gold" style="text-decoration:none" href="' + L0_PDF + '" download>حمّل الكتاب مجاني (PDF)</a>'
+      : '<button class="btn btn-gold" onclick="addToCart(\'' + b.id + '\');location.hash=\'#/cart\'">اشتري الكتاب</button>') + '</div>' +
   (isFreeB(b)
-    ? '<section><div class="sechd"><div><h2>إزاي يوصلك؟</h2><p>مجاني، ومن غير أي دفع</p></div></div>' +
+    ? '<section><div class="sechd"><div><h2>حمّله واطبعه</h2><p>تحميل مباشر، من غير تسجيل ولا انتظار</p></div></div>' +
         '<div class="steps">' +
-          '<div class="step"><span class="n">١</span><div><h4>اطلبه من غير فلوس</h4><p>ضيفه للسلة وكمّل، مفيش تحويل ولا بيانات بطاقة.</p></div></div>' +
-          '<div class="step"><span class="n">٢</span><div><h4>اكتب اسمك ورقمك</h4><p>عشان نقدر نبعتلك الملف ونربطه برقمك.</p></div></div>' +
-          '<div class="step"><span class="n">٣</span><div><h4>هنأكد ونبعت</h4><p>بنأكد الطلب وبيوصلك رابط التحميل على واتساب ' + AR(ET_NUM) + '.</p></div></div>' +
-        '</div></section>'
+          '<div class="step"><span class="n">١</span><div><h4>نزّل الملف</h4><p>٣٢ صفحة PDF على مقاس A4، بيفتح على الموبايل والكمبيوتر.</p></div></div>' +
+          '<div class="step"><span class="n">٢</span><div><h4>اطبعه في أي مكتبة</h4><p>ورق A4 عادي، أبيض وأسود أو ملوّن — انت تختار.</p></div></div>' +
+          '<div class="step"><span class="n">٣</span><div><h4>رحيم يلوّن مع طفلك</h4><p>خطوط كبيرة تناسب إيد الطفل من ٣ لـ ٥ سنين.</p></div></div>' +
+        '</div>' +
+        '<a class="btn btn-gold" style="margin-top:14px;text-decoration:none" href="' + L0_PDF + '" download>حمّل الكتاب مجاني (PDF)</a>' +
+        '</section>'
     : '<section><div class="sechd"><div><h2>بعد ما تدفع</h2><p>الملف بيوصلك على واتساب</p></div></div>' + stepsHTML(true) + '</section>') +
   '<section><div class="sechd"><div><h2>ليه ميدار؟</h2><p>تفاصيل صغيرة بتفرق مع الطفل</p></div></div>' + whyHTML() + '</section>' +
   footer();
